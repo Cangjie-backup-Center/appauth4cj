@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "appauth",
+    "type": "har",
+    "deviceTypes": [
+      "default"
+    ]
+  }
+}

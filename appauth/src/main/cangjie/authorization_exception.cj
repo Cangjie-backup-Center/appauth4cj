@@ -8,7 +8,6 @@ import std.collection.ArrayList
 import std.collection.HashMap
 import stdx.encoding.json.JsonObject
 import stdx.encoding.json.JsonValue
-import stdx.encoding.json.JsonException
 
 public class AuthorizationException <: Exception {
 	public static var EXTRA_EXCEPTION: String = "net.openid.appauth.AuthorizationException"
@@ -145,32 +144,32 @@ public class AuthorizationException <: Exception {
     public var code: Int64
     public var error: String
     public var errorDescription: String
-    public var errorUri: Uri
+    public var errorUri: AuthUri
 
     private static func generalEx(code: Int64, errorDescription: String): AuthorizationException {
-        var uri:Uri = Uri()
+        var uri:AuthUri = Uri_Builder().build()
         return AuthorizationException(TYPE_GENERAL_ERROR, code, "", errorDescription, uri);
     }
 
     private static func authEx(code: Int64, error: String): AuthorizationException {
-        var uri:Uri = Uri()
+        var uri:AuthUri = Uri_Builder().build()
         return AuthorizationException(
                 TYPE_OAUTH_AUTHORIZATION_ERROR, code, error, "", uri);
     }
 
     private static func tokenEx(code: Int64, error: String): AuthorizationException {
-        var uri:Uri = Uri()
+        var uri:AuthUri = Uri_Builder().build()
         return AuthorizationException(
                 TYPE_OAUTH_TOKEN_ERROR, code, error, "", uri);
     }
 
     private static func registrationEx(code: Int64, error: String): AuthorizationException {
-        var uri:Uri = Uri()
+        var uri:AuthUri = Uri_Builder().build()
         return AuthorizationException(
                 TYPE_OAUTH_REGISTRATION_ERROR, code, error, "", uri);
     }
 
-    init(typeValue: Int64, code: Int64, error: String, errorDescription: String, errorUri: Uri) {
+    init(typeValue: Int64, code: Int64, error: String, errorDescription: String, errorUri: AuthUri) {
         super(errorDescription)
         this.typeValue = typeValue;
         this.code = code;
@@ -179,7 +178,7 @@ public class AuthorizationException <: Exception {
         this.errorUri = errorUri;
     }
 
-    public static func fromOAuthTemplate(ex: AuthorizationException, errorOverride: String, errorDescriptionOverride: String, errorUriOverride: Uri): AuthorizationException {
+    public static func fromOAuthTemplate(ex: AuthorizationException, errorOverride: String, errorDescriptionOverride: String, errorUriOverride: AuthUri): AuthorizationException {
         var errorOverrideTemp = errorOverride
         var errorDescriptionOverrideTemp = errorDescriptionOverride
         var errorUriOverrideTemp = errorUriOverride

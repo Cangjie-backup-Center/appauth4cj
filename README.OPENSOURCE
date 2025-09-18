@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "AppAuth-Android",
+        "License": "Apache License 2.0",
+        "License File": "LICENSE",
+        "Version Number": "v0.11.1",
+        "Owner": ""
+        "Upstream URL": "https://github.com/openid/AppAuth-Android",
+        "Description": "AppAuth for Android is a client SDK for communicating with [OAuth 2.0] and [OpenID Connect] providers"
+    }
+]

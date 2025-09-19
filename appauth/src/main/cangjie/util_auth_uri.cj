@@ -10,6 +10,7 @@ import ohos.base.AppLog
 import charset4cj.charset.unicode.UTF8Charset
 import charset4cj.charset.encoding.Decoder
 import std.io.ByteBuffer
+import ohos.hilog.Hilog
 
 public abstract class AuthUri {
     public static let NOT_FOUND: Int64 = -1

@@ -29,15 +29,10 @@
   path-option = ["${X86_64_OHOS_LIBS}", "${X86_64_OHOS_MACRO_LIBS}", "${X86_64_OHOS_KIT_LIBS}", "${DEVECO_CANGJIE_HOME}/linux_ohos_x86_64_llvm/dynamic/stdx"]
 
 [target.x86_64-unknown-windows-gnu.bin-dependencies]
-  path-option = ["${X86_64_LIBS}", "${X86_64_MACRO_LIBS}", "${DEVECO_CANGJIE_HOME}/windows_x86_64_llvm/dynamic/stdx"]
+  path-option = ["${X86_64_LIBS}", "${X86_64_MACRO_LIBS}", "${DEVECO_CANGJIE_HOME}/windows_x86_64_llvm/dynamic/stdx" ]
   package-option = {}
 
 [dependencies]
   [dependencies.charset4cj]
     tag = "v1.0.4"
     git = "https://gitcode.com/Cangjie-TPC/charset4cj.git"
-
-[ffi]
-  [ffi.c]
-    [ffi.c.crypto]
-      path = "./libs/${ABI}/"

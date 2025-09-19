@@ -62,7 +62,7 @@ public class EndSessionResponse_Builder {
         mRequest = request
     }
 
-    public func fromUri(uri: Uri): EndSessionResponse_Builder {
+    public func fromUri(uri: AuthUri): EndSessionResponse_Builder {
         return this
     }
     public func setState(state: String): EndSessionResponse_Builder {

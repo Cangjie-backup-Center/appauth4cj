@@ -37,26 +37,13 @@ class Intent {
 
     }
 
-    public func setData(data: Uri){
+    public func setData(data: AuthUri){
 
     }
     public func addFlags(data: Int){
 
     }
 
-}
-
-public class Uri  <: ToString {
-    var s = ""
-    public init(){
-        s = "ss"
-    }
-    public func toString(): String {
-        return ""
-    }
-    public func toInt(): Int64{
-       return 0
-    }
 }
 
 public class EndSessionRequest<: AuthorizationManagementRequest {
@@ -116,8 +103,8 @@ public class EndSessionRequest<: AuthorizationManagementRequest {
         return additionalParameters
     }
 
-    public func toUri(): Uri {
-        return Uri()
+    public func toUri(): AuthUri {
+        return Uri_Builder().build()
     }
 
     public func jsonSerialize(): JsonObject {
@@ -140,7 +127,7 @@ public class EndSessionRequest<: AuthorizationManagementRequest {
     	return EndSessionRequest(
                 AuthorizationServiceConfiguration.fromJson(json[KEY_CONFIGURATION].asObject()),
                 JsonUtil.getStringIfDefined(json, KEY_ID_TOKEN_HINT),
-                JsonUtil.getUriIfDefined(json, KEY_POST_LOGOUT_REDIRECT_URI)(),
+                JsonUtil.getUriIfDefined(json, KEY_POST_LOGOUT_REDIRECT_URI),
                 JsonUtil.getStringIfDefined(json, KEY_STATE),
                 JsonUtil.getStringIfDefined(json, KEY_UI_LOCALES),
                 JsonUtil.getStringMap(json, KEY_ADDITIONAL_PARAMETERS))

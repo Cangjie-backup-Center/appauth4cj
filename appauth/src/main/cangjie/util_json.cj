@@ -454,6 +454,14 @@ class JsonUtil {
 
     public static func get<T>(json: JsonObject, field: String): Unit {}
 
+    public static func get<T>(json: JsonObject, field: Field<T>): T {
+        return field.defaultValue.getOrThrow()
+    }
+
+    public static func get<T>(json: JsonObject, field: ListField<T>): Array<T> {
+        return field.defaultValue.toArray()
+    }
+
     public static func get(): Unit {}
 }
 

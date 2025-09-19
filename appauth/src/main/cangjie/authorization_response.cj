@@ -135,7 +135,7 @@ public class AuthorizationResponse <: AuthorizationManagementResponse {
      * 将对象序列化为JSON字符串
      * @return JSON字符串
      */
-    public override func jsonSerializeString(): String {
+    public func jsonSerializeString(): String {
         return jsonSerialize().toString()
     }
 

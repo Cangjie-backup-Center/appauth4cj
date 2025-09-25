@@ -27,6 +27,7 @@ class EntryView {
         Row {
             Column {
                     Button("EndSessionResponse_EndSessionRequest").width(100.percent).height(50).fontSize(18).margin(top: 10).id("EndSessionResponse_EndSessionRequest").onClick({evt =>Router.push(url:"EndSessionResponse_EndSessionRequest")})
+                    Button("EndSessionResponse_EndSessionRequest2").width(100.percent).height(50).fontSize(18).margin(top: 10).id("EndSessionResponse_EndSessionRequest2").onClick({evt =>Router.push(url:"EndSessionResponse_EndSessionRequest2")})
 
             }.width(100.percent)
         }.height(100.percent)

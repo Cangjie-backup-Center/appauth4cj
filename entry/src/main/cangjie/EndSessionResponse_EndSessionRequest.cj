@@ -15,6 +15,9 @@ import appauth.EndSessionRequest
 import stdx.encoding.json.JsonValue
 import stdx.encoding.json.JsonString
 import ohos.hilog.Hilog
+import std.regex.Regex
+import std.regex.RegexOption
+import stdx.encoding.json.JsonObject
 
 @Entry
 @Component
@@ -111,42 +114,6 @@ class EndSessionResponse_EndSessionRequest {
                          var request = EndSessionRequest_Builder(TestValues.getTestServiceConfig()).setUiLocalesValues([]).build()
                         message = " UiLocales: " + request.uiLocales.toString() + "size: " + request.getUiLocales().size.toString()
                     }
-
-                    Button("EndSessionRequest_test9").fontSize(14).id("EndSessionRequest_test9").onClick {
-                        =>
-                            var additionalParams = HashMap<String, String>()
-
-                            additionalParams.add(EndSessionRequest.PARAM_STATE, "$TAT3")
-                            additionalParams.add("xxx", "$TAT2")
-                            var request = EndSessionRequest_Builder(TestValues.getTestServiceConfig()).setAdditionalParameters(additionalParams).build()
-                            message = " additionalParameters: " + request.geAdditionalParameters().size.toString()
-                    }
-                    Button("EndSessionRequest_test10").fontSize(14).id("EndSessionRequest_test10").onClick {
-                        =>
-                            var request = EndSessionRequest_Builder(TestValues.getTestServiceConfig1()).setIdTokenHint("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2V4YW1wbGUuY29tIiwic3ViIjoiMTIzNDU2Nzg5IiwiYXVkIjoiY29tLmV4YW1wbGUuYXBwIiwiaWF0IjoxNTE2MjM5MDIyLCJleHAiOjE1MTYyNDI2MjIsIm5vbmNlIjpudWxsfQ").build()
-                            var serializeString = request.jsonSerializeString()
-
-                            message = " jsonSerializeString: ${serializeString}"
-                    }
-
-                    Button("EndSessionRequest_test11").fontSize(14).id("EndSessionRequest_test10").onClick {
-                        =>
-                            var request = EndSessionRequest_Builder(TestValues.getTestServiceConfig1()).setIdTokenHint("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2V4YW1wbGUuY29tIiwic3ViIjoiMTIzNDU2Nzg5IiwiYXVkIjoiY29tLmV4YW1wbGUuYXBwIiwiaWF0IjoxNTE2MjM5MDIyLCJleHAiOjE1MTYyNDI2MjIsIm5vbmNlIjpudWxsfQ").build()
-                            var serialize = request.jsonSerialize()
-
-                            var de = EndSessionRequest.jsonDeserialize(serialize)
-
-
-                            message = " jsonDeserialize :  ${de.getState()}  ${de.getIdTokenHint()}"
-                    }
-
-                    Button("EndSessionRequest_test12").fontSize(14).id("EndSessionRequest_test10").onClick {
-                        =>
-                            var s = ""
-                            var z = JsonString(s)
-                            message = " jsonSerializeString: ${z.toString()}"
-                    }
-
                 }
                 .width(100.percent)
             }

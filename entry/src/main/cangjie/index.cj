@@ -14,6 +14,8 @@ internal import ohos.state_manage.LocalStorage
 import ohos.state_macro_manage.Entry
 import ohos.state_macro_manage.Component
 import ohos.state_macro_manage.State
+import ohos.component.Button
+import ohos.router.Router
 
 @Entry
 @Component
@@ -24,12 +26,8 @@ class EntryView {
     func build() {
         Row {
             Column {
-                Text(this.message)
-                    .fontSize(50)
-                    .fontWeight(FontWeight.Bold)
-                    .onClick {
-                        evt => this.message = "Hello Cangjie"
-                    }
+                    Button("EndSessionResponse_EndSessionRequest").width(100.percent).height(50).fontSize(18).margin(top: 10).id("EndSessionResponse_EndSessionRequest").onClick({evt =>Router.push(url:"EndSessionResponse_EndSessionRequest")})
+
             }.width(100.percent)
         }.height(100.percent)
     }

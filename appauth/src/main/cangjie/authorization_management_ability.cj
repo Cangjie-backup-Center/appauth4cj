@@ -51,7 +51,7 @@ class AuthorizationManagementActivity <: AbilityStage  {
         return createStartIntent(context, request, authIntent, Option<PendingIntent>.None, Option<PendingIntent>.None);
     }
 
-    static func createResponseHandlingIntent(context: Context, responseUri: Uri): Intent {
+    static func createResponseHandlingIntent(context: Context, responseUri: AuthUri): Intent {
         let intent = createBaseIntent(context);
         intent.setData(responseUri);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -87,7 +87,7 @@ class AuthorizationManagementActivity <: AbilityStage  {
     }
 
     private func handleAuthorizationComplete() {
-        let responseUri = Uri()
+        let responseUri = Uri_Builder().build()
         let responseData = extractResponseData(responseUri);
         if (responseData.isNone()) {
             throw Exception("Failed to extract OAuth2 response from redirect");
@@ -136,7 +136,7 @@ class AuthorizationManagementActivity <: AbilityStage  {
         }
     }
 
-    private func extractResponseData(responseUri: Uri): ?Intent {
+    private func extractResponseData(responseUri: AuthUri): ?Intent {
         return Intent()
 
     }

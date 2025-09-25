@@ -12,6 +12,8 @@ import std.collection.ArrayList
 import std.collection.TreeMap
 import std.collection.HashMap
 import ohos.component.List
+import ohos.hilog.Hilog
+import stdx.encoding.json.JsonString
 
 class JsonUtil {
     private init() {}
@@ -102,11 +104,11 @@ class JsonUtil {
      */
     public static func putIfNotNull(json: JsonObject, field: String, value: ?String): Unit {
         if (let Some(v) <- value) {
-            try {
-                json.put(field, JsonValue.fromStr(v))
-            } catch (ex: JsonException) {
-                throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
-            }
+            	try {
+                    json.put(field, JsonString(v))
+                } catch (ex: JsonException) {
+                    throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
+                }
         }
     }
 
@@ -455,6 +457,17 @@ class JsonUtil {
     public static func get<T>(json: JsonObject, field: String): Unit {}
 
     public static func get<T>(json: JsonObject, field: Field<T>): T {
+        try {
+            if (!json.containsKey(field.key)) {
+                return field.defaultValue()
+            }
+            return field.convert(json.get(field.key)())
+        } catch (e: IllegalStateException) {
+            // all appropriate steps are taken above to avoid a JSONException. If it is still
+            // thrown, indicating an implementation change, throw an exception
+            throw IllegalStateException("unexpected JSONException ${e.toString()}")
+        }
+
         return field.defaultValue.getOrThrow()
     }
 

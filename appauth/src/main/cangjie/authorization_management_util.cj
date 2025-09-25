@@ -32,7 +32,7 @@ public class AuthorizationManagementUtil {
         throw IllegalArgumentException("No AuthorizationManagementRequest found matching to this json schema");
     }
 
-    static func responseWith(request: AuthorizationManagementRequest, uri: Uri): AuthorizationManagementResponse {
+    static func responseWith(request: AuthorizationManagementRequest, uri: AuthUri): AuthorizationManagementResponse {
 
        throw IllegalArgumentException("Malformed request or uri")
     }

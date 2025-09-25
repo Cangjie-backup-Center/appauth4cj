@@ -92,8 +92,6 @@ public class AuthorizationServiceDiscovery {
 
     public init(discoveryDoc: JsonObject) {
         this.docJson = discoveryDoc
-        Hilog.error(0,"xx","xxc ${docJson.containsKey("authorization_endpoint")}")
-        Hilog.error(0,"xx","xxc ${docJson.get("authorization_endpoint").toString()}")
         for (mandatory in MANDATORY_METADATA) {
             if (!this.docJson.containsKey(mandatory)) {
                 throw MissingArgumentException(mandatory)
@@ -102,6 +100,7 @@ public class AuthorizationServiceDiscovery {
     }
 
     private func get<T>(field: Field<T>): T {
+
         return JsonUtil.get(docJson, field)
     }
 

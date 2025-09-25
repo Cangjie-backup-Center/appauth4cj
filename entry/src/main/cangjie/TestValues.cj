@@ -6,6 +6,8 @@ import stdx.encoding.json.JsonArray
 import appauth.AuthorizationServiceConfiguration
 import stdx.encoding.json.*
 import ohos.hilog.Hilog
+import appauth.UriUtil
+import appauth.AuthUri
 
 public class TestValues {
 
@@ -13,7 +15,7 @@ public class TestValues {
     public static let TEST_STATE: String = "$TAT3"
     public static let TEST_NONCE: String = "NONC3"
     public static let TEST_APP_SCHEME: String = "com.test.app"
-//    public static let TEST_APP_REDIRECT_URI: Uri = Uri.parse(TEST_APP_SCHEME + ":/oidc_callback")
+    public static let TEST_APP_REDIRECT_URI: AuthUri = AuthUri.parse(TEST_APP_SCHEME + ":/oidc_callback")
 //    public static let TEST_SCOPE: String = "openid email"
 //    public static let TEST_IDP_AUTH_ENDPOINT: Uri = Uri.parse("https://testidp.example.com/authorize")
 //    public static let TEST_IDP_TOKEN_ENDPOINT: Uri = Uri.parse("https://testidp.example.com/token")
@@ -90,6 +92,10 @@ public class TestValues {
     public static func getTestServiceConfig(): AuthorizationServiceConfiguration {
         getTestDiscoveryDocument()
         return AuthorizationServiceConfiguration()
+    }
+
+    public static func getTestServiceConfig1(): AuthorizationServiceConfiguration {
+        return AuthorizationServiceConfiguration(getTestDiscoveryDocument())
     }
 //
 //    public static func getMinimalAuthRequestBuilder(responseType: String): AuthorizationRequest.Builder {

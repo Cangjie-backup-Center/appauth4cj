@@ -8,6 +8,10 @@ import stdx.encoding.json.*
 import ohos.hilog.Hilog
 import appauth.UriUtil
 import appauth.AuthUri
+import appauth.AuthorizationRequest_Builder
+import appauth.AuthorizationRequest_Scope
+import appauth.ResponseTypeValues
+import appauth.AuthorizationRequest
 
 public class TestValues {
 
@@ -16,16 +20,17 @@ public class TestValues {
     public static let TEST_NONCE: String = "NONC3"
     public static let TEST_APP_SCHEME: String = "com.test.app"
     public static let TEST_APP_REDIRECT_URI: AuthUri = AuthUri.parse(TEST_APP_SCHEME + ":/oidc_callback")
-//    public static let TEST_SCOPE: String = "openid email"
-//    public static let TEST_IDP_AUTH_ENDPOINT: Uri = Uri.parse("https://testidp.example.com/authorize")
-//    public static let TEST_IDP_TOKEN_ENDPOINT: Uri = Uri.parse("https://testidp.example.com/token")
-//    public static let TEST_IDP_REGISTRATION_ENDPOINT: Uri = Uri.parse("https://testidp.example.com/token")
+    public static let TEST_SCOPE: String = "openid email"
+    public static let TEST_IDP_AUTH_ENDPOINT: AuthUri = AuthUri.parse("https://testidp.example.com/authorize")
+    public static let TEST_IDP_TOKEN_ENDPOINT: AuthUri = AuthUri.parse("https://testidp.example.com/token")
+    public static let TEST_IDP_REGISTRATION_ENDPOINT: AuthUri = AuthUri.parse("https://testidp.example.com/token")
 
     public static let TEST_CODE_VERIFIER: String = "0123456789_0123456789_0123456789_0123456789"
     public static let TEST_AUTH_CODE: String = "zxcvbnmjk"
     public static let TEST_ACCESS_TOKEN: String = "aaabbbccc"
     public static let TEST_ACCESS_TOKEN_EXPIRATION_TIME: Int64 = 120000 // two minutes
     public static let TEST_ISSUER: String = "https://test.issuer"
+    public static let TEST_ID_TOKEN: String = "token"
 //    public static let TEST_ID_TOKEN: String = IdTokenTest.getUnsignedIdToken(
 //        TEST_ISSUER,
 //        TEST_SUBJECT,
@@ -53,6 +58,8 @@ public class TestValues {
     static let TEST_SCOPES_SUPPORTED: String = "[\"openid\", \"profile\"]"
     static let TEST_TOKEN_ENDPOINT_AUTH_METHODS: String = "[\"client_secret_post\", \"client_secret_basic\"]"
     static let TEST_CLAIMS_SUPPORTED: String = "[\"aud\", \"exp\"]"
+
+    private static var configuration: ?AuthorizationServiceConfiguration = Option<AuthorizationServiceConfiguration>.None
 
     public static func toJson(strings: Array<String>): String {
         var jsonArray = JsonArray()
@@ -89,6 +96,16 @@ public class TestValues {
         }
     }
 
+    public static func setConfiguration(authorizationEndpointUri: String, tokenEndpointUri: String) {
+        var c = AuthorizationServiceConfiguration(AuthUri.parse(authorizationEndpointUri), AuthUri.parse(tokenEndpointUri))
+    	configuration = c
+    }
+
+    public static func getTestServiceConfigFromRaw(): AuthorizationServiceConfiguration {
+        getTestDiscoveryDocument()
+        return configuration.getOrThrow()
+    }
+
     public static func getTestServiceConfig(): AuthorizationServiceConfiguration {
         return AuthorizationServiceConfiguration(getTestDiscoveryDocument())
     }
@@ -96,20 +113,22 @@ public class TestValues {
     public static func getTestServiceConfig1(): AuthorizationServiceConfiguration {
         return AuthorizationServiceConfiguration(getTestDiscoveryDocument())
     }
-//
-//    public static func getMinimalAuthRequestBuilder(responseType: String): AuthorizationRequest.Builder {
-//        return new AuthorizationRequest.Builder(
-//                getTestServiceConfig(),
-//                TEST_CLIENT_ID,
-//                responseType,
-//                TEST_APP_REDIRECT_URI)
-//    }
-//
-//    public static func getTestAuthRequestBuilder(): AuthorizationRequest.Builder {
-//        return getMinimalAuthRequestBuilder(ResponseTypeValues.CODE)
-//                .setScopes(AuthorizationRequest.Scope.OPENID, AuthorizationRequest.Scope.EMAIL)
-//                .setCodeVerifier(TEST_CODE_VERIFIER)
-//    }
+
+    public static func getMinimalAuthRequestBuilder(responseType: String): AuthorizationRequest_Builder {
+        return AuthorizationRequest_Builder(
+                getTestServiceConfig(),
+                TEST_CLIENT_ID,
+                responseType,
+                TEST_APP_REDIRECT_URI)
+    }
+
+    public static func getTestAuthRequestBuilder(): AuthorizationRequest_Builder {
+        var tmp = [AuthorizationRequest_Scope.OPENID, AuthorizationRequest_Scope.EMAIL]
+        return getMinimalAuthRequestBuilder(ResponseTypeValues.CODE)
+                .setScopes(tmp)
+                .setCodeVerifier(TEST_CODE_VERIFIER)
+    }
+
 //
 //    public static func getTestEndSessionRequestBuilder(): EndSessionRequest.Builder {
 //        return new EndSessionRequest.Builder(getTestServiceConfig())
@@ -117,11 +136,11 @@ public class TestValues {
 //            .setPostLogoutRedirectUri(TEST_APP_REDIRECT_URI)
 //    }
 //
-//    public static func getTestAuthRequest(): AuthorizationRequest {
-//        return getTestAuthRequestBuilder()
-//            .setNonce(null)
-//            .build()
-//    }
+    public static func getTestAuthRequest(): AuthorizationRequest {
+        return getTestAuthRequestBuilder()
+            .setNonce("nonce")
+            .build()
+    }
 //
 //    public static func getTestEndSessionRequest(): EndSessionRequest {
 //        return getTestEndSessionRequestBuilder()
@@ -186,12 +205,13 @@ public class TestValues {
 //                .build()
 //    }
 //
-//    public static func getTestIdTokenWithNonce(nonce: String): String {
+        public static func getTestIdTokenWithNonce(nonce: String): String {
 //        return IdTokenTest.getUnsignedIdToken(
 //            TEST_ISSUER,
 //            TEST_SUBJECT,
 //            TEST_CLIENT_ID,
 //            nonce
 //        )
-//    }
+            return ""
+        }
 }

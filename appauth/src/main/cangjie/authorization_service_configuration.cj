@@ -14,18 +14,15 @@ public class AuthorizationServiceConfiguration {
     private static let KEY_DISCOVERY_DOC: String = "discoveryDoc"
     private static let KEY_END_SESSION_ENPOINT: String = "endSessionEndpoint"
 
-    private var authorizationEndpoint: ?AuthUri = Option<AuthUri>.None
+    public var authorizationEndpoint: ?AuthUri = Option<AuthUri>.None
 
-    private var tokenEndpoint: ?AuthUri = Option<AuthUri>.None
+    public var tokenEndpoint: ?AuthUri = Option<AuthUri>.None
 
     public var endSessionEndpoint: ?AuthUri = Option<AuthUri>.None
 
     private var registrationEndpoint: ?AuthUri = Option<AuthUri>.None
 
-    private var discoveryDoc: ?AuthorizationServiceDiscovery = Option<AuthorizationServiceDiscovery>.None
-
-    public init() {
-    }
+    public var discoveryDoc: ?AuthorizationServiceDiscovery = Option<AuthorizationServiceDiscovery>.None
 
     public init(authorizationEndpoint: AuthUri, tokenEndpoint: AuthUri) {
         this(authorizationEndpoint, tokenEndpoint, Option<AuthUri>.None)
@@ -42,6 +39,7 @@ public class AuthorizationServiceConfiguration {
         this.endSessionEndpoint = endSessionEndpoint
         this.discoveryDoc = Option<AuthorizationServiceDiscovery>.None
     }
+
     public init(discoveryDoc: AuthorizationServiceDiscovery) {
         this.discoveryDoc = discoveryDoc
         this.authorizationEndpoint = discoveryDoc.getAuthorizationEndpoint()

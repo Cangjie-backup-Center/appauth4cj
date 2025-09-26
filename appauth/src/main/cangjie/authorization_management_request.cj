@@ -8,5 +8,5 @@ public interface AuthorizationManagementRequest {
     func jsonSerialize(): JsonObject
     func jsonSerializeString(): String
     func getState(): String
-//    func toUri(): Uri
+    func toUri(): AuthUri
 }

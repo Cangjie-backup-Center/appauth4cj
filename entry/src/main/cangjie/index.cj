@@ -45,13 +45,8 @@ class EntryView {
     func build() {
         Row {
             Column {
-                Button("EndSessionResponse_EndSessionRequest")
-                    .width(100.percent)
-                    .height(50)
-                    .fontSize(18)
-                    .margin(top: 10)
-                    .id("EndSessionResponse_EndSessionRequest")
-                    .onClick({evt => Router.push(url: "EndSessionResponse_EndSessionRequest")})
+                    Button("EndSessionResponse_EndSessionRequest").width(100.percent).height(50).fontSize(18).margin(top: 10).id("EndSessionResponse_EndSessionRequest").onClick({evt =>Router.push(url:"EndSessionResponse_EndSessionRequest")})
+                    Button("EndSessionResponse_EndSessionRequest2").width(100.percent).height(50).fontSize(18).margin(top: 10).id("EndSessionResponse_EndSessionRequest2").onClick({evt =>Router.push(url:"EndSessionResponse_EndSessionRequest2")})
 
                 Button("EndSessionResponse_EndSessionRequest2")
                     .width(100.percent)
@@ -76,7 +71,32 @@ class EntryView {
                     .margin(top: 10)
                     .id("AuthorizationResponseTest")
                     .onClick({evt => Router.push(url: "AuthorizationResponseTest")})
+                    .id("AuthorizationExceptionTest")
+                    .onClick({evt => Router.push(url: "AuthorizationExceptionTest")})
 
+                Button("AuthorizationManagementActivityTest")
+                    .width(100.percent)
+                    .height(50)
+                    .fontSize(18)
+                    .margin(top: 10)
+                    .id("AuthorizationManagementActivityTest")
+                    .onClick({evt => Router.push(url: "AuthorizationManagementActivityTest")})
+
+                Button("AuthorizationServiceConfigurationTest")
+                    .width(100.percent)
+                    .height(50)
+                    .fontSize(18)
+                    .margin(top: 10)
+                    .id("AuthorizationServiceConfigurationTest")
+                    .onClick({evt => Router.push(url: "AuthorizationServiceConfigurationTest")})
+
+                Button("AuthorizationServiceDiscoveryTest")
+                    .width(100.percent)
+                    .height(50)
+                    .fontSize(18)
+                    .margin(top: 10)
+                    .id("AuthorizationServiceDiscoveryTest")
+                    .onClick({evt => Router.push(url: "AuthorizationServiceDiscoveryTest")})
             }.width(100.percent)
         }.height(100.percent)
     }

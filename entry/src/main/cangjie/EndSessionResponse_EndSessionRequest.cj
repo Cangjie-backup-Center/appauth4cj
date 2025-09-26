@@ -59,8 +59,8 @@ class EndSessionResponse_EndSessionRequest {
 
                     Button("tt").fontSize(14).id("tt").onClick {
                         =>
-
-                        message = "JsonValue.fromStr(s).toString()"
+//                        var s = "https://example.com"
+//                        JsonValue.fromStr(s)
 
                     }
                     Button("EndSessionRequest_test1").fontSize(14).id("EndSessionRequest_test1").onClick {

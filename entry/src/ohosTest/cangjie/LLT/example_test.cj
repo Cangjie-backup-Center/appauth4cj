@@ -42,11 +42,31 @@ class TestExample {
                         driver.findComponent(On().id("EndSessionRequest_test7")).click()
         driver.delayMs(1500)
                         driver.findComponent(On().id("EndSessionRequest_test8")).click()
+
         driver.delayMs(1500)
+
+        driver.pressBack()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("EndSessionResponse_EndSessionRequest2")).click()
+        driver.delayMs(1500)
+
                         driver.findComponent(On().id("EndSessionRequest_test9")).click()
         driver.delayMs(1500)
 
                                 driver.findComponent(On().id("EndSessionRequest_test10")).click()
+        driver.delayMs(1500)
+
+                                        driver.findComponent(On().id("EndSessionRequest_test11")).click()
+        driver.delayMs(1500)
+
+                                        driver.findComponent(On().id("EndSessionRequest_test12")).click()
+        driver.delayMs(1500)
+                                        driver.findComponent(On().id("EndSessionResponse_test13")).click()
+        driver.delayMs(1500)
+                                        driver.findComponent(On().id("EndSessionResponse_test14")).click()
+        driver.delayMs(1500)
+                                        driver.findComponent(On().id("EndSessionRequest_test15")).click()
         driver.delayMs(1500)
     }
 }

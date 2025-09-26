@@ -7,6 +7,8 @@ import std.collection.HashSet
 import std.collection.Set
 import std.collection.Map
 import stdx.encoding.json.JsonObject
+import std.collection.map
+import ohos.hilog.Hilog
 
 
 class PendingIntent {
@@ -104,7 +106,19 @@ public class EndSessionRequest<: AuthorizationManagementRequest {
     }
 
     public func toUri(): AuthUri {
-        return Uri_Builder().build()
+        var uriBuilder =  Uri_Builder()
+        UriUtil.appendQueryParameterIfNotNull(uriBuilder, PARAM_ID_TOKEN_HINT, idTokenHint)
+        UriUtil.appendQueryParameterIfNotNull(uriBuilder, PARAM_STATE, state);
+        UriUtil.appendQueryParameterIfNotNull(uriBuilder, PARAM_UI_LOCALES, uiLocales);
+        if (let Some(rUri) <- postLogoutRedirectUri) {
+        	uriBuilder.appendQueryParameter(PARAM_POST_LOGOUT_REDIRECT_URI,
+                    rUri.toString())
+        }
+        var keys = additionalParameters.keys()
+        for (key in keys) {
+            uriBuilder.appendQueryParameter(key, additionalParameters.get(key).getOrThrow())
+        }
+        return uriBuilder.build()
     }
 
     public func jsonSerialize(): JsonObject {

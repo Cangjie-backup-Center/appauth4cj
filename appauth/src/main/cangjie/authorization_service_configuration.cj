@@ -18,7 +18,7 @@ public class AuthorizationServiceConfiguration {
 
     private var tokenEndpoint: ?AuthUri = Option<AuthUri>.None
 
-    private var endSessionEndpoint: ?AuthUri = Option<AuthUri>.None
+    public var endSessionEndpoint: ?AuthUri = Option<AuthUri>.None
 
     private var registrationEndpoint: ?AuthUri = Option<AuthUri>.None
 

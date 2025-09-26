@@ -90,8 +90,7 @@ public class TestValues {
     }
 
     public static func getTestServiceConfig(): AuthorizationServiceConfiguration {
-        getTestDiscoveryDocument()
-        return AuthorizationServiceConfiguration()
+        return AuthorizationServiceConfiguration(getTestDiscoveryDocument())
     }
 
     public static func getTestServiceConfig1(): AuthorizationServiceConfiguration {

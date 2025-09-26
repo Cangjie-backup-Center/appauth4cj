@@ -14,7 +14,7 @@ public class EndSessionResponse <: AuthorizationManagementResponse {
     public static let KEY_REQUEST = "request"
     public static let KEY_STATE = "state"
 
-    var request: EndSessionRequest
+    public var request: EndSessionRequest
 
     var state: String
 

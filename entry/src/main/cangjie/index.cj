@@ -16,20 +16,116 @@ import ohos.state_macro_manage.Component
 import ohos.state_macro_manage.State
 import ohos.component.Button
 import ohos.router.Router
+import ohos.resource_manager.*
+import stdx.encoding.json.*
 
 @Entry
 @Component
 class EntryView {
     @State
     var message: String = "Hello World"
+    @State
+    var requestMessage: String = "" // 请求数据显示
+    @State
+    var responseMessage: String = "" // 返回数据显示
+
+    var configIsReady: Bool = true
+    var clientId: String = ""
+    var redirectUri: String = ""
+    var responseType: String = ""
+    var authorizationScope: String = ""
+    var authorizationEndpointUri: String = ""
+    var tokenEndpointUri: String = ""
+
+    protected override func aboutToAppear() {
+        // 授权流程中的真实数据，真机上验证
+        initData()
+    }
 
     func build() {
         Row {
             Column {
-                    Button("EndSessionResponse_EndSessionRequest").width(100.percent).height(50).fontSize(18).margin(top: 10).id("EndSessionResponse_EndSessionRequest").onClick({evt =>Router.push(url:"EndSessionResponse_EndSessionRequest")})
-                    Button("EndSessionResponse_EndSessionRequest2").width(100.percent).height(50).fontSize(18).margin(top: 10).id("EndSessionResponse_EndSessionRequest2").onClick({evt =>Router.push(url:"EndSessionResponse_EndSessionRequest2")})
+                Button("EndSessionResponse_EndSessionRequest")
+                    .width(100.percent)
+                    .height(50)
+                    .fontSize(18)
+                    .margin(top: 10)
+                    .id("EndSessionResponse_EndSessionRequest")
+                    .onClick({evt => Router.push(url: "EndSessionResponse_EndSessionRequest")})
+
+                Button("EndSessionResponse_EndSessionRequest2")
+                    .width(100.percent)
+                    .height(50)
+                    .fontSize(18)
+                    .margin(top: 10)
+                    .id("EndSessionResponse_EndSessionRequest2")
+                    .onClick({evt => Router.push(url: "EndSessionResponse_EndSessionRequest2")})
+
+                Button("AuthorizationRequestTest")
+                    .width(100.percent)
+                    .height(50)
+                    .fontSize(18)
+                    .margin(top: 10)
+                    .id("AuthorizationRequestTest")
+                    .onClick({evt => Router.push(url: "AuthorizationRequestTest")})
+
+                Button("AuthorizationResponseTest")
+                    .width(100.percent)
+                    .height(50)
+                    .fontSize(18)
+                    .margin(top: 10)
+                    .id("AuthorizationResponseTest")
+                    .onClick({evt => Router.push(url: "AuthorizationResponseTest")})
 
             }.width(100.percent)
         }.height(100.percent)
+    }
+
+    private func initData() {
+        let stageContext = Global.getCurrentStageContext()
+        let resMgr = ResourceManager.getResourceManager(stageContext)
+        // 读取auth_config.json文件
+        var config = String.fromUtf8(resMgr.getRawFileContent("auth_config.json"))
+        var configJson = JsonValue.fromStr(config).asObject()
+
+        var client_id = configJson.get("client_id")
+        if (client_id.isNone()) {
+        	configIsReady = false
+            requestMessage = "${requestMessage}client_id 字段无数据，请确认配置文件是否正确\n"
+        } else {
+            clientId = client_id.getOrThrow().asString().getValue()
+        }
+        var redirect_uri = configJson.get("redirect_uri")
+        if (redirect_uri.isNone()) {
+            configIsReady = false
+            requestMessage = "${requestMessage}redirect_uri 字段无数据，请确认配置文件是否正确\n"
+        } else {
+            redirectUri = redirect_uri.getOrThrow().asString().getValue()
+        }
+
+        var response_type = configJson.get("response_type")
+        if (response_type.isNone()) {
+            configIsReady = false
+            requestMessage = "${requestMessage}response_type 字段无数据，请确认配置文件是否正确\n"
+        } else {
+            responseType = response_type.getOrThrow().asString().getValue()
+        }
+
+        var authorization_endpoint_uri = configJson.get("authorization_endpoint_uri")
+        if (authorization_endpoint_uri.isNone()) {
+            configIsReady = false
+            requestMessage = "${requestMessage}authorization_endpoint_uri 字段无数据，请确认配置文件是否正确\n"
+        } else {
+            authorizationEndpointUri = authorization_endpoint_uri.getOrThrow().asString().getValue()
+        }
+        var token_endpoint_uri = configJson.get("token_endpoint_uri")
+        if (token_endpoint_uri.isNone()) {
+            configIsReady = false
+            requestMessage = "${requestMessage}token_endpoint_uri 字段无数据，请确认配置文件是否正确\n"
+        } else {
+            tokenEndpointUri = token_endpoint_uri.getOrThrow().asString().getValue()
+        }
+
+        TestValues.setConfiguration(authorizationEndpointUri, tokenEndpointUri)
     }
 }

@@ -117,7 +117,7 @@ public class TokenRequest {
      */
     public func jsonSerialize(): JsonObject {
         var json: JsonObject = JsonObject()
-//TODO:        JsonUtil.put(json, KEY_CONFIGURATION, configuration.toJson())
+        JsonUtil.put(json, KEY_CONFIGURATION, configuration.toJson())
         JsonUtil.put(json, KEY_CLIENT_ID, clientId)
         JsonUtil.putIfNotNull(json, KEY_NONCE, nonce)
         JsonUtil.put(json, KEY_GRANT_TYPE, grantType)
@@ -145,8 +145,7 @@ public class TokenRequest {
      */
     public static func jsonDeserialize(json: JsonObject): TokenRequest {
         return TokenRequest(
-//TODO:                AuthorizationServiceConfiguration.fromJson(json.getJSONObject(KEY_CONFIGURATION)),
-                AuthorizationServiceConfiguration(),
+                AuthorizationServiceConfiguration.fromJson(json.get(KEY_CONFIGURATION).getOrThrow().toString()),
                 JsonUtil.getString(json, KEY_CLIENT_ID),
                 JsonUtil.getStringIfDefined(json, KEY_NONCE),
                 JsonUtil.getString(json, KEY_GRANT_TYPE),
@@ -222,7 +221,6 @@ public class TokenRequest_Builder {
      * @return TokenRequest_Builder对象
      */
     public func setNonce(nonce: String): TokenRequest_Builder {
-        // TODO: 这里android判断入参是空之后设置了null，需要确认是不是""的空值不可以，还有其他地方也有类似的情况，后续统一修改
         mNonce = nonce
     	return this
     }
@@ -248,7 +246,9 @@ public class TokenRequest_Builder {
      * @return TokenRequest_Builder对象
      */
     public func setRedirectUri(redirectUri: AuthUri): TokenRequest_Builder {
-        // TODO: 这里有一个redirectUri.getScheme()的空值检测
+        if (redirectUri.getScheme().isEmpty()) {
+        	throw NoneValueException("redirectUri must have a scheme")
+        }
         mRedirectUri = redirectUri
     	return this
     }
@@ -357,7 +357,7 @@ public class TokenRequest_Builder {
     }
 
     private func inferGrantType(): String {
-        if (!mGrantType.isEmpty()) { // TODO: 这里android判断mGrantType是否为null，不确定""的空值是不是正常可用的
+        if (!mGrantType.isEmpty()) {
         	return mGrantType
         } else if (!mAuthorizationCode.isEmpty()) {
         	return GrantTypeValues.AUTHORIZATION_CODE

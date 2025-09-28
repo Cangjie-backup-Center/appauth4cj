@@ -1,0 +1,12 @@
+{
+  "client_id": "4026246758784132559",
+  "redirect_uri": "https://com.cangjie.appauth4cj/oauth2redirect",
+  "authorization_scope": "openid",
+  "response_type": "code",
+  "authorization_endpoint_uri": "https://signin.aliyun.com/oauth2/v1/auth",
+  "token_endpoint_uri": "https://oauth.aliyun.com/v1/token",
+  "discovery_uri": "",
+  "registration_endpoint_uri": "",
+  "user_info_endpoint_uri": "",
+  "https_required": true
+}

@@ -103,7 +103,7 @@ public class CodeVerifierUtil {
         }
         var randomBytes: Array<UInt8> = Array<UInt8>(entropyBytes, repeat: 0)
         entropySource.nextBytes(randomBytes)
-        return toBase64String(randomBytes)
+        return Base64Utils.encodeUrlWithoutPadding(randomBytes)
     }
 
     /**

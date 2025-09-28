@@ -14,21 +14,21 @@ public class AuthorizationRequest <: AuthorizationManagementRequest{
     public static let CODE_CHALLENGE_METHOD_S256: String = "S256"
     public static let CODE_CHALLENGE_METHOD_PLAIN: String = "plain"
 
-    static let PARAM_CLIENT_ID: String = "client_id"
-    static let PARAM_CODE_CHALLENGE: String = "code_challenge"
-    static let PARAM_CODE_CHALLENGE_METHOD: String = "code_challenge_method"
-    static let PARAM_DISPLAY: String = "display"
-    static let PARAM_LOGIN_HINT: String = "login_hint"
-    static let PARAM_PROMPT: String = "prompt"
-    static let PARAM_UI_LOCALES: String = "ui_locales"
-    static let PARAM_REDIRECT_URI: String = "redirect_uri"
-    static let PARAM_RESPONSE_MODE: String = "response_mode"
-    static let PARAM_RESPONSE_TYPE: String = "response_type"
-    static let PARAM_SCOPE: String = "scope"
-    static let PARAM_STATE: String = "state"
-    static let PARAM_NONCE: String = "nonce"
-    static let PARAM_CLAIMS: String = "claims"
-    static let PARAM_CLAIMS_LOCALES: String = "claims_locales"
+    public static let PARAM_CLIENT_ID: String = "client_id"
+    public static let PARAM_CODE_CHALLENGE: String = "code_challenge"
+    public static let PARAM_CODE_CHALLENGE_METHOD: String = "code_challenge_method"
+    public static let PARAM_DISPLAY: String = "display"
+    public static let PARAM_LOGIN_HINT: String = "login_hint"
+    public static let PARAM_PROMPT: String = "prompt"
+    public static let PARAM_UI_LOCALES: String = "ui_locales"
+    public static let PARAM_REDIRECT_URI: String = "redirect_uri"
+    public static let PARAM_RESPONSE_MODE: String = "response_mode"
+    public static let PARAM_RESPONSE_TYPE: String = "response_type"
+    public static let PARAM_SCOPE: String = "scope"
+    public static let PARAM_STATE: String = "state"
+    public static let PARAM_NONCE: String = "nonce"
+    public static let PARAM_CLAIMS: String = "claims"
+    public static let PARAM_CLAIMS_LOCALES: String = "claims_locales"
 
     private static let PARAMS_ARRAY: Array<String> = [
         PARAM_CLIENT_ID,
@@ -170,10 +170,38 @@ public class AuthorizationRequest <: AuthorizationManagementRequest{
     	return AsciiStringListUtil.stringToSet(claimsLocales)
     }
 
-    // TODO: 需要从 configuration 中获取
-//    public override func toUri(): AuthUri {
-//    	return AuthUri.parse("")
-//    }
+    public override func toUri(): AuthUri {
+        var authorizationEndpoint = configuration.authorizationEndpoint.getOrThrow()
+
+    	var builder = authorizationEndpoint.buildUpon()
+            .appendQueryParameter(PARAM_REDIRECT_URI, redirectUri.toString())
+            .appendQueryParameter(PARAM_CLIENT_ID, clientId)
+            .appendQueryParameter(PARAM_RESPONSE_TYPE, responseType)
+
+        UriUtil.appendQueryParameterIfNotNull(builder, PARAM_DISPLAY, display)
+        UriUtil.appendQueryParameterIfNotNull(builder, PARAM_LOGIN_HINT, loginHint)
+        UriUtil.appendQueryParameterIfNotNull(builder, PARAM_PROMPT, prompt)
+        UriUtil.appendQueryParameterIfNotNull(builder, PARAM_UI_LOCALES, uiLocales)
+        UriUtil.appendQueryParameterIfNotNull(builder, PARAM_STATE, state)
+        UriUtil.appendQueryParameterIfNotNull(builder, PARAM_NONCE, nonce)
+        UriUtil.appendQueryParameterIfNotNull(builder, PARAM_SCOPE, scope)
+        UriUtil.appendQueryParameterIfNotNull(builder, PARAM_RESPONSE_MODE, responseMode)
+        
+        if (!codeVerifier.isEmpty()) {
+        	builder.appendQueryParameter(PARAM_CODE_CHALLENGE, codeVerifierChallenge)
+                .appendQueryParameter(PARAM_CODE_CHALLENGE_METHOD, codeVerifierChallengeMethod)
+        }
+
+        UriUtil.appendQueryParameterIfNotNull(builder, PARAM_CLAIMS, claims.toString())
+        UriUtil.appendQueryParameterIfNotNull(builder, PARAM_CLAIMS_LOCALES, claimsLocales)
+
+        var keys = additionalParameters.keys()
+        for (key in keys) {
+        	builder.appendQueryParameter(key, additionalParameters.get(key).getOrThrow())
+        }
+
+        return builder.build()
+    }
 
     /**
      * 将对象序列化为JSON对象
@@ -181,9 +209,7 @@ public class AuthorizationRequest <: AuthorizationManagementRequest{
      */
     public override func jsonSerialize(): JsonObject {
     	var json: JsonObject = JsonObject()
-        // TODO: 最后一个参数是configuration.toJson()
-        JsonUtil.put(json, KEY_CONFIGURATION, JsonObject())
-
+        JsonUtil.put(json, KEY_CONFIGURATION, configuration.toJson())
         JsonUtil.put(json, KEY_CLIENT_ID, clientId)
         JsonUtil.put(json, KEY_RESPONSE_TYPE, responseType)
         JsonUtil.put(json, KEY_REDIRECT_URI, redirectUri.toString())
@@ -221,8 +247,7 @@ public class AuthorizationRequest <: AuthorizationManagementRequest{
      */
     public static func jsonDeserialize(json: JsonObject): AuthorizationRequest {
     	return AuthorizationRequest(
-//TODO:                AuthorizationServiceConfiguration.fromJson(json.getJSONObject(KEY_CONFIGURATION)),
-                AuthorizationServiceConfiguration(),
+                AuthorizationServiceConfiguration.fromJson(json.get(KEY_CONFIGURATION).getOrThrow().asObject()),
                 JsonUtil.getString(json, KEY_CLIENT_ID),
                 JsonUtil.getString(json, KEY_RESPONSE_TYPE),
                 JsonUtil.getUri(json, KEY_REDIRECT_URI),

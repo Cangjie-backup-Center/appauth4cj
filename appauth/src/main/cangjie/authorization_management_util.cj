@@ -36,9 +36,4 @@ public class AuthorizationManagementUtil {
 
        throw IllegalArgumentException("Malformed request or uri")
     }
-
-    static func responseFrom(dataIntent: Intent): ?AuthorizationManagementResponse {
-
-        throw IllegalArgumentException("Malformed intent")
-    }
 }

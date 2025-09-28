@@ -144,7 +144,7 @@ public class AuthorizationException <: Exception {
     public var code: Int64
     public var error: String
     public var errorDescription: String
-    public var errorUri: AuthUri
+    public var errorUri: ?AuthUri
 
     private static func generalEx(code: Int64, errorDescription: String): AuthorizationException {
         var uri:AuthUri = Uri_Builder().build()
@@ -169,7 +169,7 @@ public class AuthorizationException <: Exception {
                 TYPE_OAUTH_REGISTRATION_ERROR, code, error, "", uri);
     }
 
-    init(typeValue: Int64, code: Int64, error: String, errorDescription: String, errorUri: AuthUri) {
+    init(typeValue: Int64, code: Int64, error: String, errorDescription: String, errorUri: ?AuthUri) {
         super(errorDescription)
         this.typeValue = typeValue;
         this.code = code;
@@ -178,7 +178,25 @@ public class AuthorizationException <: Exception {
         this.errorUri = errorUri;
     }
 
-    public static func fromOAuthTemplate(ex: AuthorizationException, errorOverride: String, errorDescriptionOverride: String, errorUriOverride: AuthUri): AuthorizationException {
+    public static func fromTemplate(ex: AuthorizationException): AuthorizationException {
+        return AuthorizationException(
+                ex.typeValue,
+                ex.code,
+                ex.error,
+                ex.errorDescription,
+                ex.errorUri)
+    }
+
+    public static func fromTemplate(ex: AuthorizationException, error: String): AuthorizationException {
+        return AuthorizationException(
+                ex.typeValue,
+                ex.code,
+                error,
+                ex.errorDescription,
+                ex.errorUri)
+    }
+
+    public static func fromOAuthTemplate(ex: AuthorizationException, errorOverride: String, errorDescriptionOverride: String, errorUriOverride: ?AuthUri): AuthorizationException {
         var errorOverrideTemp = errorOverride
         var errorDescriptionOverrideTemp = errorDescriptionOverride
         var errorUriOverrideTemp = errorUriOverride
@@ -188,9 +206,7 @@ public class AuthorizationException <: Exception {
         if (errorDescriptionOverride.size == 0) {
             errorDescriptionOverrideTemp = ex.errorDescription
         }
-        if (errorUriOverride.toString().size == 0) {
-            errorUriOverrideTemp = ex.errorUri
-        }
+        errorUriOverrideTemp = ex.errorUri
         return AuthorizationException(
                 ex.typeValue,
                 ex.code,

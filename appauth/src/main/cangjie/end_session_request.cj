@@ -2,51 +2,12 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package appauth
+
 import std.collection.HashMap
 import std.collection.HashSet
 import std.collection.Set
 import std.collection.Map
 import stdx.encoding.json.JsonObject
-import std.collection.map
-import ohos.hilog.Hilog
-
-
-class PendingIntent {
-    var s = ""
-    public init(){
-        s = "ss"
-    }
-}
-
-class Bundle {
-    var s = ""
-    public init(){
-        s = "ss"
-    }
-}
-
-class Intent {
-    var s = ""
-    public static let FLAG_ACTIVITY_CLEAR_TOP = 0x04000000;
-    public init(){
-        s = "ss"
-    }
-    public func putExtra(key: String, intent: ?Intent){
-
-    }
-
-    public func putExtra(key: String, str: String){
-
-    }
-
-    public func setData(data: AuthUri){
-
-    }
-    public func addFlags(data: Int){
-
-    }
-
-}
 
 public class EndSessionRequest<: AuthorizationManagementRequest {
     public static let PARAM_ID_TOKEN_HINT = "id_token_hint"

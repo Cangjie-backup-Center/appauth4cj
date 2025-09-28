@@ -30,7 +30,7 @@ class AdditionalParamsProcessor {
         	}
             var value = params.get(key).getOrThrow()
             if (value.isEmpty()) {
-            	throw NoneValueException("additional parameter values cannot be null")
+            	throw NoneValueException("additional parameter ${key} values cannot be null")
             }
             if (builtInParams.contains(key)) {
             	throw IllegalArgumentException("Parameter ${key} is directly supported via the authorization request builder, use the builder method instead")

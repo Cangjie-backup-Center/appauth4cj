@@ -610,7 +610,7 @@ public class AuthorizationRequest_Builder {
      */
     public func setAdditionalParameters(additionalParameters: HashMap<String, String>): AuthorizationRequest_Builder {
         var tmpMap = AdditionalParamsProcessor.checkAdditionalParams(additionalParameters, AuthorizationRequest.BUILT_IN_PARAMS)
-        mAdditionalParameters = (tmpMap as HashMap<String, String>).getOrThrow()
+        mAdditionalParameters.add(all: tmpMap)
     	return this
     }
 

@@ -11,9 +11,9 @@ import stdx.encoding.json.JsonArray
 import std.collection.ArrayList
 import std.collection.TreeMap
 import std.collection.HashMap
-import ohos.component.List
 import ohos.hilog.Hilog
 import stdx.encoding.json.JsonString
+import stdx.encoding.json.JsonInt
 
 class JsonUtil {
     private init() {}
@@ -27,7 +27,7 @@ class JsonUtil {
      */
     public static func put(json: JsonObject, field: String, value: Int64): Unit {
         try {
-            json.put(field, JsonValue.fromStr(value.toString()))
+            json.put(field, JsonInt(value))
         } catch (ex: JsonException) {
             throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
         }

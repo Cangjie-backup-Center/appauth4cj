@@ -282,7 +282,7 @@ public class AuthState {
                 refreshTokenAdditionalParams,
                 action)
         } catch (ex: UnsupportedAuthenticationMethod) {
-//        	action.getOrThrow().execute("", "", AuthorizationException.fromTemplate(AuthorizationException.TokenRequestErrors.CLIENT_ERROR))
+        	action.getOrThrow().execute("", "", AuthorizationException.fromTemplate(AuthorizationException.TOKEN_REQUEST_ERRORS_CLIENT_ERROR))
         }
     }
 
@@ -313,39 +313,32 @@ public class AuthState {
             mPendingActions.add(action.getOrThrow())
         }
 
-//        service.performTokenRequest(
-//                createTokenRefreshRequest(refreshTokenAdditionalParams),
-//                clientAuth,
-//                new AuthorizationService.TokenResponseCallback() {
-//                    @Override
-//                    public void onTokenRequestCompleted(
-//                            @Nullable TokenResponse response,
-//                            @Nullable AuthorizationException ex) {
-//                        update(response, ex);
-//
-//                        String accessToken = null;
-//                        String idToken = null;
-//                        AuthorizationException exception = null;
-//
-//                        if (ex == null) {
-//                            mNeedsTokenRefreshOverride = false;
-//                            accessToken = getAccessToken();
-//                            idToken = getIdToken();
-//                        } else {
-//                            exception = ex;
-//                        }
-//
-//                        //sets pending queue to null and processes all actions in the queue
-//                        List<AuthStateAction> actionsToProcess;
-//                        synchronized (mPendingActionsSyncObject) {
-//                            actionsToProcess = mPendingActions;
-//                            mPendingActions = null;
-//                        }
-//                        for (AuthStateAction action : actionsToProcess) {
-//                            action.execute(accessToken, idToken, exception);
-//                        }
-//                    }
-//                });
+        var callBack = { response: ?TokenResponse, ex: ?AuthorizationException =>
+            update(response, ex)
+
+			var accessToken = ""
+            var idToken = ""
+
+            if (ex.isNone()) {
+            	mNeedsTokenRefreshOverride = false
+                accessToken = getAccessToken()
+                idToken = getIdToken()
+            }
+
+            var actionsToProcess = ArrayList<AuthStateAction>()
+
+            synchronized (mPendingActionsSyncObject) {
+                actionsToProcess.add(all: mPendingActions)
+                mPendingActions.clear()
+            }
+
+            for (action in actionsToProcess) {
+            	action.execute(accessToken, idToken, ex)
+            }
+
+            return false
+		}
+        service.getOrThrow().performTokenRequest(createTokenRefreshRequest(refreshTokenAdditionalParams), callBack)
     }
 
     public func createTokenRefreshRequest(): TokenRequest {

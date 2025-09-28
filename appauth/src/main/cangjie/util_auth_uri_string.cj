@@ -105,7 +105,7 @@ class StringUri <: AuthUri {
         }
     }
 
-    private func findSchemeSeparator(): Int64 {
+    private func findFragmentSeparator(): Int64 {
         if (cachedSsi == NOT_CALCULATED) {
             var tmp = uriString.indexOf('#', findSchemeSeparator())
             if (let Some(index) <- tmp) {
@@ -117,7 +117,7 @@ class StringUri <: AuthUri {
         return cachedSsi
     }
 
-    private func findFragmentSeparator(): Int64 {
+    private func findSchemeSeparator(): Int64 {
         if (cachedFsi == NOT_CALCULATED) {
             var tmp = uriString.indexOf(':')
             if (let Some(index) <- tmp) {
@@ -185,9 +185,10 @@ class StringUri <: AuthUri {
                     case r'\\' => break
                     case r'?' => break
                     case r'#' => break
-                    case _ => continue
+                    case _ =>
+                        end++
+                        continue
             	}
-                end++
             }
             return uriString[(ssi + 3)..end]
         }
@@ -206,9 +207,10 @@ class StringUri <: AuthUri {
                     case r'\\' => break
                     case r'?' => break
                     case r'#' => break
-                    case _ => continue
+                    case _ =>
+                        pathStart++
+                        continue
             	}
-                pathStart++
             }
         } else {
             pathStart = ssi + 1
@@ -216,13 +218,12 @@ class StringUri <: AuthUri {
 
         var pathEnd = pathStart
         while (pathEnd < length) {
-             while (pathStart < length) {
-            	match (charBuf[pathStart]) {
-                    case r'?' => break
-                    case r'#' => break
-                    case _ => continue
-                }
-                pathEnd++
+            match (charBuf[pathEnd]) {
+                case r'?' => break
+                case r'#' => break
+                case _ =>
+                    pathEnd++
+                    continue
             }
         }
         return uriString[pathStart..pathEnd]

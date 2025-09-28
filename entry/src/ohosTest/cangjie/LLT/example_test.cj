@@ -74,7 +74,7 @@ class TestExample {
         driver.pressBack()
         driver.delayMs(1500)
 
-        // AuthorizationRequestTest -------------------------------------------------------------
+        // AuthorizationRequestTest01 -------------------------------------------------------------
         driver.findComponent(On().id("AuthorizationRequestTest")).click()
         driver.delayMs(1500)
 
@@ -123,10 +123,14 @@ class TestExample {
         driver.findComponent(On().id("testDisplay_unspecified")).click()
         driver.delayMs(1500)
 
-        driver.findComponent(On().id("testDisplay")).click()
+        driver.pressBack()
         driver.delayMs(1500)
 
-        driver.findComponent(On().id("testDisplay_withNullValue")).click()
+        // AuthorizationRequestTest02 -------------------------------------------------------------
+        driver.findComponent(On().id("AuthorizationRequestTest02")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testDisplay")).click()
         driver.delayMs(1500)
 
         driver.findComponent(On().id("testDisplay_withEmptyValue")).click()
@@ -171,6 +175,13 @@ class TestExample {
         driver.findComponent(On().id("testUiLocales")).click()
         driver.delayMs(1500)
 
+        driver.pressBack()
+        driver.delayMs(1500)
+
+        // AuthorizationRequestTest03 -------------------------------------------------------------
+        driver.findComponent(On().id("AuthorizationRequestTest03")).click()
+        driver.delayMs(1500)
+
         driver.findComponent(On().id("testUiLocales_empty")).click()
         driver.delayMs(1500)
 
@@ -210,13 +221,16 @@ class TestExample {
         driver.findComponent(On().id("testClaims")).click()
         driver.delayMs(1500)
 
-        driver.findComponent(On().id("testClaims_withNullValue")).click()
-        driver.delayMs(1500)
-
         driver.findComponent(On().id("testClaimsLocales_unspecified")).click()
         driver.delayMs(1500)
 
         driver.findComponent(On().id("testClaimsLocales")).click()
+        driver.delayMs(1500)
+        driver.pressBack()
+        driver.delayMs(1500)
+
+        // AuthorizationRequestTest04 -------------------------------------------------------------
+        driver.findComponent(On().id("AuthorizationRequestTest04")).click()
         driver.delayMs(1500)
 
         driver.findComponent(On().id("testClaimsLocales_empty")).click()
@@ -263,6 +277,12 @@ class TestExample {
 
         driver.findComponent(On().id("testJsonSerialize_claims")).click()
         driver.delayMs(1500)
+        driver.pressBack()
+        driver.delayMs(1500)
+
+        // AuthorizationRequestTest05 -------------------------------------------------------------
+        driver.findComponent(On().id("AuthorizationRequestTest05")).click()
+        driver.delayMs(1500)
 
         driver.findComponent(On().id("testJsonSerialize_claimsLocales")).click()
         driver.delayMs(1500)
@@ -274,7 +294,7 @@ class TestExample {
         driver.delayMs(1500)
 
         // AuthorizationResponseTest -------------------------------------------------------------
-        driver.findComponent(On().id("AuthorizationResponseTest")).click()
+        driver.findComponent(On().id("AuthorizationResponseTest01")).click()
         driver.delayMs(1500)
 
         driver.findComponent(On().id("testBuildFromUri")).click()

@@ -10,7 +10,6 @@ import ohos.base.AppLog
 import charset4cj.charset.unicode.UTF8Charset
 import charset4cj.charset.encoding.Decoder
 import std.io.ByteBuffer
-import ohos.hilog.Hilog
 
 public abstract class AuthUri {
     public static let NOT_FOUND: Int64 = -1
@@ -165,7 +164,7 @@ public abstract class AuthUri {
             if (separator > end || separator == -1) {
             	separator = end
             }
-            var queryEquals = query[start..encodedKey.size] == encodedKey
+            var queryEquals = regionMatches(query, start, encodedKey, 0, encodedKey.size)
             if (separator - start == encodedKey.size && queryEquals) {
             	if (separator == end) {
             		values.add("")
@@ -226,7 +225,7 @@ public abstract class AuthUri {
             if (separator > end || separator == -1) {
             	separator = end
             }
-            var queryEquals = query[start..encodedKey.size] == encodedKey
+            var queryEquals = regionMatches(query, start, encodedKey, 0, encodedKey.size)
             if (separator - start == encodedKey.size && queryEquals) {
             	if (separator == end) {
             		return ""
@@ -323,7 +322,7 @@ public abstract class AuthUri {
 
             current = nextToEncode
             var nextAllowed = current + 1
-            while (nextAllowed < oldLength && isAllowed(oldCharBuffer.get(nextAllowed), allow)) {
+            while (nextAllowed < oldLength && !isAllowed(oldCharBuffer.get(nextAllowed), allow)) {
                 nextAllowed ++
             }
 
@@ -414,6 +413,20 @@ public abstract class AuthUri {
         }
 
         return builder.toString()
+    }
+
+    private func regionMatches(stringA: String, aoffset: Int64, stringB: String, boffset: Int64, len: Int64): Bool {
+        if ((boffset < 0) || (aoffset < 0) || (aoffset > stringA.size - len) || (boffset > stringB.size - len)) {
+            return false
+        }
+
+        var tmpA = stringA[aoffset..(aoffset + len)]
+        var tmpB = stringB[boffset..(boffset + len)]
+        
+        if (tmpA != tmpB) {
+        	return false
+        }
+        return true
     }
 
     private static func getNextCharacter(charBuffer: Array<Rune>, index: Int64, end: Int64): Rune {

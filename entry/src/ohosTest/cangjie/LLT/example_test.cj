@@ -49,6 +49,86 @@ class TestExample {
         driver.pressBack()
         driver.delayMs(1500)
 
+        // AuthorizationException -------------------------------------------------------------
+        driver.findComponent(On().id("AuthorizationExceptionTest")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testGeneralExceptionCreation")).click()
+        driver.delayMs(1500)
+        driver.findComponent(On().id("testAuthorizationRequestErrors")).click()
+        driver.delayMs(1500)
+
+                driver.findComponent(On().id("testTokenRequestErrors")).click()
+        driver.delayMs(1500)
+
+                driver.findComponent(On().id("testRegistrationRequestErrors")).click()
+        driver.delayMs(1500)
+
+                driver.findComponent(On().id("testJsonSerialization")).click()
+        driver.delayMs(1500)
+
+                driver.findComponent(On().id("testFromOAuthTemplate")).click()
+        driver.delayMs(1500)
+
+                driver.findComponent(On().id("testEqualsAndHashCode")).click()
+        driver.delayMs(1500)
+
+                driver.findComponent(On().id("testToString")).click()
+        driver.delayMs(1500)
+                driver.findComponent(On().id("testEdgeCases")).click()
+        driver.delayMs(1500)
+
+        driver.pressBack()
+        driver.delayMs(1500)
+
+        // TokenRequest -------------------------------------------------------------
+        driver.findComponent(On().id("TokenRequestTest")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testTokenRequestBuilderCreation")).click()
+        driver.delayMs(1500)
+        driver.findComponent(On().id("testTokenRequestBuilderSetMethods")).click()
+        driver.delayMs(1500)
+
+                driver.findComponent(On().id("testTokenRequestBuilderBuild")).click()
+        driver.delayMs(1500)
+
+                driver.findComponent(On().id("testTokenRequestGetScopeSet")).click()
+        driver.delayMs(1500)
+
+                driver.findComponent(On().id("testTokenRequestGetRequestParameters")).click()
+        driver.delayMs(1500)
+
+                driver.findComponent(On().id("testTokenRequestJsonSerialization")).click()
+        driver.delayMs(1500)
+
+        driver.pressBack()
+        driver.delayMs(1500)
+
+        // TokenResponse -------------------------------------------------------------
+        driver.findComponent(On().id("TokenResponseTest")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testTokenResponseGetScopeSet")).click()
+        driver.delayMs(1500)
+        driver.findComponent(On().id("testTokenResponseJsonSerialization")).click()
+        driver.delayMs(1500)
+
+                driver.findComponent(On().id("testTokenResponseBuilderSetMethods")).click()
+        driver.delayMs(1500)
+
+                driver.findComponent(On().id("testTokenResponseBuilderSetMethods")).click()
+        driver.delayMs(1500)
+
+                driver.findComponent(On().id("testTokenResponseBuilderBuild")).click()
+        driver.delayMs(1500)
+
+                driver.findComponent(On().id("testTokenResponseBuilderSetAdditionalParameters")).click()
+        driver.delayMs(1500)
+
+        driver.pressBack()
+        driver.delayMs(1500)
+
 
         // EndSessionResponse_EndSessionRequest2 -------------------------------------------------------------
         driver.findComponent(On().id("EndSessionResponse_EndSessionRequest2")).click()

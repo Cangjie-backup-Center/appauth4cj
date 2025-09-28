@@ -8,11 +8,11 @@ import ohos.hilog.Hilog
 public class AuthorizationServiceConfiguration {
     public static let WELL_KNOWN_PATH: String = ".well-known"
     public static let OPENID_CONFIGURATION_RESOURCE: String = "openid-configuration"
-    private static let KEY_AUTHORIZATION_ENDPOINT: String = "authorizationEndpoint"
-    private static let KEY_TOKEN_ENDPOINT: String = "tokenEndpoint"
-    private static let KEY_REGISTRATION_ENDPOINT: String = "registrationEndpoint"
-    private static let KEY_DISCOVERY_DOC: String = "discoveryDoc"
-    private static let KEY_END_SESSION_ENPOINT: String = "endSessionEndpoint"
+    public static let KEY_AUTHORIZATION_ENDPOINT: String = "authorizationEndpoint"
+    public static let KEY_TOKEN_ENDPOINT: String = "tokenEndpoint"
+    public static let KEY_REGISTRATION_ENDPOINT: String = "registrationEndpoint"
+    public static let KEY_DISCOVERY_DOC: String = "discoveryDoc"
+    public static let KEY_END_SESSION_ENPOINT: String = "endSessionEndpoint"
 
     public var authorizationEndpoint: ?AuthUri = Option<AuthUri>.None
 
@@ -20,7 +20,7 @@ public class AuthorizationServiceConfiguration {
 
     public var endSessionEndpoint: ?AuthUri = Option<AuthUri>.None
 
-    private var registrationEndpoint: ?AuthUri = Option<AuthUri>.None
+    public var registrationEndpoint: ?AuthUri = Option<AuthUri>.None
 
     public var discoveryDoc: ?AuthorizationServiceDiscovery = Option<AuthorizationServiceDiscovery>.None
 
@@ -77,11 +77,11 @@ public class AuthorizationServiceConfiguration {
                 throw Exception("发现文档中缺少必需字段")
             }
         } else {
-            if (json.containsKey(KEY_AUTHORIZATION_ENDPOINT)) {
-                throw Exception("缺少 authorizationEndpoint")
+            if (!json.containsKey(KEY_AUTHORIZATION_ENDPOINT)) {
+                throw IllegalArgumentException("缺少 authorizationEndpoint")
             }
-            if (json.containsKey(KEY_TOKEN_ENDPOINT)) {
-                throw Exception("缺少 tokenEndpoint")
+            if (!json.containsKey(KEY_TOKEN_ENDPOINT)) {
+                throw IllegalArgumentException("缺少 tokenEndpoint")
             }
             return AuthorizationServiceConfiguration(
                 JsonUtil.getUri(json, KEY_AUTHORIZATION_ENDPOINT),

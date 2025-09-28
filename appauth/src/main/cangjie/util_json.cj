@@ -42,7 +42,7 @@ class JsonUtil {
      */
     public static func put(json: JsonObject, field: String, value: String): Unit {
         try {
-            json.put(field, JsonValue.fromStr(value))
+            json.put(field, JsonString(value))
         } catch (ex: JsonException) {
             throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
         }

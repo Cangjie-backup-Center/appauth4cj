@@ -103,9 +103,12 @@ class JsonUtil {
      * @param value 可空的String值
      */
     public static func putIfNotNull(json: JsonObject, field: String, value: ?String): Unit {
+        if (value.isNone() || value.getOrThrow().size == 0) {
+            return
+        }
         if (let Some(v) <- value) {
             	try {
-                    json.put(field, JsonString(v))
+                    json.put(field, JsonString(value.getOrThrow().toString()))
                 } catch (ex: JsonException) {
                     throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
                 }
@@ -120,9 +123,19 @@ class JsonUtil {
      * @param value 可空的Uri值
      */
     public static func putIfNotNull(json: JsonObject, field: String, value: ?AuthUri): Unit {
+        if (value.isNone() || (value.getOrThrow().toString().size == 2 && value.getOrThrow().toString().endsWith("?#"))) {
+            return
+        }
         if (let Some(v) <- value) {
             try {
-                json.put(field, JsonValue.fromStr(v.toString()))
+                var val = v.toString()
+                if (!val.startsWith("\"")) {
+                	val = "\"" + val
+                }
+                if (!val.endsWith("\"")) {
+                	val = val + "\""
+                }
+                json.put(field, JsonValue.fromStr(val))
             } catch (ex: JsonException) {
                 throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
             }

@@ -345,12 +345,12 @@ public class TokenRequest_Builder {
         }
     	return TokenRequest(
                     mConfiguration,
-                    mClientId,
                     mNonce,
+                    mClientId,
                     grantType,
                     mRedirectUri,
-                    mScope,
                     mAuthorizationCode,
+                    mScope,
                     mRefreshToken,
                     mCodeVerifier,
                     mAdditionalParameters)

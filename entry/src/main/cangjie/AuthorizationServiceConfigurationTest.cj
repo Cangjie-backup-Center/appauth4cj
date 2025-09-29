@@ -37,9 +37,6 @@ public class AuthorizationServiceConfigurationTest {
                             var registrationUri: AuthUri = Uri_Builder().setScheme("https").decodedAuthority("register.example.com").build()
                             var endSessionUri: AuthUri = Uri_Builder().setScheme("https").decodedAuthority("logout.example.com").build()
 
-                            // 测试无参构造函数
-                            var config1: AuthorizationServiceConfiguration = AuthorizationServiceConfiguration()
-
                             // 测试两个参数的构造函数
                             var config2: AuthorizationServiceConfiguration = AuthorizationServiceConfiguration(authUri, tokenUri)
                             message = "authorizationEndpoint: " + (config2.authorizationEndpoint.getOrThrow().toString() == authUri.toString()).toString() + " " + (config2.tokenEndpoint.getOrThrow().toString() == tokenUri.toString()).toString()

@@ -86,11 +86,11 @@ public class AuthState {
         return mLastRegistrationResponse
     }
 
-    public func getAuthorizationServiceConfiguration(): AuthorizationServiceConfiguration {
+    public func getAuthorizationServiceConfiguration(): Option<AuthorizationServiceConfiguration> {
         if (mLastAuthorizationResponse.isSome()) {
             return mLastAuthorizationResponse.getOrThrow().request.configuration
         }
-        return mConfig.getOrThrow()
+        return mConfig
     }
 
     public func getAccessToken(): String {
@@ -167,7 +167,7 @@ public class AuthState {
         return mAuthorizationException
     }
 
-    public func getNeedsTokenRefresh(): Bool {
+    public func getNeedsTokenRefresh(time!: Int64 = -1): Bool {
         if (mNeedsTokenRefreshOverride) {
             return true
         }
@@ -175,19 +175,27 @@ public class AuthState {
         if (getAccessTokenExpirationTime() == -1) {
             return getAccessToken() == ""
         }
-
-        return getAccessTokenExpirationTime() <= SystemDateTime.getTime() + EXPIRY_TIME_TOLERANCE_MS
+        
+        if (time != -1) {
+        	return getAccessTokenExpirationTime() <= time + EXPIRY_TIME_TOLERANCE_MS
+        } else {
+        	return getAccessTokenExpirationTime() <= SystemDateTime.getTime() + EXPIRY_TIME_TOLERANCE_MS
+        }
     }
 
     public func setNeedsTokenRefresh(needsTokenRefresh: Bool): Unit {
         mNeedsTokenRefreshOverride = needsTokenRefresh
     }
 
-    public func hasClientSecretExpired(): Bool {
+    public func hasClientSecretExpired(time!: Int64 = -1): Bool {
         if (getClientSecretExpirationTime() == -1 || getClientSecretExpirationTime() == 0) {
             return false
         }
-        return getClientSecretExpirationTime() <= SystemDateTime.getTime()
+        if (time != -1) {
+        	return getClientSecretExpirationTime() <= time
+        } else {
+        	return getClientSecretExpirationTime() <= SystemDateTime.getTime()
+        }
     }
 
     public func update(authResponse: ?AuthorizationResponse, authException: ?AuthorizationException): Unit {
@@ -447,7 +455,7 @@ public class AuthState {
         } else if ("none" == method){
         	return NoClientAuthentication.INSTANCE
         } else {
-            throw UnsupportedAuthenticationMethod(method)
+            throw IllegalArgumentException("UnsupportedAuthenticationMethod: ${method}")
         }
     }
 }

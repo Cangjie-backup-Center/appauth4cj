@@ -27,15 +27,6 @@ public abstract class AuthUri {
     private var port: Int64 = NOT_CALCULATED
 
     /**
-     * 判断URI是否为不透明的
-     * 
-     * @return 如果URI是不透明的返回true，否则返回false
-     */
-    public func isOpaque(): Bool {
-        return !isHierarchical()
-    }
-
-    /**
      * 获取解码后的用户信息
      * 
      * @return 解码后的用户信息字符串
@@ -84,10 +75,6 @@ public abstract class AuthUri {
      * @throws IllegalArgumentException 如果URI是不透明的
      */
     public func getQueryParameterNames(): TreeSet<String> {
-        if (isOpaque()) {
-        	throw IllegalArgumentException(NOT_HIERARCHICAL)
-        }
-
         var query = getEncodedQuery()
         if (query.isEmpty()) {
         	return TreeSet<String>()
@@ -131,10 +118,6 @@ public abstract class AuthUri {
      * @throws NoneValueException 如果键为空
      */
     public func getQueryParameters(key: String): ArrayList<String> {
-        if (isOpaque()) {
-        	throw IllegalArgumentException(NOT_HIERARCHICAL)
-        }
-
         if (key.isEmpty()) {
         	throw NoneValueException("key")
         }
@@ -193,10 +176,6 @@ public abstract class AuthUri {
      * @throws NoneValueException 如果键为空
      */
     public func getQueryParameter(key: String): String {
-        if (isOpaque()) {
-        	throw IllegalArgumentException(NOT_HIERARCHICAL)
-        }
-
         if (key.isEmpty()) {
         	throw NoneValueException("key")
         }
@@ -242,27 +221,6 @@ public abstract class AuthUri {
             }
         } while (true)
         return ""
-    }
-    
-    /**
-     * 从部分组件创建URI
-     * 
-     * @param scheme URI方案
-     * @param ssp 方案特定部分
-     * @param fragment 片段标识符
-     * @return 新创建的AuthUri实例
-     * @throws NoneValueException 如果scheme或ssp为空
-     */
-    public static func fromParts(scheme: String, ssp: String, fragment: String): AuthUri {
-    	if (scheme.isEmpty()) {
-    		throw NoneValueException("scheme")
-    	}
-
-        if (ssp.isEmpty()) {
-    		throw NoneValueException("ssp")
-    	}
-
-        return OpaqueUri(scheme, Part.fromDecoded(ssp), Part.fromDecoded(fragment))
     }
 
     /**
@@ -544,13 +502,6 @@ public abstract class AuthUri {
 
     // ------- abstract func
     /**
-     * 判断URI是否为分层的
-     * 
-     * @return 如果URI是分层的返回true，否则返回false
-     */
-    public func isHierarchical(): Bool
-    
-    /**
      * 获取URI的方案部分
      * 
      * @return URI的方案字符串
@@ -644,7 +595,6 @@ public abstract class AuthUri {
 
 public class Uri_Builder {
 	private var scheme: String = ""
-    private var opaquePart: ?Part = None
     private var authority: ?Part = None
     private var path: ?PathPart = None
     private var query: ?Part = None
@@ -664,26 +614,6 @@ public class Uri_Builder {
     public func setScheme(scheme: String): Uri_Builder {
         this.scheme = scheme
     	return this
-    }
-
-    /**
-     * 设置URI的不透明部分（解码后的值）
-     * 
-     * @param opaquePart URI的不透明部分
-     * @return 当前Uri_Builder实例，用于链式调用
-     */
-    public func decodedOpaquePart(opaquePart: String): Uri_Builder {
-        return setOpaquePart(Part.fromDecoded(opaquePart))
-    }
-
-    /**
-     * 设置URI的不透明部分（编码后的值）
-     * 
-     * @param opaquePart URI的不透明部分
-     * @return 当前Uri_Builder实例，用于链式调用
-     */
-    public func encodedOpaquePart(opaquePart: String): Uri_Builder {
-        return setOpaquePart(Part.fromEncoded(opaquePart))
     }
 
     /**
@@ -794,7 +724,6 @@ public class Uri_Builder {
      * @return 当前Uri_Builder实例，用于链式调用
      */
     public func appendQueryParameter(key: String, value: String): Uri_Builder {
-        this.opaquePart = None
         var encodedParameter = "${AuthUri.encode(key)}=${AuthUri.encode(value)}"
         if (query.isNone()) {
         	query = Part.fromEncoded(encodedParameter)
@@ -816,7 +745,6 @@ public class Uri_Builder {
      * @return 当前Uri_Builder实例，用于链式调用
      */
     public func clearQuery(): Uri_Builder {
-        this.opaquePart = None
         this.query = None
         return this
     }
@@ -828,26 +756,7 @@ public class Uri_Builder {
      * @throws NoneValueException 如果是不透明URI但没有设置scheme
      */
     public func build(): AuthUri {
-        if (opaquePart.isSome()) {
-        	if (scheme.isEmpty()) {
-        		throw NoneValueException("An opaque URI must have a scheme")
-        	}
-
-            var opaque_param = if (opaquePart.isNone()) {
-            	Part.EMPTY
-            } else {
-                opaquePart.getOrThrow()
-            }
-
-            var fragment_param = if (fragment.isNone()) {
-            	Part.EMPTY
-            } else {
-                fragment.getOrThrow()
-            }
-
-            return OpaqueUri(scheme, opaque_param, fragment_param)
-        } else {
-            var authority_param = if (authority.isNone()) {
+        var authority_param = if (authority.isNone()) {
             	Part.EMPTY
             } else {
                 authority.getOrThrow()
@@ -874,7 +783,6 @@ public class Uri_Builder {
                 PathPart.EMPTY
             }
             return HierarchicalUri(scheme, authority_param, path_param, query_param, fragment_param)
-        }
     }
 
     private func hasSchemeOrAuthority(): Bool {
@@ -889,25 +797,17 @@ public class Uri_Builder {
         }
     }
 
-    func setOpaquePart(opaquePart: Part): Uri_Builder {
-        this.opaquePart = opaquePart
-        return this
-    }
-
     func setAuthority(authority: Part): Uri_Builder {
-        this.opaquePart = None
         this.authority = authority
         return this
     }
 
     func setPath(path: PathPart): Uri_Builder {
-        this.opaquePart = None
         this.path = path
         return this
     }
 
     func setQuery(query: Part): Uri_Builder {
-        this.opaquePart = None
         this.query = query
         return this
     }

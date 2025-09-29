@@ -12,6 +12,18 @@ import appauth.AuthorizationRequest_Builder
 import appauth.AuthorizationRequest_Scope
 import appauth.ResponseTypeValues
 import appauth.AuthorizationRequest
+import appauth.AuthorizationResponse
+import appauth.AuthorizationResponse_Builder
+import appauth.TokenResponse_Builder
+import appauth.TokenResponse
+import appauth.RegistrationResponse_Builder
+import appauth.RegistrationResponse
+import appauth.RegistrationRequest_Builder
+import appauth.RegistrationRequest
+import std.collection.ArrayList
+import appauth.TokenRequest_Builder
+import appauth.GrantTypeValues
+import appauth.TokenRequest
 
 public class TestValues {
 
@@ -138,7 +150,7 @@ public class TestValues {
 //
     public static func getTestAuthRequest(): AuthorizationRequest {
         return getTestAuthRequestBuilder()
-            .setNonce("nonce")
+//            .setNonce("nonce")
             .build()
     }
 //
@@ -147,64 +159,64 @@ public class TestValues {
 //            .build()
 //    }
 //
-//    public static func getTestAuthResponseBuilder(): AuthorizationResponse.Builder {
-//        let req = getTestAuthRequest()
-//        return new AuthorizationResponse.Builder(req)
-//                .setState(req.state)
-//                .setAuthorizationCode(TEST_AUTH_CODE)
-//    }
-//
-//    public static func getTestAuthResponse(): AuthorizationResponse {
-//        return getTestAuthResponseBuilder().build()
-//    }
-//
-//    public static func getMinimalTokenRequestBuilder(): TokenRequest.Builder {
-//        return new TokenRequest.Builder(getTestServiceConfig(), TEST_CLIENT_ID)
-//    }
-//
-//    public static func getTestAuthCodeExchangeRequestBuilder(): TokenRequest.Builder {
-//        return getMinimalTokenRequestBuilder()
-//                .setAuthorizationCode(TEST_AUTH_CODE)
-//                .setCodeVerifier(TEST_CODE_VERIFIER)
-//                .setGrantType(GrantTypeValues.AUTHORIZATION_CODE)
-//                .setRedirectUri(TEST_APP_REDIRECT_URI)
-//    }
-//
-//    public static func getTestAuthCodeExchangeRequest(): TokenRequest {
-//        return getTestAuthCodeExchangeRequestBuilder().build()
-//    }
-//
-//    public static func getTestAuthCodeExchangeResponseBuilder(): TokenResponse.Builder {
-//        return new TokenResponse.Builder(getTestAuthCodeExchangeRequest())
-//                .setTokenType(TokenResponse.TOKEN_TYPE_BEARER)
-//                .setRefreshToken(TEST_REFRESH_TOKEN)
-//    }
-//
-//    public static func getTestAuthCodeExchangeResponse(): TokenResponse {
-//        return getTestAuthCodeExchangeResponseBuilder().build()
-//    }
-//
-//    public static func getTestRegistrationRequestBuilder(): RegistrationRequest.Builder {
-//        return new RegistrationRequest.Builder(getTestServiceConfig(),
-//                Arrays.asList(TEST_APP_REDIRECT_URI))
-//    }
-//
-//    public static func getTestRegistrationRequest(): RegistrationRequest {
-//        return getTestRegistrationRequestBuilder().build()
-//    }
-//
-//    public static func getTestRegistrationResponseBuilder(): RegistrationResponse.Builder {
-//        return new RegistrationResponse.Builder(getTestRegistrationRequest())
-//                .setClientId(TEST_CLIENT_ID)
-//    }
-//
-//    public static func getTestRegistrationResponse(): RegistrationResponse {
-//        return getTestRegistrationResponseBuilder()
-//                .setClientSecret(TEST_CLIENT_SECRET)
-//                .setClientSecretExpiresAt(TEST_CLIENT_SECRET_EXPIRES_AT)
-//                .build()
-//    }
-//
+public static func getTestAuthResponseBuilder(): AuthorizationResponse_Builder {
+        let req = getTestAuthRequest()
+        return AuthorizationResponse_Builder(req)
+                .setState(req.state)
+                .setAuthorizationCode(TEST_AUTH_CODE)
+    }
+
+    public static func getTestAuthResponse(): AuthorizationResponse {
+        return getTestAuthResponseBuilder().build()
+    }
+
+    public static func getMinimalTokenRequestBuilder(): TokenRequest_Builder {
+        return TokenRequest_Builder(getTestServiceConfig(), TEST_CLIENT_ID)
+    }
+
+    public static func getTestAuthCodeExchangeRequestBuilder(): TokenRequest_Builder {
+        return getMinimalTokenRequestBuilder()
+                .setAuthorizationCode(TEST_AUTH_CODE)
+                .setCodeVerifier(TEST_CODE_VERIFIER)
+                .setGrantType(GrantTypeValues.AUTHORIZATION_CODE)
+                .setRedirectUri(TEST_APP_REDIRECT_URI)
+    }
+
+    public static func getTestAuthCodeExchangeRequest(): TokenRequest {
+        return getTestAuthCodeExchangeRequestBuilder().build()
+    }
+
+    public static func getTestAuthCodeExchangeResponseBuilder(): TokenResponse_Builder {
+        return TokenResponse_Builder(getTestAuthCodeExchangeRequest())
+                .setTokenType(TokenResponse.TOKEN_TYPE_BEARER)
+                .setRefreshToken(TEST_REFRESH_TOKEN)
+    }
+
+    public static func getTestAuthCodeExchangeResponse(): TokenResponse {
+        return getTestAuthCodeExchangeResponseBuilder().build()
+    }
+
+    public static func getTestRegistrationRequestBuilder(): RegistrationRequest_Builder {
+        var list = ArrayList<AuthUri>()
+        list.add(TEST_APP_REDIRECT_URI)
+        return RegistrationRequest_Builder(getTestServiceConfig(), list)
+    }
+
+    public static func getTestRegistrationRequest(): RegistrationRequest {
+        return getTestRegistrationRequestBuilder().build()
+    }
+
+    public static func getTestRegistrationResponseBuilder(): RegistrationResponse_Builder {
+        return RegistrationResponse_Builder(getTestRegistrationRequest())
+                .setClientId(TEST_CLIENT_ID)
+    }
+
+    public static func getTestRegistrationResponse(): RegistrationResponse {
+        return getTestRegistrationResponseBuilder()
+                .setClientSecret(TEST_CLIENT_SECRET)
+                .setClientSecretExpiresAt(TEST_CLIENT_SECRET_EXPIRES_AT)
+                .build()
+    }
         public static func getTestIdTokenWithNonce(nonce: String): String {
 //        return IdTokenTest.getUnsignedIdToken(
 //            TEST_ISSUER,

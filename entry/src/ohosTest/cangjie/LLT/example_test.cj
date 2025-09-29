@@ -155,7 +155,7 @@ class TestExample {
         driver.delayMs(1500)
 
         // AuthorizationRequestTest01 -------------------------------------------------------------
-        driver.findComponent(On().id("AuthorizationRequestTest")).click()
+        driver.findComponent(On().id("AuthorizationRequestTest01")).click()
         driver.delayMs(1500)
 
         driver.findComponent(On().id("testBuilder_nullConfiguration")).click()
@@ -203,13 +203,6 @@ class TestExample {
         driver.findComponent(On().id("testDisplay_unspecified")).click()
         driver.delayMs(1500)
 
-        driver.pressBack()
-        driver.delayMs(1500)
-
-        // AuthorizationRequestTest02 -------------------------------------------------------------
-        driver.findComponent(On().id("AuthorizationRequestTest02")).click()
-        driver.delayMs(1500)
-
         driver.findComponent(On().id("testDisplay")).click()
         driver.delayMs(1500)
 
@@ -255,11 +248,17 @@ class TestExample {
         driver.findComponent(On().id("testUiLocales")).click()
         driver.delayMs(1500)
 
+        driver.findComponent(On().id("testJsonSerialize_claimsLocales")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testJsonSerialize_additionalParams")).click()
+        driver.delayMs(1500)
+
         driver.pressBack()
         driver.delayMs(1500)
 
-        // AuthorizationRequestTest03 -------------------------------------------------------------
-        driver.findComponent(On().id("AuthorizationRequestTest03")).click()
+        // AuthorizationRequestTest02 -------------------------------------------------------------
+        driver.findComponent(On().id("AuthorizationRequestTest02")).click()
         driver.delayMs(1500)
 
         driver.findComponent(On().id("testUiLocales_empty")).click()
@@ -306,12 +305,6 @@ class TestExample {
 
         driver.findComponent(On().id("testClaimsLocales")).click()
         driver.delayMs(1500)
-        driver.pressBack()
-        driver.delayMs(1500)
-
-        // AuthorizationRequestTest04 -------------------------------------------------------------
-        driver.findComponent(On().id("AuthorizationRequestTest04")).click()
-        driver.delayMs(1500)
 
         driver.findComponent(On().id("testClaimsLocales_empty")).click()
         driver.delayMs(1500)
@@ -356,18 +349,6 @@ class TestExample {
         driver.delayMs(1500)
 
         driver.findComponent(On().id("testJsonSerialize_claims")).click()
-        driver.delayMs(1500)
-        driver.pressBack()
-        driver.delayMs(1500)
-
-        // AuthorizationRequestTest05 -------------------------------------------------------------
-        driver.findComponent(On().id("AuthorizationRequestTest05")).click()
-        driver.delayMs(1500)
-
-        driver.findComponent(On().id("testJsonSerialize_claimsLocales")).click()
-        driver.delayMs(1500)
-
-        driver.findComponent(On().id("testJsonSerialize_additionalParams")).click()
         driver.delayMs(1500)
 
         driver.pressBack()
@@ -461,6 +442,247 @@ class TestExample {
         driver.delayMs(1500)
 
         driver.findComponent(On().id("testRegistrationResponseBuilderFromResponseJson")).click()
+        driver.delayMs(1500)
+
+        driver.pressBack()
+        driver.delayMs(1500)
+
+        // AuthStateTest01 -------------------------------------------------------------
+        driver.findComponent(On().id("AuthStateTest01")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testInitialState")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testInitialState_fromAuthorizationResponse")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testInitialState_fromAuthorizationException")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testInitialState_fromAuthorizationResponse_withModifiedScope")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testInitialState_fromAuthorizationResponseAndTokenResponse")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testInitialState_fromRegistrationResponse")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testConstructor_withAuthResponseAndException")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testUpdate_authResponseWithException_authErrorType")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testUpdate_authResponseWithException_ignoredErrorType")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testUpdate_tokenResponseWithException_tokenErrorType")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testUpdate_tokenResponseWithException_ignoredErrorType")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testUpdate_withAuthResponseAndException")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testUpdate_withTokenResponseAndException")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testGetAccessToken_fromAuthResponse")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testGetAccessToken_fromTokenResponse")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testGetIdToken_fromAuthResponse")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testGetIdToken_fromTokenResponse")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testCreateTokenRefreshRequest")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testGetNeedsTokenRefresh")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testSetNeedsTokenRefresh")).click()
+        driver.delayMs(1500)
+
+//        driver.findComponent(On().id("testPerformActionWithFreshTokens")).click()
+//        driver.delayMs(1500)
+
+//        driver.findComponent(On().id("testPerformActionWithFreshTokens_afterTokenExpiration")).click()
+//        driver.delayMs(1500)
+
+//        driver.findComponent(On().id("testPerformActionWithFreshToken_afterTokenExpiration_multipleActions")).click()
+//        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testJsonSerialization")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testJsonSerialization_doesNotChange")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testJsonSerialization_withException")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testHasClientSecretExpired")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testCreateRequiredClientAuthentication_withoutClientCredentials")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testCreateRequiredClientAuthentication_withoutTokenEndpointAuthMethod")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testCreateRequiredClientAuthentication_withTokenEndpointAuthMethodNone")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testCreateRequiredClientAuthentication_withTokenEndpointAuthMethodBasic")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testCreateRequiredClientAuthentication_withTokenEndpointAuthMethodPost")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testCreateRequiredClientAuthentication_withUnknownTokenEndpointAuthMethod")).click()
+        driver.delayMs(1500)
+
+        driver.pressBack()
+        driver.delayMs(1500)
+
+        // UtilBase64Test01 -------------------------------------------------------------
+        driver.findComponent(On().id("UtilBase64Test01")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testEncode01")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testEncode02")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testEncode03")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testEncode04")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testEncode05")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testBase64UtilsencodeUrlWithoutPadding01")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testBase64UtilsencodeUrlWithoutPadding02")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testBase64UtilsencodeUrlWithoutPadding03")).click()
+        driver.delayMs(1500)
+
+        driver.pressBack()
+        driver.delayMs(1500)
+
+        // JsonUtilsTest01 -------------------------------------------------------------
+        driver.findComponent(On().id("JsonUtilsTest01")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPut")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPut_JsonException")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPutArray")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPutArray_JsonException")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPutJsonObject")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPutJsonObject_nullKey")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPutIfNotNullString")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPutIfNotNullString_null")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPutIfNotNullUri")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPutIfNotNullUri_null")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPutIfNotNullUri_nullKey")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPutIfNotNullLong")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPutIfNotNullLong_null")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPutIfNotNullJson")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPutIfNotNullJson_null")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testGetString")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testGetString_missing")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testGetStringMap")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testGetStringMap_nullKey")).click()
+        driver.delayMs(1500)
+
+        driver.pressBack()
+        driver.delayMs(1500)
+
+        // UtilURLEncoderTest01 -------------------------------------------------------------
+        driver.findComponent(On().id("UtilURLEncoderTest01")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testURLEncoderDecode01")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testURLEncoderDecode0102")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testURLEncoderDecode0103")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testURLEncoderDecode0104")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testURLEncoderDecode02")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testURLEncoderDecode0202")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testURLEncoderEncode01")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testURLEncoderEncode0102")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testURLEncoderEncode0103")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testURLEncoderEncode02")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testURLEncoderEncode0202")).click()
         driver.delayMs(1500)
 
         driver.pressBack()

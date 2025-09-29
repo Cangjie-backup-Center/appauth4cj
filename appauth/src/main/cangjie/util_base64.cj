@@ -6,7 +6,7 @@ package appauth
 
 import stdx.encoding.base64.*
 
-class Base64Utils {
+public class Base64Utils {
 
     /**
      * Encodes the specified byte array into a string using the Base64 encoding scheme.

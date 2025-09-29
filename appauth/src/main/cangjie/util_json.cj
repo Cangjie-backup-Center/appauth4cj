@@ -15,7 +15,7 @@ import ohos.hilog.Hilog
 import stdx.encoding.json.JsonString
 import stdx.encoding.json.JsonInt
 
-class JsonUtil {
+public class JsonUtil {
     private init() {}
 
     /**
@@ -88,7 +88,7 @@ class JsonUtil {
     public static func putIfNotNull(json: JsonObject, field: String, value: ?Int64): Unit {
         if (let Some(v) <- value) {
         	try {
-                json.put(field, JsonValue.fromStr(v.toString()))
+                json.put(field, JsonString(v.toString()))
             } catch (ex: JsonException) {
                 throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
             }
@@ -196,7 +196,7 @@ class JsonUtil {
         	throw JsonException("field: ${field} not found in json object")
         }
 
-        var value: String = json.get(field).getOrThrow().asString().toString()
+        var value: String = json.get(field).getOrThrow().asString().getValue()
         return value
     }
 
@@ -212,7 +212,7 @@ class JsonUtil {
         	return ""
         }
 
-        var value: String = json.get(field).getOrThrow().asString().toString()
+        var value: String = json.get(field).getOrThrow().asString().getValue()
         return value
     }
 
@@ -240,7 +240,7 @@ class JsonUtil {
      * @return Uri值
      */
     public static func getUri(json: JsonObject, field: String): AuthUri {
-        var value: String = json.get(field).getOrThrow().asString().toString()
+        var value: String = json.get(field).getOrThrow().asString().getValue()
         return AuthUri.parse(value)
     }
 
@@ -255,7 +255,7 @@ class JsonUtil {
         if (!json.containsKey(field)) {
         	return Option<AuthUri>.None
         }
-        var value: String = json.get(field).getOrThrow().asString().toString()
+        var value: String = json.get(field).getOrThrow().asString().getValue()
         return AuthUri.parse(value)
     }
 
@@ -326,7 +326,7 @@ class JsonUtil {
         var mapJson: JsonObject = json.get(field).getOrThrow().asObject()
         var keys = mapJson.getFields().keys()
         for (key in keys) {
-        	var value = mapJson.get(key).getOrThrow().asString().toString()
+        	var value = mapJson.get(key).getOrThrow().asString().getValue()
             stringMap.add(key, value)
         }
         return stringMap
@@ -497,7 +497,7 @@ class JsonUtil {
     public static func get(): Unit {}
 }
 
-open class Field<T> {
+public open class Field<T> {
 	public let key: String
     public let defaultValue: Option<T>
 
@@ -552,7 +552,7 @@ class BoolField <: Field<Bool> {
     }
 }
 
-open class ListField<T> {
+public open class ListField<T> {
 
 	public let key: String
 

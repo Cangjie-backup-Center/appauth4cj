@@ -21,10 +21,6 @@ class HierarchicalUri <: AuthUri {
         this.fragment = fragment
     }
 
-    public func isHierarchical(): Bool {
-        return true
-    }
-
     public func getScheme(): String {
         return scheme
     }

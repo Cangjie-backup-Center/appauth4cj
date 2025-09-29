@@ -45,13 +45,18 @@ class EntryView {
     func build() {
         Row {
             Column {
-                    Button("EndSessionResponse_EndSessionRequest").width(100.percent).height(50).fontSize(18).margin(top: 10).id("EndSessionResponse_EndSessionRequest").onClick({evt =>Router.push(url:"EndSessionResponse_EndSessionRequest")})
-                    Button("EndSessionResponse_EndSessionRequest2").width(100.percent).height(50).fontSize(18).margin(top: 10).id("EndSessionResponse_EndSessionRequest2").onClick({evt =>Router.push(url:"EndSessionResponse_EndSessionRequest2")})
+                Button("EndSessionResponse_EndSessionRequest")
+                    .width(100.percent)
+                    .height(50)
+                    .fontSize(14)
+                    .margin(top: 10)
+                    .id("EndSessionResponse_EndSessionRequest")
+                    .onClick({evt => Router.push(url: "EndSessionResponse_EndSessionRequest")})
 
                 Button("EndSessionResponse_EndSessionRequest2")
                     .width(100.percent)
                     .height(50)
-                    .fontSize(18)
+                    .fontSize(14)
                     .margin(top: 10)
                     .id("EndSessionResponse_EndSessionRequest2")
                     .onClick({evt => Router.push(url: "EndSessionResponse_EndSessionRequest2")})
@@ -112,30 +117,6 @@ class EntryView {
                     .id("AuthorizationRequestTest02")
                     .onClick({evt => Router.push(url: "AuthorizationRequestTest02")})
 
-                Button("AuthorizationRequestTest03")
-                    .width(100.percent)
-                    .height(50)
-                    .fontSize(18)
-                    .margin(top: 10)
-                    .id("AuthorizationRequestTest03")
-                    .onClick({evt => Router.push(url: "AuthorizationRequestTest03")})
-
-                Button("AuthorizationRequestTest04")
-                    .width(100.percent)
-                    .height(50)
-                    .fontSize(18)
-                    .margin(top: 10)
-                    .id("AuthorizationRequestTest04")
-                    .onClick({evt => Router.push(url: "AuthorizationRequestTest04")})
-
-                Button("AuthorizationRequestTest05")
-                    .width(100.percent)
-                    .height(50)
-                    .fontSize(18)
-                    .margin(top: 10)
-                    .id("AuthorizationRequestTest05")
-                    .onClick({evt => Router.push(url: "AuthorizationRequestTest05")})
-
                 Button("AuthorizationResponseTest01")
                     .width(100.percent)
                     .height(50)
@@ -143,14 +124,6 @@ class EntryView {
                     .margin(top: 10)
                     .id("AuthorizationResponseTest01")
                     .onClick({evt => Router.push(url: "AuthorizationResponseTest01")})
-
-                Button("AuthorizationManagementActivityTest")
-                    .width(100.percent)
-                    .height(50)
-                    .fontSize(18)
-                    .margin(top: 10)
-                    .id("AuthorizationManagementActivityTest")
-                    .onClick({evt => Router.push(url: "AuthorizationManagementActivityTest")})
 
                 Button("AuthorizationServiceConfigurationTest")
                     .width(100.percent)
@@ -167,6 +140,15 @@ class EntryView {
                     .margin(top: 10)
                     .id("AuthorizationServiceDiscoveryTest")
                     .onClick({evt => Router.push(url: "AuthorizationServiceDiscoveryTest")})
+
+                 Button("AuthStateTest01")
+                    .width(100.percent)
+                    .height(50)
+                    .fontSize(14)
+                    .margin(top: 10)
+                    .id("AuthStateTest01")
+                    .onClick({evt => Router.push(url: "AuthStateTest01")})
+
             }.width(100.percent)
         }.height(100.percent)
     }

@@ -6,7 +6,7 @@ package appauth
 
 import std.convert.*
 
-class URLEncoder {
+public class URLEncoder {
 
     static let DONT_NEED_ENCODING: BitSet = URLEncoder.getBitSet()
     static let CASE_DIFF: UInt32 = 32 // ('a' - 'A') = 32

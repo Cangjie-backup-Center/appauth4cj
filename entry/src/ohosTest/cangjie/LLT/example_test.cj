@@ -397,5 +397,73 @@ class TestExample {
 
         driver.pressBack()
         driver.delayMs(1500)
+
+        // RegistrationRequestTest -------------------------------------------------------------
+        driver.findComponent(On().id("RegistrationRequestTest")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationRequestConstants")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationRequestConstructorAndProperties")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationRequestJsonSerialization")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationRequestJsonDeserialization")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationRequestBuilderConstructor")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationRequestBuilderSetMethods")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationRequestBuilderBuild")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationRequestBuilderEdgeCases")).click()
+        driver.delayMs(1500)
+
+        driver.pressBack()
+        driver.delayMs(1500)
+
+        // RegistrationResponseTest -------------------------------------------------------------
+        driver.findComponent(On().id("RegistrationResponseTest")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationResponseConstructorAndProperties")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationResponseFromJson")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationResponseJsonSerialization")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationResponseJsonDeserialization")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationResponseHasClientSecretExpired")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationResponseBuilderConstructor")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationResponseBuilderSetMethods")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationResponseBuilderBuild")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationResponseBuilderFromResponseJsonString")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testRegistrationResponseBuilderFromResponseJson")).click()
+        driver.delayMs(1500)
+
+        driver.pressBack()
+        driver.delayMs(1500)
     }
 }

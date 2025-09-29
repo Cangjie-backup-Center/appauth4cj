@@ -80,6 +80,22 @@ class EntryView {
                     .id("TokenResponseTest")
                     .onClick({evt => Router.push(url: "TokenResponseTest")})
 
+                Button("RegistrationRequestTest")
+                    .width(100.percent)
+                    .height(50)
+                    .fontSize(18)
+                    .margin(top: 10)
+                    .id("RegistrationRequestTest")
+                    .onClick({evt => Router.push(url: "RegistrationRequestTest")})
+
+                Button("RegistrationResponseTest")
+                    .width(100.percent)
+                    .height(50)
+                    .fontSize(18)
+                    .margin(top: 10)
+                    .id("RegistrationResponseTest")
+                    .onClick({evt => Router.push(url: "RegistrationResponseTest")})
+
                 Button("AuthorizationRequestTest01")
                     .width(100.percent)
                     .height(50)

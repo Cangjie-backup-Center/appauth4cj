@@ -73,13 +73,7 @@ class EntryView {
                     .margin(top: 2)
                     .id("TokenResponseTest")
                     .onClick({evt => Router.push(url: "TokenResponseTest")})
-                // IdToken -------------------------------------------------------------
-                Button("IdTokenTest")
-                    .width(100.percent)
-                    .fontSize(18)
-                    .margin(top: 10)
-                    .id("IdTokenTest")
-                    .onClick({evt => Router.push(url: "IdTokenTest")})
+
                 // EndSessionResponse_EndSessionRequest2 -------------------------------------------------------------
                 Button("EndSessionResponse_EndSessionRequest2")
                     .width(100.percent)
@@ -158,6 +152,14 @@ class EntryView {
                     .margin(top: 2)
                     .id("UtilURLEncoderTest01")
                     .onClick({evt => Router.push(url: "UtilURLEncoderTest01")})
+
+                // IdToken -------------------------------------------------------------
+                Button("IdTokenTest")
+                    .width(100.percent)
+                    .fontSize(18)
+                    .margin(top: 10)
+                    .id("IdTokenTest")
+                    .onClick({evt => Router.push(url: "IdTokenTest")})
 
             }.width(100.percent)
         }.height(100.percent)

@@ -575,6 +575,20 @@ class TestExample {
         driver.findComponent(On().id("testAuthorizationServiceConfigurationExceptions")).click()
         driver.delayMs(800)
 
+        driver.findComponent(On().id("AuthorizationServiceDiscoveryTest")).click()
+        driver.delayMs(800)
+
+        driver.findComponent(On().id("testAuthorizationServiceDiscoveryConstructor")).click()
+        driver.delayMs(800)
+        driver.pressBack()
+        driver.delayMs(800)
+
+        driver.findComponent(On().id("EndSessionRequestTestBUG")).click()
+        driver.delayMs(800)
+
+        driver.pressBack()
+        driver.delayMs(800)
+
         // UtilBase64Test01 -------------------------------------------------------------
         driver.findComponent(On().id("UtilBase64Test01")).click()
         driver.delayMs(800)
@@ -602,6 +616,33 @@ class TestExample {
 
         driver.findComponent(On().id("testBase64UtilsencodeUrlWithoutPadding03")).click()
         driver.delayMs(800)
+
+        driver.findComponent(On().id("requestTypeFor")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("getRequestParameters")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testFormUrlEncode")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testFormUrlEncode_withNull")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("parseUriIfAvailable")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("formUrlDecodeUnique")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPair")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testAuthUri")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testHierarchicaUri")).click()
+        driver.delayMs(1500)
 
         driver.pressBack()
         driver.delayMs(800)
@@ -714,32 +755,6 @@ class TestExample {
         driver.delayMs(800)
 
 
-        driver.findComponent(On().id("requestTypeFor")).click()
-        driver.delayMs(1500)
-
-        driver.findComponent(On().id("getRequestParameters")).click()
-        driver.delayMs(1500)
-
-        driver.findComponent(On().id("testFormUrlEncode")).click()
-        driver.delayMs(1500)
-
-        driver.findComponent(On().id("testFormUrlEncode_withNull")).click()
-        driver.delayMs(1500)
-
-        driver.findComponent(On().id("parseUriIfAvailable")).click()
-        driver.delayMs(1500)
-
-        driver.findComponent(On().id("formUrlDecodeUnique")).click()
-        driver.delayMs(1500)
-
-        driver.findComponent(On().id("testPair")).click()
-        driver.delayMs(1500)
-
-        driver.findComponent(On().id("testAuthUri")).click()
-        driver.delayMs(1500)
-
-        driver.findComponent(On().id("testHierarchicaUri")).click()
-        driver.delayMs(1500)
 
         driver.pressBack()
         driver.delayMs(800)

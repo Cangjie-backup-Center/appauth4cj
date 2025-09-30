@@ -99,7 +99,7 @@ public class AuthorizationServiceDiscovery {
         }
     }
 
-    private func get<T>(field: Field<T>): T {
+    private func get<T>(field: Field<T>): ?T {
 
         return JsonUtil.get(docJson, field)
     }
@@ -112,30 +112,34 @@ public class AuthorizationServiceDiscovery {
 //    }
 
     public func getIssuer(): String {
-        return get<String>(ISSUER)
+        var issue: ?String = get<String>(ISSUER)
+        if (let Some(v) <- issue) {
+        	return v
+        }
+        return ""
     }
 
-    public func getAuthorizationEndpoint(): AuthUri {
+    public func getAuthorizationEndpoint(): ?AuthUri {
         return get<AuthUri>(AUTHORIZATION_ENDPOINT)
     }
 
-    public func getTokenEndpoint(): AuthUri {
+    public func getTokenEndpoint(): ?AuthUri {
         return get<AuthUri>(TOKEN_ENDPOINT)
     }
 
-    public func getEndSessionEndpoint(): AuthUri {
+    public func getEndSessionEndpoint(): ?AuthUri {
         return get<AuthUri>(END_SESSION_ENDPOINT)
     }
 
-    public func getUserinfoEndpoint(): AuthUri {
+    public func getUserinfoEndpoint(): ?AuthUri {
         return get<AuthUri>(USERINFO_ENDPOINT)
     }
 
-    public func getJwksUri(): AuthUri {
+    public func getJwksUri(): ?AuthUri {
         return get(JWKS_URI)
     }
 
-    public func getRegistrationEndpoint(): AuthUri {
+    public func getRegistrationEndpoint(): ?AuthUri {
         return get(REGISTRATION_ENDPOINT)
     }
 
@@ -143,7 +147,7 @@ public class AuthorizationServiceDiscovery {
         return get<String>(SCOPES_SUPPORTED)
     }
 
-    public func getResponseTypesSupported(): Array<String> {
+    public func getResponseTypesSupportedgetResponseTypesSupported(): Array<String> {
         return get(RESPONSE_TYPES_SUPPORTED)
     }
 
@@ -219,7 +223,7 @@ public class AuthorizationServiceDiscovery {
         return get(CLAIMS_SUPPORTED)
     }
 
-    public func getServiceDocumentation(): AuthUri {
+    public func getServiceDocumentation(): ?AuthUri {
         return get(SERVICE_DOCUMENTATION)
     }
 
@@ -231,27 +235,27 @@ public class AuthorizationServiceDiscovery {
         return get(UI_LOCALES_SUPPORTED)
     }
 
-    public func isClaimsParameterSupported(): Bool {
+    public func isClaimsParameterSupported(): ?Bool {
         return get(CLAIMS_PARAMETER_SUPPORTED)
     }
 
-    public func isRequestParameterSupported(): Bool {
+    public func isRequestParameterSupported(): ?Bool {
         return get(REQUEST_PARAMETER_SUPPORTED)
     }
 
-    public func isRequestUriParameterSupported(): Bool {
+    public func isRequestUriParameterSupported(): ?Bool {
         return get(REQUEST_URI_PARAMETER_SUPPORTED)
     }
 
-    public func requireRequestUriRegistration(): Bool {
+    public func requireRequestUriRegistration(): ?Bool {
         return get(REQUIRE_REQUEST_URI_REGISTRATION)
     }
 
-    public func getOpPolicyUri(): AuthUri {
+    public func getOpPolicyUri(): ?AuthUri {
         return get(OP_POLICY_URI)
     }
 
-    public func getOpTosUri(): AuthUri {
+    public func getOpTosUri(): ?AuthUri {
         return get(OP_TOS_URI)
     }
 

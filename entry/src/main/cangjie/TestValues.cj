@@ -91,6 +91,7 @@ public class TestValues {
             + " \"jwks_uri\": \"" + TEST_JWKS_URI + "\",\n"
             + " \"response_types_supported\": " + TEST_RESPONSE_TYPES_SUPPORTED + ",\n"
             + " \"subject_types_supported\": " + TEST_SUBJECT_TYPES_SUPPORTED + ",\n"
+            + " \"service_documentation\": " + TEST_SUBJECT_TYPES_SUPPORTED + ",\n"
             + " \"id_token_signing_alg_values_supported\": "
             + TEST_ID_TOKEN_SIGNING_ALG_VALUES + ",\n"
             + " \"scopes_supported\": " + TEST_SCOPES_SUPPORTED + ",\n"

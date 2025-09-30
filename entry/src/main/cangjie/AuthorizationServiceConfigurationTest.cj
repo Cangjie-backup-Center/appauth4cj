@@ -13,6 +13,7 @@ import stdx.encoding.json.JsonObject
 import stdx.encoding.json.JsonValue
 import stdx.encoding.json.JsonString
 import stdx.encoding.json.JsonArray
+import ohos.router.Router
 
 @Entry
 @Component
@@ -166,7 +167,26 @@ public class AuthorizationServiceConfigurationTest {
                                      message3 = "Exception3"
                                 }
                         }
+                Button("AuthorizationServiceDiscoveryTest")
+                    .width(100.percent)
+                    .height(50)
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .id("AuthorizationServiceDiscoveryTest")
+                    .onClick({evt => Router.push(url: "AuthorizationServiceDiscoveryTest")})
 
+                    Button("EndSessionRequestTestBUG")
+                    .width(100.percent)
+                    .height(50)
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .id("EndSessionRequestTestBUG")
+                    .onClick({
+                        =>
+                            var esr:EndSessionRequest=getEndSessionRequest_Builder(getAuthorizationServiceConfiguration()).build()
+                            message = esr.jsonSerializeString()
+
+                    })
                 Text(message)
                 Text(message2)
                 Text(message3)
@@ -174,4 +194,14 @@ public class AuthorizationServiceConfigurationTest {
             }
         }
     }
+}
+
+public func getEndSessionRequest_Builder(configuration:AuthorizationServiceConfiguration):EndSessionRequest_Builder{
+    return EndSessionRequest_Builder(configuration)
+}
+
+public func getAuthorizationServiceConfiguration():AuthorizationServiceConfiguration{
+    var authorizationEndpoint:AuthUri=AuthUri.parse("https://testidp.example.com/authorize")
+    var tokenEndpoint:AuthUri=AuthUri.parse("https://testidp.example.com/token")
+    return AuthorizationServiceConfiguration(authorizationEndpoint,tokenEndpoint)
 }

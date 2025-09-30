@@ -473,12 +473,10 @@ public class JsonUtil {
         return jsonObj
     }
 
-    public static func get<T>(json: JsonObject, field: String): Unit {}
-
-    public static func get<T>(json: JsonObject, field: Field<T>): T {
+    public static func get<T>(json: JsonObject, field: Field<T>): ?T {
         try {
             if (!json.containsKey(field.key)) {
-                return field.defaultValue()
+                return field.defaultValue
             }
             return field.convert(json.get(field.key)())
         } catch (e: IllegalStateException) {
@@ -487,14 +485,12 @@ public class JsonUtil {
             throw IllegalStateException("unexpected JSONException ${e.toString()}")
         }
 
-        return field.defaultValue.getOrThrow()
+        return field.defaultValue
     }
 
     public static func get<T>(json: JsonObject, field: ListField<T>): Array<T> {
         return field.defaultValue.toArray()
     }
-
-    public static func get(): Unit {}
 }
 
 public open class Field<T> {

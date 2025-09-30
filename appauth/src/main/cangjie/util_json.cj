@@ -435,7 +435,12 @@ class JsonUtil {
      * @return JsonArray对象
      */
     public static func toJsonArray(list: Array<String>): JsonArray {
-        return JsonValue.fromStr(list.toString()).asArray()
+        var array: ArrayList<JsonValue> = ArrayList<JsonValue>()
+        for (str in list) {
+        	array.add(JsonString(str))
+        }
+
+        return JsonArray(array)
     }
 
     /**
@@ -445,11 +450,12 @@ class JsonUtil {
      * @return JsonArray对象
      */
     public static func toJsonArray(list: Array<AuthUri>): JsonArray {
-        var array: ArrayList<String> = ArrayList<String>()
+        var array: ArrayList<JsonValue> = ArrayList<JsonValue>()
         for (uri in list) {
-        	array.add(uri.toString())
+        	array.add(JsonString(uri.toString()))
         }
-        return JsonValue.fromStr(array.toString()).asArray()
+
+        return JsonArray(array)
     }
 
     /**

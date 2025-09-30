@@ -18,6 +18,9 @@ import appauth.GrantTypeValues
 import appauth.NoClientAuthentication
 import appauth.ClientSecretBasic
 import appauth.ClientSecretPost
+import appauth.AuthorizationService
+import appauth.AuthStateAction
+import appauth.ClientAuthentication
 
 @Entry
 @Component
@@ -38,6 +41,23 @@ public class AuthStateTest01 {
             Scroll() {
                 Row(2) {
                     Column() {
+
+                        Button("testInitialServiceConfig")
+                            .fontSize(10).width(100.percent).margin(2)
+                            .id("testInitialServiceConfig")
+                            .onClick {
+                                =>
+                                    var state = AuthState(TestValues.getTestServiceConfig())
+                                    if (state.getLastAuthorizationResponse().isNone() &&
+                                        state.getLastTokenResponse().isNone() &&
+                                        state.getLastRegistrationResponse().isNone()
+                                    ) {
+                                        resultMessage = "方法:testInitialServiceConfig =====> true"
+                                    } else {
+                                        resultMessage = "方法:testInitialServiceConfig =====> false"
+                                    }
+                            }
+
                         Button("testInitialState")
                             .fontSize(10).width(100.percent).margin(2)
                             .id("testInitialState")
@@ -489,13 +509,53 @@ public class AuthStateTest01 {
                                     }
                             }
                         // TODO:
-    //                    Button("testPerformActionWithFreshTokens")
-    //                        .fontSize(10).width(100.percent).margin(2)
-    //                        .id("testPerformActionWithFreshTokens")
-    //                        .onClick {
-    //                            => // TODO:
-    //                                resultMessage = "方法:testPerformActionWithFreshTokens =====> true"
-    //                        }
+                        Button("testPerformActionWithFreshTokens")
+                            .fontSize(10).width(100.percent).margin(2)
+                            .id("testPerformActionWithFreshTokens")
+                            .onClick {
+                                =>
+                                    var authReq = TestValues.getMinimalAuthRequestBuilder("id_token token code").setScope("my_scope").build()
+                                    var authResp = AuthorizationResponse_Builder(authReq)
+                                                    .setAccessToken(TestValues.TEST_ACCESS_TOKEN)
+                                                    .setAccessTokenExpirationTime(TWO_MINUTES)
+                                                    .setAuthorizationCode(TestValues.TEST_AUTH_CODE)
+                                                    .setState(authReq.state)
+                                                    .setIdToken(TestValues.TEST_ID_TOKEN)
+                                                    .build()
+                                    var tokenResp = TestValues.getTestAuthCodeExchangeResponse()
+                                    var state = AuthState(authResp, tokenResp, Option<AuthorizationException>.None)
+
+                                    var service = AuthorizationService()
+                                    func testMethod(flag: Bool): Unit {
+                                        if (flag) {
+                                            resultMessage = "方法:testPerformActionWithFreshTokens01 =====> true"
+                                        } else {
+                                            resultMessage = "方法:testPerformActionWithFreshTokens01 =====> false"
+                                        }
+                                    }
+                                    state.performActionWithFreshTokens(service, testAction(testMethod))
+                                    
+                                    try {
+                                        resultMessage = "方法:testPerformActionWithFreshTokens02 =====> false"
+                                    	state.performActionWithFreshTokens(Option<AuthorizationService>.None, testAction(testMethod))
+                                    } catch (e: NoneValueException) {
+                                    	resultMessage = "方法:testPerformActionWithFreshTokens02 =====> true"
+                                    }
+
+                                    try {
+                                        resultMessage = "方法:testPerformActionWithFreshTokens03 =====> false"
+                                    	state.performActionWithFreshTokens(service, Option<ClientAuthentication>.None, testAction(testMethod))
+                                    } catch (e: NoneValueException) {
+                                    	resultMessage = "方法:testPerformActionWithFreshTokens03 =====> true"
+                                    }
+
+                                    try {
+                                        resultMessage = "方法:testPerformActionWithFreshTokens04 =====> false"
+                                    	state.performActionWithFreshTokens(service, Option<AuthStateAction>.None)
+                                    } catch (e: NoneValueException) {
+                                    	resultMessage = "方法:testPerformActionWithFreshTokens04 =====> true"
+                                    }
+                            }
     //
     //                    Button("testPerformActionWithFreshTokens_afterTokenExpiration")
     //                        .fontSize(10).width(100.percent).margin(2)
@@ -783,6 +843,23 @@ public class AuthStateTest01 {
                      }.width(50.percent).height(100.percent)
                 }
             }
+        }
+    }
+}
+
+class testAction <: AuthStateAction {
+
+    private var returnFun: (flag: Bool) -> Unit
+
+    public init(rFun: (flag: Bool) -> Unit) {
+        returnFun = rFun
+    }
+
+    public func execute(accessToken: String, idToken: String, ex: ?AuthorizationException): Unit {
+        if (ex.isSome()) {
+        	returnFun(true)
+        } else {
+        	returnFun(false)
         }
     }
 }

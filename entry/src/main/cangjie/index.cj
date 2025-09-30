@@ -48,7 +48,6 @@ class EntryView {
                 // EndSessionResponse_EndSessionRequest -------------------------------------------------------------
                 Button("EndSessionResponse_EndSessionRequest")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(14)
                     .margin(top: 2)
                     .id("EndSessionResponse_EndSessionRequest")
@@ -56,7 +55,6 @@ class EntryView {
                 // AuthorizationException -------------------------------------------------------------
                 Button("AuthorizationExceptionTest")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(14)
                     .margin(top: 2)
                     .id("AuthorizationExceptionTest")
@@ -64,7 +62,6 @@ class EntryView {
                 // TokenRequest -------------------------------------------------------------
                 Button("TokenRequestTest")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(14)
                     .margin(top: 2)
                     .id("TokenRequestTest")
@@ -72,7 +69,6 @@ class EntryView {
                 // TokenResponse -------------------------------------------------------------
                 Button("TokenResponseTest")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(14)
                     .margin(top: 2)
                     .id("TokenResponseTest")
@@ -80,7 +76,6 @@ class EntryView {
                 // IdToken -------------------------------------------------------------
                 Button("IdTokenTest")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(18)
                     .margin(top: 10)
                     .id("IdTokenTest")
@@ -88,7 +83,6 @@ class EntryView {
                 // EndSessionResponse_EndSessionRequest2 -------------------------------------------------------------
                 Button("EndSessionResponse_EndSessionRequest2")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(14)
                     .margin(top: 2)
                     .id("EndSessionResponse_EndSessionRequest2")
@@ -96,7 +90,6 @@ class EntryView {
                 // AuthorizationRequestTest01 -------------------------------------------------------------
                 Button("AuthorizationRequestTest01")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(14)
                     .margin(top: 2)
                     .id("AuthorizationRequestTest01")
@@ -104,7 +97,6 @@ class EntryView {
                 // AuthorizationRequestTest02 -------------------------------------------------------------
                 Button("AuthorizationRequestTest02")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(14)
                     .margin(top: 2)
                     .id("AuthorizationRequestTest02")
@@ -112,7 +104,6 @@ class EntryView {
                 // AuthorizationResponseTest -------------------------------------------------------------
                 Button("AuthorizationResponseTest01")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(14)
                     .margin(top: 2)
                     .id("AuthorizationResponseTest01")
@@ -120,7 +111,6 @@ class EntryView {
                // RegistrationRequestTest -------------------------------------------------------------
                 Button("RegistrationRequestTest")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(14)
                     .margin(top: 2)
                     .id("RegistrationRequestTest")
@@ -128,7 +118,6 @@ class EntryView {
                 // RegistrationResponseTest -------------------------------------------------------------
                 Button("RegistrationResponseTest")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(14)
                     .margin(top: 2)
                     .id("RegistrationResponseTest")
@@ -136,7 +125,6 @@ class EntryView {
                 // AuthStateTest01 -------------------------------------------------------------
                  Button("AuthStateTest01")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(14)
                     .margin(top: 2)
                     .id("AuthStateTest01")
@@ -145,7 +133,6 @@ class EntryView {
 
                 Button("AuthorizationServiceConfigurationTest")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(14)
                     .margin(top: 2)
                     .id("AuthorizationServiceConfigurationTest")
@@ -153,7 +140,6 @@ class EntryView {
                 // UtilBase64Test01 -------------------------------------------------------------
                 Button("UtilBase64Test01")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(14)
                     .margin(top: 2)
                     .id("UtilBase64Test01")
@@ -161,7 +147,6 @@ class EntryView {
                 // JsonUtilsTest01 -------------------------------------------------------------
                 Button("JsonUtilsTest01")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(14)
                     .margin(top: 2)
                     .id("JsonUtilsTest01")
@@ -169,7 +154,6 @@ class EntryView {
                 // UtilURLEncoderTest01 -------------------------------------------------------------
                 Button("UtilURLEncoderTest01")
                     .width(100.percent)
-                    .height(50)
                     .fontSize(14)
                     .margin(top: 2)
                     .id("UtilURLEncoderTest01")

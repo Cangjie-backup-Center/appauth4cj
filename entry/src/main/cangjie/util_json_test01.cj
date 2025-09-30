@@ -15,6 +15,7 @@ import stdx.encoding.json.JsonValue
 import stdx.encoding.json.JsonString
 import appauth.JsonUtil
 import stdx.encoding.json.JsonException
+import std.collection.ArrayList
 
 @Entry
 @Component
@@ -317,7 +318,7 @@ public class JsonUtilsTest01 {
                                     try {
                                         var resultString = JsonUtil.getString(mJson, testKey)
                                         resultMessage = "方法:testGetString_missing =====> false"
-                                    } catch (e: IllegalStateException) {
+                                    } catch (e: JsonException) {
                                     	resultMessage = "方法:testGetString_missing =====> true"
                                     }
                             }
@@ -392,6 +393,55 @@ public class JsonUtilsTest01 {
                                     	resultMessage = "方法:testGetStringMap_nullKey =====> true"
                                     }
                             }
+
+                        Button("testputIfNotNull_map")
+                            .fontSize(10).width(100.percent).margin(5)
+                            .id("testputIfNotNull_map")
+                            .onClick {
+                                =>
+                                    var mRealJson = JsonObject()
+                                    var map: HashMap<String, String> = HashMap<String, String>()
+                                    map.add("a", "valueA")
+                                    map.add("b", "valueB")
+                                    JsonUtil.putIfNotNull(mRealJson, "key", map)
+
+                                    var jsonToMap: HashMap<String, String> = JsonUtil.toMap(mRealJson)
+                                    var v1 = jsonToMap.get("a")
+                                    var v2 = jsonToMap.get("b")
+                                    if (v1.isSome() && v2.isSome()) {
+                                    	if (v1.getOrThrow() == "valueA" && v2.getOrThrow() == "valueB") {
+                                    		resultMessage = "方法:testputIfNotNull_map =====> true"
+                                    	} else {
+                                    		resultMessage = "方法:testputIfNotNull_map =====> false"
+                                    	}
+                                    } else {
+                                    	resultMessage = "方法:testputIfNotNull_map =====> false"
+                                    }
+                            }
+
+                        Button("testputIfNotNull_Array")
+                            .fontSize(10).width(100.percent).margin(5)
+                            .id("testputIfNotNull_Array")
+                            .onClick {
+                                =>
+                                    var mRealJson = JsonObject()
+                                    var array: Array<String> = ["a", "b"]
+                                    JsonUtil.putIfNotNull(mRealJson, "key", array)
+                                    try {
+                                        var tmp = JsonUtil.getStringList(mRealJson, "key1")
+                                        resultMessage = "方法:testputIfNotNull_Array01 =====> false"
+                                    } catch (e: JsonException) {
+                                    	resultMessage = "方法:testputIfNotNull_Array01 =====> true"
+                                    }
+
+                                    var list: ArrayList<String> = JsonUtil.getStringList(mRealJson, "key")
+                                    if (list.size == 2 && list.contains("a") && list.contains("b")) {
+                                        resultMessage = "方法:testputIfNotNull_Array02 =====> true"
+                                    } else {
+                                        resultMessage = "方法:testputIfNotNull_Array02 =====> false"
+                                    }
+                            }
+
                     }.width(50.percent)
 
                 }.width(100.percent)

@@ -16,8 +16,6 @@ import stdx.encoding.json.JsonString
 import stdx.encoding.json.JsonInt
 
 public class JsonUtil {
-    private init() {}
-
     /**
      * 将指定的Int64值放入JsonObject中
      * 
@@ -159,17 +157,21 @@ public class JsonUtil {
         }
     }
 
-    static func putIfNotNull(json: JsonObject, field: String, value: ?Array<String>): Unit {
+    public static func putIfNotNull(json: JsonObject, field: String, value: ?Array<String>): Unit {
         if (let Some(v) <- value) {
             try {
-                json.put(field, JsonArray.fromStr(v.toString()))
+                var jsonArray = ArrayList<JsonValue>()
+                for (item in v) {
+                	jsonArray.add(JsonString(item))
+                }
+                json.put(field, JsonArray(jsonArray))
             } catch (ex: JsonException) {
                 throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
             }
         }
     }
 
-    static func putIfNotNull(json: JsonObject, field: String, value: ?Map<String, String>): Unit {
+    public static func putIfNotNull(json: JsonObject, field: String, value: ?Map<String, String>): Unit {
         if (let Some(v) <- value) {
             try {
                 var valueObj: JsonObject = JsonObject()

@@ -289,7 +289,7 @@ public class AuthState {
                 getClientAuthentication(),
                 refreshTokenAdditionalParams,
                 action)
-        } catch (ex: UnsupportedAuthenticationMethod) {
+        } catch (ex: IllegalArgumentException) {
         	action.getOrThrow().execute("", "", AuthorizationException.fromTemplate(AuthorizationException.TOKEN_REQUEST_ERRORS_CLIENT_ERROR))
         }
     }

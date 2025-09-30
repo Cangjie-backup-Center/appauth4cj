@@ -13,8 +13,6 @@ import stdx.encoding.url.URL
 
 
 class AdditionalParamsProcessor {
-    private init() {}
-
     // android中是返回不可修改的Set集合
     static func builtInParams(params: Array<String>): HashSet<String> {
         var set: HashSet<String> = HashSet<String>(params)
@@ -25,9 +23,6 @@ class AdditionalParamsProcessor {
         var additionalParams: TreeMap<String, String> = TreeMap<String, String>()
         var keys = params.keys()
         for (key in keys) {
-        	if (key.isEmpty()) {
-        		throw NoneValueException("additional parameter keys cannot be null")
-        	}
             var value = params.get(key).getOrThrow()
             if (value.isEmpty()) {
             	throw NoneValueException("additional parameter ${key} values cannot be null")

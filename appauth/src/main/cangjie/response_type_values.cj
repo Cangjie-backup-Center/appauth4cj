@@ -33,6 +33,4 @@ public class ResponseTypeValues {
      * <https://tools.ietf.org/html/rfc6749#section-3.1.1>"
      */
     public static let ID_TOKEN: String = "id_token"
-
-    private init() {}
 }

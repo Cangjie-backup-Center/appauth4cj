@@ -451,6 +451,9 @@ class TestExample {
         driver.findComponent(On().id("AuthStateTest01")).click()
         driver.delayMs(800)
 
+        driver.findComponent(On().id("testInitialServiceConfig")).click()
+        driver.delayMs(1500)
+
         driver.findComponent(On().id("testInitialState")).click()
         driver.delayMs(800)
 
@@ -511,8 +514,8 @@ class TestExample {
         driver.findComponent(On().id("testSetNeedsTokenRefresh")).click()
         driver.delayMs(800)
 
-//        driver.findComponent(On().id("testPerformActionWithFreshTokens")).click()
-//        driver.delayMs(800)
+        driver.findComponent(On().id("testPerformActionWithFreshTokens")).click()
+        driver.delayMs(800)
 
 //        driver.findComponent(On().id("testPerformActionWithFreshTokens_afterTokenExpiration")).click()
 //        driver.delayMs(800)
@@ -664,6 +667,12 @@ class TestExample {
         driver.findComponent(On().id("testGetStringMap_nullKey")).click()
         driver.delayMs(800)
 
+        driver.findComponent(On().id("testputIfNotNull_map")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testputIfNotNull_Array")).click()
+        driver.delayMs(1500)
+
         driver.pressBack()
         driver.delayMs(800)
 
@@ -703,6 +712,34 @@ class TestExample {
 
         driver.findComponent(On().id("testURLEncoderEncode0202")).click()
         driver.delayMs(800)
+
+
+        driver.findComponent(On().id("requestTypeFor")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("getRequestParameters")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testFormUrlEncode")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testFormUrlEncode_withNull")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("parseUriIfAvailable")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("formUrlDecodeUnique")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testPair")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testAuthUri")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testHierarchicaUri")).click()
+        driver.delayMs(1500)
 
         driver.pressBack()
         driver.delayMs(800)

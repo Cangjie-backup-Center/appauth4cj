@@ -13,8 +13,6 @@ import charset4cj.charset.Charsets
 import ohos.hilog.Hilog
 
 public class CodeVerifierUtil {
-    private init() {}
-
     /**
      * code verifier的最小允许长度。
      *

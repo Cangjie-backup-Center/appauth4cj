@@ -32,6 +32,4 @@ public class GrantTypeValues {
      * <https://tools.ietf.org/html/rfc6749#section-6>"
      */
     public static let REFRESH_TOKEN: String = "refresh_token"
-
-    private init() {}
 }

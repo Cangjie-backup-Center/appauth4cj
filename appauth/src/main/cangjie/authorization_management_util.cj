@@ -21,19 +21,12 @@ public class AuthorizationManagementUtil {
     }
 
     public static func requestTypeFor(request: AuthorizationManagementRequest): ?String {
+        if (request is AuthorizationRequest) {
+            return REQUEST_TYPE_AUTHORIZATION
+        }
+        if (request is EndSessionRequest) {
+            return REQUEST_TYPE_END_SESSION
+        }
         return Option<String>.None
-    }
-
-
-    static func requestFrom(jsonStr: String, t: String): AuthorizationManagementRequest {
-
-        let json = JsonValue.fromStr(jsonStr)
-
-        throw IllegalArgumentException("No AuthorizationManagementRequest found matching to this json schema");
-    }
-
-    static func responseWith(request: AuthorizationManagementRequest, uri: AuthUri): AuthorizationManagementResponse {
-
-       throw IllegalArgumentException("Malformed request or uri")
     }
 }

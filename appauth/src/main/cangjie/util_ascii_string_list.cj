@@ -8,7 +8,6 @@ import std.collection.Set
 
 
 class AsciiStringListUtil {
-    private init() {}
 
     /**
      * 把参数中的字符串集合连接成一个字符串，用空格分开，重复数据只保留一条

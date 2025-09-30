@@ -354,7 +354,7 @@ public class AuthorizationRequest_Builder {
      */
     public func setDisplay(display: String): AuthorizationRequest_Builder {
         if (display.isEmpty()) {
-        	throw NoneValueException("display ID cannot be empty")
+        	throw NoneValueException("display cannot be empty")
         } else {
         	mDisplay = display
         }
@@ -369,7 +369,7 @@ public class AuthorizationRequest_Builder {
      */
     public func setLoginHint(loginHint: String): AuthorizationRequest_Builder {
         if (loginHint.isEmpty()) {
-        	throw NoneValueException("loginHint ID cannot be empty")
+        	throw NoneValueException("loginHint cannot be empty")
         } else {
         	mLoginHint = loginHint
         }
@@ -384,7 +384,7 @@ public class AuthorizationRequest_Builder {
      */
     public func setPrompt(prompt: String): AuthorizationRequest_Builder {
         if (prompt.isEmpty()) {
-        	throw NoneValueException("display ID cannot be empty")
+        	throw NoneValueException("prompt cannot be empty")
         } else {
         	mPrompt = prompt
         }
@@ -413,7 +413,7 @@ public class AuthorizationRequest_Builder {
      */
     public func setUiLocales(uiLocales: String): AuthorizationRequest_Builder {
         if (uiLocales.isEmpty()) {
-        	throw NoneValueException("uiLocales ID cannot be empty")
+        	throw NoneValueException("uiLocales cannot be empty")
         } else {
         	mUiLocales = uiLocales
         }

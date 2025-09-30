@@ -706,5 +706,45 @@ class TestExample {
 
         driver.pressBack()
         driver.delayMs(800)
+
+        // IdTokenTest -------------------------------------------------------------
+        driver.findComponent(On().id("IdTokenTest")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testIdTokenConstants")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testIdTokenConstructors")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testIdTokenValidate")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testIdTokenValidateIssuerMismatch")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testIdTokenValidateNonHttpsIssuer")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testIdTokenValidateExpiredToken")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testIdTokenValidateNonceMismatch")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testIdTokenValidateAudienceMismatch")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testIdTokenValidateEdgeCases")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testIdTokenAdditionalClaims")).click()
+        driver.delayMs(1500)
+
+        driver.findComponent(On().id("testStaticValue")).click()
+        driver.delayMs(1500)
+
+        driver.pressBack()
+        driver.delayMs(1500)
     }
 }

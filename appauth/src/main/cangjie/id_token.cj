@@ -16,17 +16,17 @@ import std.math.abs
 import ohos.base.LengthType
 
 public class IdToken {
-    private static let KEY_ISSUER: String = "iss"
-    private static let KEY_SUBJECT: String = "sub"
-    private static let KEY_AUDIENCE: String = "aud"
-    private static let KEY_EXPIRATION: String = "exp"
-    private static let KEY_ISSUED_AT: String = "iat"
-    private static let KEY_NONCE: String = "nonce"
-    private static let KEY_AUTHORIZED_PARTY: String = "azp"
-    private static let MILLIS_PER_SECOND: Int64 = 1000
-    private static let TEN_MINUTES_IN_SECONDS: Int64 = 600
+    public static let KEY_ISSUER: String = "iss"
+    public static let KEY_SUBJECT: String = "sub"
+    public static let KEY_AUDIENCE: String = "aud"
+    public static let KEY_EXPIRATION: String = "exp"
+    public static let KEY_ISSUED_AT: String = "iat"
+    public static let KEY_NONCE: String = "nonce"
+    public static let KEY_AUTHORIZED_PARTY: String = "azp"
+    public static let MILLIS_PER_SECOND: Int64 = 1000
+    public static let TEN_MINUTES_IN_SECONDS: Int64 = 600
 
-    private static let PARAMS_ARRAY: Array<String> = [
+    public static let PARAMS_ARRAY: Array<String> = [
             KEY_ISSUER,
             KEY_SUBJECT,
             KEY_AUDIENCE,
@@ -46,7 +46,7 @@ public class IdToken {
     public let authorizedParty: String
     public let additionalClaims: Map<String, String>
 
-    init(
+    public init(
         issuer: String,
         subject: String,
         audience: Array<String>,
@@ -56,7 +56,7 @@ public class IdToken {
         this(issuer, subject, audience, expiration, issuedAt, "", "", HashMap<String, String>())
     }
 
-    init(
+    public init(
         issuer: String,
         subject: String,
         audience: Array<String>,
@@ -68,7 +68,7 @@ public class IdToken {
         this(issuer, subject, audience, expiration, issuedAt, nonce, authorizedParty, HashMap<String, String>())
     }
 
-    init(
+    public init(
         issuer: String,
         subject: String,
         audience: Array<String>,
@@ -88,13 +88,13 @@ public class IdToken {
         this.additionalClaims = additionalClaims
     }
 
-    private static func parseJwtSection(section: String): JsonObject {
+    public static func parseJwtSection(section: String): JsonObject {
         var decodedSection: Array<Byte> = fromBase64String(section).getOrThrow()
         var jsonString: String = decodedSection.toString()
         return JsonValue.fromStr(jsonString).asObject()
     }
 
-    static func from(token: String): IdToken {
+    public static func from(token: String): IdToken {
         let r = Regex("\\.")
         var sections: Array<String> = r.split(token)
         if (sections.size <= 1) {
@@ -135,11 +135,11 @@ public class IdToken {
         )
     }
     
-    func validate(tokenRequest: TokenRequest): Unit {
+    public func validate(tokenRequest: TokenRequest): Unit {
     	validate(tokenRequest, false)
     }
     
-    func validate(tokenRequest: TokenRequest, skipIssuerHttpsCheck: Bool): Unit {
+    public func validate(tokenRequest: TokenRequest, skipIssuerHttpsCheck: Bool): Unit {
         var discoveryDoc: ?AuthorizationServiceDiscovery = tokenRequest.configuration.discoveryDoc
         if (let Some(doc) <- discoveryDoc) {
             var expectedIssuer: String = doc.getIssuer()

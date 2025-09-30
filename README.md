@@ -149,7 +149,7 @@ OpenID Connect 在OAuth2.0协议上完善了身份认证
   }
 }
 ```
-4. 同步应用 entry/ 下的 cjpm.toml 文件，会自动添加依赖，如果没有可以手动在 [dependencies] 字段下添加 appauth = {path = "../../../../appauth", version = "1.0.0"}
+4. 同步应用 entry/ 下的 cjpm.toml 文件，会自动添加依赖，如果没有可以手动在 [dependencies] 字段下添加 appauth = {path = "../../../../appauth", version = "1.0.0"}，这里需要配置自己机器上的stdx，具体配置步骤见stdx说明。
 ```shell
 [dependencies]
 appauth = {path = "../../../../appauth", version = "1.0.0"}

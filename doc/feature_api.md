@@ -478,139 +478,9 @@ public class AuthorizationResponse_Builder {
 }
 ```
 
-### 3. AuthorizationException
+### 3. AppAuthConfiguration
 
-#### 3.1 主要接口
-
-```AuthorizationException
-public class AuthorizationException {
-    /*
-    * 返回根据提供的错误字符串匹配异常类型
-    *
-    * 参数 - error 错误字符串
-    *
-    * 返回值 - AuthorizationException
-    */
-    public static func byStringAuthorizationRequestErrors(error: String): AuthorizationException
-    
-    /*
-    * 返回根据提供的错误字符串匹配异常类型
-    *
-    * 参数 - error 错误字符串
-    *
-    * 返回值 - AuthorizationException
-    */
-    public static func byStringTokenRequestErrors(error: String): AuthorizationException
-
-    
-    /*
-    * 返回根据提供的错误字符串匹配异常类型
-    *
-    * 参数 - error 错误字符串
-    *
-    * 返回值 - AuthorizationException
-    */
-    public static func byStringRegistrationRequestErrors(error: String): AuthorizationException
-
-    /*
-    * 根据已有AuthorizationRequestErrors和TokenRequestErrors错误加上一部分信息创建新Exception
-    *
-    * 参数 - ex 错误字符串
-    * 参数 - errorOverride 错误字符串
-    * 参数 - errorDescriptionOverride 错误字符串
-    * 参数 - errorUriOverride 错误字符串
-    *
-    * 返回值 - AuthorizationException
-    */
-    public static func fromOAuthTemplate(ex: AuthorizationException, errorOverride: String, errorDescriptionOverride: String, errorUriOverride: Uri): AuthorizationException
-    
-    /*
-    * 根据json字符串创建新的JsonException
-    *
-    * 参数 - json json字符串
-    *
-    * 返回值 - JsonException
-    */
-    public static func fromJson(json: String): JsonException
-    
-    /*
-    * 根据json数据创建新的JsonException
-    *
-    * 参数 - json json对象
-    *
-    * 返回值 - JsonException
-    */
-    public static func fromJson(json: JsonObject): JsonException
-    
-    
-    /*
-    * 从Intent获取数据创建AuthorizationException
-    *
-    * 参数 - data Intent数据
-    *
-    * 返回值 - AuthorizationException
-    */
-    public static func fromIntent(data: Intent): AuthorizationException
-        
-    /*
-    * tojson返回的值转化成字符串
-    *
-    * 返回值 - String
-    */
-    public func toJsonString(): String
-    
-    /*
-    * 返回json对象
-    *
-    * 返回值 - JsonObject
-    */
-    public func toJson(): JsonObject
-    
-    /*
-    * 将toJson生成的数据转换成Intent
-    *
-    * 返回值 - JsonObject
-    */
-    public func toIntent(): Intent
-    
-    /*
-    * 返回map映射的exception
-    *
-    * 参数 - exceptions exception的集合
-    *
-    * 返回值 - Map<String, AuthorizationException>
-    */
-    public static func exceptionMapByString(exceptions: ArrayList<AuthorizationException>): Map<String, AuthorizationException>
-    
-    /*
-    * 错误相等方法
-    *
-    * 参数 - obj 错误对象
-    *
-    * 返回值 - Bool
-    */
-    public func equals(obj: Object): Bool    
-    
-    /*
-    * 返回hashCode值
-    *
-    * 返回值 - Int32
-    */
-    public func hashCode(): Int32
-    
-    /*
-    * 返回toJsonString()方法修改后的字符串
-    *
-    * 返回值 - String
-    */
-    public func toString(): String
-    
-}
-```
-
-### 4. AppAuthConfiguration
-
-#### 4.1 AppAuthConfiguration
+#### 3.1 AppAuthConfiguration
 
 ```AppAuthConfiguration
 public class AppAuthConfiguration {
@@ -649,59 +519,40 @@ public class AppAuthConfiguration {
 
 ```
 
-### 5. 令牌请求与响应
+### 4. 令牌请求与响应
 
-#### 5.1 TokenRequest
+#### 4.1 TokenRequest
 
 ```TokenRequest
 public class TokenRequest {
 
     /*
-    * 初始化令牌请求
-    * 
-    * 参数:
-    *   configuration - AuthorizationServiceConfiguration 授权服务配置
-    *   nonce - String 随机数
-    *   clientId - String 客户端ID
-    *   grantType - String 授权类型
-    *   redirectUri - Option<Uri> 重定向URI
-    *   authorizationCode - String 授权码
-    *   scope - String 作用域
-    *   refreshToken - String 刷新令牌
-    *   codeVerifier - String 代码验证器
-    *   additionalParameters - Map<String, String> 附加参数
-    */
-    init(configuration: AuthorizationServiceConfiguration, nonce: String, clientId: String, grantType: String, redirectUri: Option<Uri>, authorizationCode: String, scope: String, refreshToken: String, codeVerifier: String, additionalParameters: Map<String, String>)
-    
-    ## Methods
-    
-    /*
     * 获取作用域集合
     * 
     * 返回值: Set<String> 作用域集合
     */
-    getScopeSet(): Set<String>
+    public func getScopeSet(): Set<String>
     
     /*
     * 获取请求参数
     * 
     * 返回值: Map<String, String> 请求参数
     */
-    getRequestParameters(): Map<String, String>
+    public func getRequestParameters(): Map<String, String>
     
     /*
     * JSON序列化
     * 
     * 返回值: JsonObject JSON对象
     */
-    jsonSerialize(): JsonObject
+    public func jsonSerialize(): JsonObject
     
     /*
     * JSON序列化为字符串
     * 
     * 返回值: String JSON字符串
     */
-    jsonSerializeString(): String
+    public func jsonSerializeString(): String
     
     /*
     * 从JSON反序列化
@@ -711,7 +562,7 @@ public class TokenRequest {
     * 
     * 返回值: TokenRequest 令牌请求
     */
-    jsonDeserialize(json: JsonObject): TokenRequest
+    public static func jsonDeserialize(json: JsonObject): TokenRequest
     
     /*
     * 从JSON反序列化
@@ -721,51 +572,34 @@ public class TokenRequest {
     * 
     * 返回值: TokenRequest 令牌请求
     */
-    jsonDeserialize(json: String): TokenRequest
+    public static func jsonDeserialize(json: String): TokenRequest
 }
 ```
-#### 5.2 TokenResponse
+#### 4.2 TokenResponse
 
 ```TokenResponse
 public class TokenResponse {
-    
-    /*
-    * 初始化令牌响应
-    * 
-    * 参数:
-    *   request - TokenRequest 令牌请求
-    *   tokenType - String 令牌类型
-    *   accessToken - String 访问令牌
-    *   accessTokenExpirationTime - Int64 访问令牌过期时间
-    *   idToken - String ID令牌
-    *   refreshToken - String 刷新令牌
-    *   scope - String 作用域
-    *   additionalParameters - Map<String, String> 附加参数
-    */
-    init(request: TokenRequest, tokenType: String, accessToken: String, accessTokenExpirationTime: Int64, idToken: String, refreshToken: String, scope: String, additionalParameters: Map<String, String>)
-    
-    ## Methods
     
     /*
     * 获取作用域集合
     * 
     * 返回值: Set<String> 作用域集合
     */
-    getScopeSet(): Set<String>
+    public func getScopeSet(): Set<String>
     
     /*
     * JSON序列化
     * 
     * 返回值: JsonObject JSON对象
     */
-    jsonSerialize(): JsonObject
+    public func jsonSerialize(): JsonObject
     
     /*
     * JSON序列化为字符串
     * 
     * 返回值: String JSON字符串
     */
-    jsonSerializeString(): String
+    public func jsonSerializeString(): String
     
     /*
     * 从JSON反序列化
@@ -775,7 +609,7 @@ public class TokenResponse {
     * 
     * 返回值: TokenResponse 令牌响应
     */
-    jsonDeserialize(json: JsonObject): TokenResponse
+    public static func jsonDeserialize(json: JsonObject): TokenResponse
     
     /*
     * 从JSON字符串反序列化
@@ -785,14 +619,14 @@ public class TokenResponse {
     * 
     * 返回值: TokenResponse 令牌响应
     */
-    jsonDeserialize(jsonStr: String): TokenResponse
+    public static func jsonDeserialize(jsonStr: String): TokenResponse
 }
 
 ```
 
-### 6. 认证服务
+### 5. 认证服务
 
-#### 6.1 AuthState
+#### 5.1 AuthState
 
 ```AuthState
 public class AuthState {
@@ -803,7 +637,7 @@ public class AuthState {
     * 参数:
     *   config - AuthorizationServiceConfiguration 授权服务配置
     */
-    init(config: AuthorizationServiceConfiguration)
+    public init(config: AuthorizationServiceConfiguration)
     
     /*
     * 使用授权响应或错误初始化
@@ -812,7 +646,7 @@ public class AuthState {
     *   authResponse - AuthorizationResponse? 授权响应
     *   authError - AuthorizationException? 授权错误
     */
-    init(authResponse: ?AuthorizationResponse, authError: ?AuthorizationException)
+    public init(authResponse: ?AuthorizationResponse, authError: ?AuthorizationException)
     
     /*
     * 使用注册响应初始化
@@ -820,7 +654,7 @@ public class AuthState {
     * 参数:
     *   regResponse - RegistrationResponse? 注册响应
     */
-    init(regResponse: ?RegistrationResponse)
+    public init(regResponse: ?RegistrationResponse)
     
     /*
     * 使用授权响应、令牌响应或授权异常初始化
@@ -830,121 +664,119 @@ public class AuthState {
     *   tokenResponse - TokenResponse? 令牌响应
     *   authException - AuthorizationException? 授权异常
     */
-    init(authResponse: ?AuthorizationResponse, tokenResponse: ?TokenResponse, authException: ?AuthorizationException)
-    
-    ## Methods
+    public init(authResponse: ?AuthorizationResponse, tokenResponse: ?TokenResponse, authException: ?AuthorizationException)
     
     /*
     * 获取刷新令牌
     * 
     * 返回值: String 刷新令牌
     */
-    getRefreshToken(): String
+    public func getRefreshToken(): String
     
     /*
     * 获取作用域
     * 
     * 返回值: String 作用域
     */
-    getScope(): String
+    public func getScope(): String
     
     /*
     * 获取作用域集合
     * 
     * 返回值: Set<String> 作用域集合
     */
-    getScopeSet(): Set<String>
+    public func getScopeSet(): Set<String>
     
     /*
     * 获取最后的授权响应
     * 
     * 返回值: Option<AuthorizationResponse> 最后的授权响应
     */
-    getLastAuthorizationResponse(): Option<AuthorizationResponse>
+    public func getLastAuthorizationResponse(): Option<AuthorizationResponse>
     
     /*
     * 获取最后的令牌响应
     * 
     * 返回值: Option<TokenResponse> 最后的令牌响应
     */
-    getLastTokenResponse(): Option<TokenResponse>
+    public func getLastTokenResponse(): Option<TokenResponse>
     
     /*
     * 获取最后的注册响应
     * 
     * 返回值: Option<RegistrationResponse> 最后的注册响应
     */
-    getLastRegistrationResponse(): Option<RegistrationResponse>
+    public func getLastRegistrationResponse(): Option<RegistrationResponse>
     
     /*
     * 获取授权服务配置
     * 
     * 返回值: AuthorizationServiceConfiguration 授权服务配置
     */
-    getAuthorizationServiceConfiguration(): AuthorizationServiceConfiguration
+    public func getAuthorizationServiceConfiguration(): AuthorizationServiceConfiguration
     
     /*
     * 获取访问令牌
     * 
     * 返回值: String 访问令牌
     */
-    getAccessToken(): String
+    public func getAccessToken(): String
     
     /*
     * 获取访问令牌过期时间
     * 
     * 返回值: Int64 访问令牌过期时间
     */
-    getAccessTokenExpirationTime(): Int64
+    public func getAccessTokenExpirationTime(): Int64
     
     /*
     * 获取ID令牌
     * 
     * 返回值: String ID令牌
     */
-    getIdToken(): String
+    public func getIdToken(): String
     
     /*
     * 获取解析后的ID令牌
     * 
     * 返回值: Option<IdToken> 解析后的ID令牌
     */
-    getParsedIdToken(): Option<IdToken>
+    public func getParsedIdToken(): Option<IdToken>
     
     /*
     * 获取客户端密钥
     * 
     * 返回值: String 客户端密钥
     */
-    getClientSecret(): String
+    public func getClientSecret(): String
     
     /*
     * 获取客户端密钥过期时间
     * 
     * 返回值: Int64 客户端密钥过期时间
     */
-    getClientSecretExpirationTime(): Int64
+    public func getClientSecretExpirationTime(): Int64
     
     /*
     * 检查是否已授权
     * 
     * 返回值: Bool 是否已授权
     */
-    isAuthorized(): Bool
+    public func isAuthorized(): Bool
     
     /*
     * 获取授权异常
     * 
     * 返回值: Option<AuthorizationException> 授权异常
     */
-    getAuthorizationException(): Option<AuthorizationException>
+    public func getAuthorizationException(): Option<AuthorizationException>
     
     /*
     * 检查是否需要刷新令牌
     * 
     * 返回值: Bool 是否需要刷新令牌
     */
-    getNeedsTokenRefresh(): Bool
+    public func getNeedsTokenRefresh(): Bool
     
     /*
     * 设置是否需要刷新令牌
@@ -952,14 +784,14 @@ public class AuthState {
     * 参数:
     *   needsTokenRefresh - Bool 是否需要刷新令牌
     */
-    setNeedsTokenRefresh(needsTokenRefresh: Bool): Unit
+    public func setNeedsTokenRefresh(needsTokenRefresh: Bool): Unit
     
     /*
     * 检查客户端密钥是否已过期
     * 
     * 返回值: Bool 客户端密钥是否已过期
     */
-    hasClientSecretExpired(): Bool
+    public func hasClientSecretExpired(): Bool
     
     /*
     * 更新授权响应或错误
@@ -968,7 +800,7 @@ public class AuthState {
     *   authResponse - AuthorizationResponse? 授权响应
     *   authError - AuthorizationException? 授权错误
     */
-    update(authResponse: ?AuthorizationResponse, authError: ?AuthorizationException): Unit
+    public func update(authResponse: ?AuthorizationResponse, authError: ?AuthorizationException): Unit
     
     /*
     * 更新令牌响应或错误
@@ -977,7 +809,7 @@ public class AuthState {
     *   tokenResponse - TokenResponse? 令牌响应
     *   authError - AuthorizationException? 授权错误
     */
-    update(tokenResponse: ?TokenResponse, authError: ?AuthorizationException): Unit
+    public func update(tokenResponse: ?TokenResponse, authError: ?AuthorizationException): Unit
     
     /*
     * 更新注册响应
@@ -985,7 +817,7 @@ public class AuthState {
     * 参数:
     *   regResponse - RegistrationResponse? 注册响应
     */
-    update(regResponse: ?RegistrationResponse): Unit
+    public func update(regResponse: ?RegistrationResponse): Unit
     
     /*
     * 使用新令牌执行操作
@@ -994,7 +826,7 @@ public class AuthState {
     *   service - AuthorizationService? 授权服务
     *   action - AuthStateAction? 授权状态操作
     */
-    performActionWithFreshTokens(service: ?AuthorizationService, action: ?AuthStateAction): Unit
+    public func performActionWithFreshTokens(service: ?AuthorizationService, action: ?AuthStateAction): Unit
     
     /*
     * 使用新令牌执行操作
@@ -1004,7 +836,7 @@ public class AuthState {
     *   clientAuth - ClientAuthentication? 客户端认证
     *   action - AuthStateAction? 授权状态操作
     */
-    performActionWithFreshTokens(service: ?AuthorizationService, clientAuth: ?ClientAuthentication, action: ?AuthStateAction): Unit
+    public func performActionWithFreshTokens(service: ?AuthorizationService, clientAuth: ?ClientAuthentication, action: ?AuthStateAction): Unit
     
     /*
     * 使用新令牌执行操作
@@ -1014,7 +846,7 @@ public class AuthState {
     *   refreshTokenAdditionalParams - Map<String, String> 刷新令牌附加参数
     *   action - AuthStateAction? 授权状态操作
     */
-    performActionWithFreshTokens(service: ?AuthorizationService, refreshTokenAdditionalParams: Map<String, String>, action: ?AuthStateAction): Unit
+    public func performActionWithFreshTokens(service: ?AuthorizationService, refreshTokenAdditionalParams: Map<String, String>, action: ?AuthStateAction): Unit
     
     /*
     * 使用新令牌执行操作
@@ -1025,14 +857,14 @@ public class AuthState {
     *   refreshTokenAdditionalParams - Map<String, String> 刷新令牌附加参数
     *   action - AuthStateAction? 授权状态操作
     */
-    performActionWithFreshTokens(service: ?AuthorizationService, clientAuth: ?ClientAuthentication, refreshTokenAdditionalParams: Map<String, String>, action: ?AuthStateAction): Unit
+    public func performActionWithFreshTokens(service: ?AuthorizationService, clientAuth: ?ClientAuthentication, refreshTokenAdditionalParams: Map<String, String>, action: ?AuthStateAction): Unit
     
     /*
     * 创建令牌刷新请求
     * 
     * 返回值: TokenRequest 令牌刷新请求
     */
-    createTokenRefreshRequest(): TokenRequest
+    public func createTokenRefreshRequest(): TokenRequest
     
     /*
     * 创建令牌刷新请求
@@ -1042,21 +874,21 @@ public class AuthState {
     * 
     * 返回值: TokenRequest 令牌刷新请求
     */
-    createTokenRefreshRequest(additionalParameters: Map<String, String>): TokenRequest
+    public func createTokenRefreshRequest(additionalParameters: Map<String, String>): TokenRequest
     
     /*
     * JSON序列化
     * 
     * 返回值: JsonObject JSON对象
     */
-    jsonSerialize(): JsonObject
+    public func jsonSerialize(): JsonObject
     
     /*
     * JSON序列化为字符串
     * 
     * 返回值: String JSON字符串
     */
-    jsonSerializeString(): String
+    public func jsonSerializeString(): String
     
     /*
     * 从JSON反序列化
@@ -1066,7 +898,7 @@ public class AuthState {
     * 
     * 返回值: AuthState 授权状态
     */
-    jsonDeserialize(json: JsonObject): AuthState
+    public static func jsonDeserialize(json: JsonObject): AuthState
     
     /*
     * 从JSON字符串反序列化
@@ -1076,22 +908,22 @@ public class AuthState {
     * 
     * 返回值: AuthState 授权状态
     */
-    jsonDeserialize(jsonStr: String): AuthState
+    public static func jsonDeserialize(jsonStr: String): AuthState
     
     /*
     * 获取客户端认证
     * 
     * 返回值: ClientAuthentication 客户端认证
     */
-    getClientAuthentication(): ClientAuthentication
+    public func getClientAuthentication(): ClientAuthentication
 
 }
 
 ```
 
-### 7. 注册请求与响应
+### 6. 注册请求与响应
 
-#### 7.1 ConnectionBuilder
+#### 6.1 ConnectionBuilder
 
 ```
 public interface ConnectionBuilder {
@@ -1100,63 +932,45 @@ public interface ConnectionBuilder {
 }
 ```
 
-#### 7.2 DefaultConnectionBuilder
+#### 6.2 DefaultConnectionBuilder
 
 ```
 public class DefaultConnectionBuilder <: ConnectionBuilder {
 
 }
 ```
-#### 7.3 RegistrationRequest
+#### 6.3 RegistrationRequest
 
 ```RegistrationRequest
 public class RegistrationRequest {
 
     /*
-    * 初始化注册请求
-    * 
-    * 参数:
-    *   configuration - AuthorizationServiceConfiguration 授权服务配置
-    *   redirectUris - ArrayList<Uri> 重定向URI列表
-    *   responseTypes - ArrayList<String> 响应类型列表
-    *   grantTypes - ArrayList<String> 授权类型列表
-    *   subjectType - String 主题类型
-    *   jwksUri - Option<Uri> JWKS URI
-    *   jwks - JsonObject JWKS对象
-    *   tokenEndpointAuthenticationMethod - String 令牌端点认证方法
-    *   additionalParameters - Map<String, String> 附加参数
-    */
-    init(configuration: AuthorizationServiceConfiguration, redirectUris: ArrayList<Uri>, responseTypes: ArrayList<String>, grantTypes: ArrayList<String>, subjectType: String, jwksUri: Option<Uri>, jwks: JsonObject, tokenEndpointAuthenticationMethod: String, additionalParameters: Map<String, String>)
-    
-    ## Methods
-    
-    /*
     * 转换为JSON字符串
     * 
     * 返回值: String JSON字符串
     */
-    toJsonString(): String
+    public func toJsonString(): String
     
     /*
     * JSON序列化
     * 
     * 返回值: JsonObject JSON对象
     */
-    jsonSerialize(): JsonObject
+    public func jsonSerialize(): JsonObject
     
     /*
     * JSON序列化为字符串
     * 
     * 返回值: String JSON字符串
     */
-    jsonSerializeString(): String
+    public func jsonSerializeString(): String
     
     /*
     * JSON序列化参数
     * 
     * 返回值: JsonObject JSON对象
     */
-    jsonSerializeParams(): JsonObject
+    public func jsonSerializeParams(): JsonObject
     
     /*
     * 从JSON反序列化
@@ -1164,7 +978,7 @@ public class RegistrationRequest {
     * 参数:
     *   json - JsonObject JSON对象
     */
-    jsonDeserialize(json: JsonObject)
+    public static func jsonDeserialize(json: JsonObject)
     
     /*
     * 从JSON字符串反序列化
@@ -1172,33 +986,15 @@ public class RegistrationRequest {
     * 参数:
     *   jsonStr - String JSON字符串
     */
-    jsonDeserialize(jsonStr: String)
+    public static func jsonDeserialize(jsonStr: String)
 
 }
 ```
-#### 7.4 RegistrationResponse
+#### 6.4 RegistrationResponse
 
 ```RegistrationResponse
 public class RegistrationResponse {
-    
-    /*
-    * 初始化注册响应
-    * 
-    * 参数:
-    *   request - RegistrationRequest 注册请求
-    *   clientId - String 客户端ID
-    *   clientIdIssuedAt - Int64 客户端ID签发时间
-    *   clientSecret - String 客户端密钥
-    *   clientSecretExpiresAt - Int64 客户端密钥过期时间
-    *   registrationAccessToken - String 注册访问令牌
-    *   registrationClientUri - Option<Uri> 注册客户端URI
-    *   tokenEndpointAuthMethod - String 令牌端点认证方法
-    *   additionalParameters - Map<String, String> 附加参数
-    */
-    init(request: RegistrationRequest, clientId: String, clientIdIssuedAt: Int64, clientSecret: String, clientSecretExpiresAt: Int64, registrationAccessToken: String, registrationClientUri: Option<Uri>, tokenEndpointAuthMethod: String, additionalParameters: Map<String, String>)
-    
-    ## Methods
-    
+
     /*
     * 从JSON反序列化
     * 
@@ -1208,7 +1004,7 @@ public class RegistrationResponse {
     * 
     * 返回值: RegistrationResponse 注册响应
     */
-    fromJson(request: RegistrationRequest, jsonStr: String): RegistrationResponse
+    public static func fromJson(request: RegistrationRequest, jsonStr: String): RegistrationResponse
     
     /*
     * 从JSON反序列化
@@ -1219,21 +1015,21 @@ public class RegistrationResponse {
     * 
     * 返回值: RegistrationResponse 注册响应
     */
-    fromJson(request: RegistrationRequest, json: JsonObject): RegistrationResponse
+    public static func fromJson(request: RegistrationRequest, json: JsonObject): RegistrationResponse
     
     /*
     * JSON序列化
     * 
     * 返回值: JsonObject JSON对象
     */
-    jsonSerialize(): JsonObject
+    public func jsonSerialize(): JsonObject
     
     /*
     * JSON序列化为字符串
     * 
     * 返回值: String JSON字符串
     */
-    jsonSerializeString(): String
+    public func jsonSerializeString(): String
     
     /*
     * 从JSON反序列化
@@ -1243,7 +1039,7 @@ public class RegistrationResponse {
     * 
     * 返回值: RegistrationResponse 注册响应
     */
-    jsonDeserialize(json: JsonObject): RegistrationResponse
+    public static func jsonDeserialize(json: JsonObject): RegistrationResponse
     
     /*
     * 从JSON字符串反序列化
@@ -1253,21 +1049,21 @@ public class RegistrationResponse {
     * 
     * 返回值: RegistrationResponse 注册响应
     */
-    jsonDeserialize(jsonStr: String): RegistrationResponse
+    public static func jsonDeserialize(jsonStr: String): RegistrationResponse
     
     /*
     * 检查客户端密钥是否已过期
     * 
     * 返回值: Bool 客户端密钥是否已过期
     */
-    hasClientSecretExpired(): Bool
+    public func hasClientSecretExpired(): Bool
 
 }
 ```
 
-### 8. 认证接口实现和IDToken处理
+### 7. 认证接口实现和IDToken处理
 
-#### 8.1 ClientAuthentication
+#### 7.1 ClientAuthentication
 
 ```ClientAuthentication
 public interface ClientAuthentication {
@@ -1294,7 +1090,7 @@ public interface ClientAuthentication {
 }
 ```
 
-#### 8.2 ClientSecretBasic
+#### 7.2 ClientSecretBasic
 
 ```
 public class ClientSecretBasic <: ClientAuthentication {
@@ -1304,9 +1100,7 @@ public class ClientSecretBasic <: ClientAuthentication {
     * 参数:
     *   clientSecret - String 客户端密钥
     */
-    init(clientSecret: String)
-    
-    ## Methods
+    public init(clientSecret: String)
     
     /*
     * 获取请求参数
@@ -1316,7 +1110,7 @@ public class ClientSecretBasic <: ClientAuthentication {
     * 
     * 返回值: Map<String, String> 请求参数
     */
-    getRequestParameters(clientId: String): Map<String, String>
+    public override func getRequestParameters(clientId: String): Map<String, String>
     
     /*
     * 获取请求头
@@ -1326,10 +1120,10 @@ public class ClientSecretBasic <: ClientAuthentication {
     * 
     * 返回值: Map<String, String> 请求头
     */
-    getRequestHeaders(clientId: String): Map<String, String>
+    public override func getRequestHeaders(clientId: String): Map<String, String>
 }
 ```
-#### 8.3 ClientSecretPost
+#### 7.3 ClientSecretPost
 
 ```ClientSecretPost
 public class ClientSecretPost <: ClientAuthentication {
@@ -1339,9 +1133,7 @@ public class ClientSecretPost <: ClientAuthentication {
     * 参数:
     *   clientSecret - String 客户端密钥
     */
-    init(clientSecret: String)
-    
-    ## Methods
+    public init(clientSecret: String)
     
     /*
     * 获取请求参数
@@ -1351,7 +1143,7 @@ public class ClientSecretPost <: ClientAuthentication {
     * 
     * 返回值: Map<String, String> 请求参数
     */
-    getRequestParameters(clientId: String): Map<String, String>
+    public override func getRequestParameters(clientId: String): Map<String, String>
     
     /*
     * 获取请求头
@@ -1361,11 +1153,11 @@ public class ClientSecretPost <: ClientAuthentication {
     * 
     * 返回值: Map<String, String> 请求头
     */
-    getRequestHeaders(clientId: String): Map<String, String>
+    public override func getRequestHeaders(clientId: String): Map<String, String>
 
 }
 ```
-#### 8.4 NoClientAuthentication
+#### 7.4 NoClientAuthentication
 
 ```NoClientAuthentication
 public class NoClientAuthentication <: ClientAuthentication {
@@ -1378,7 +1170,7 @@ public class NoClientAuthentication <: ClientAuthentication {
     * 
     * 返回值: Map<String, String> 请求头
     */
-    getRequestHeaders(clientId: String): Map<String, String>
+    public override func getRequestHeaders(clientId: String): Map<String, String>
     
     /*
     * 获取请求参数
@@ -1388,15 +1180,13 @@ public class NoClientAuthentication <: ClientAuthentication {
     * 
     * 返回值: Map<String, String> 请求参数
     */
-    getRequestParameters(clientId: String): Map<String, String>
-
-
+    public override func getRequestParameters(clientId: String): Map<String, String>
 }
 ```
 
-### 9. 会话结束请求与响应
+### 8. 会话结束请求与响应
 
-#### 9.1 EndSessionRequest
+#### 8.1 EndSessionRequest
 
 ```EndSessionRequest
 public class EndSessionRequest <: AuthorizationManagementRequest {
@@ -1562,7 +1352,7 @@ public class EndSessionRequest_Builder {
 
 ```
 
-#### 9.2 EndSessionResponse
+#### 8.2 EndSessionResponse
 
 ```EndSessionResponse
 public class EndSessionResponse <: AuthorizationManagementResponse {
@@ -1606,9 +1396,9 @@ public class EndSessionResponse <: AuthorizationManagementResponse {
     */
     public static func jsonDeserialize(jsonStr: String): EndSessionResponse
     
-    }
+}
     
-    public class EndSessionResponse_Builder {
+public class EndSessionResponse_Builder {
     
     /*
     * 创建结束会话响应构建器
@@ -1643,7 +1433,7 @@ public class EndSessionResponse <: AuthorizationManagementResponse {
     public func build()
 }
 ```
-#### 9.3 AuthorizationServiceConfiguration
+#### 8.3 AuthorizationServiceConfiguration
 
 ```AuthorizationServiceConfiguration
 public class AuthorizationServiceConfiguration {
@@ -1655,7 +1445,7 @@ public class AuthorizationServiceConfiguration {
     *   authorizationEndpoint - AuthUri 授权端点
     *   tokenEndpoint - AuthUri 令牌端点
     */
-    init(authorizationEndpoint: AuthUri, tokenEndpoint: AuthUri)
+    public init(authorizationEndpoint: AuthUri, tokenEndpoint: AuthUri)
     
     /*
     * 使用授权端点、令牌端点和注册端点初始化
@@ -1665,7 +1455,7 @@ public class AuthorizationServiceConfiguration {
     *   tokenEndpoint - AuthUri 令牌端点
     *   registrationEndpoint - ?AuthUri 注册端点
     */
-    init(authorizationEndpoint: AuthUri, tokenEndpoint: AuthUri, registrationEndpoint: ?AuthUri)
+    public init(authorizationEndpoint: AuthUri, tokenEndpoint: AuthUri, registrationEndpoint: ?AuthUri)
     
     /*
     * 使用授权端点、令牌端点、注册端点和结束会话端点初始化
@@ -1676,7 +1466,7 @@ public class AuthorizationServiceConfiguration {
     *   registrationEndpoint - ?AuthUri 注册端点
     *   endSessionEndpoint - ?AuthUri 结束会话端点
     */
-    init(authorizationEndpoint: AuthUri, tokenEndpoint: AuthUri, registrationEndpoint: ?AuthUri, endSessionEndpoint: ?AuthUri)
+    public init(authorizationEndpoint: AuthUri, tokenEndpoint: AuthUri, registrationEndpoint: ?AuthUri, endSessionEndpoint: ?AuthUri)
     
     /*
     * 使用发现文档初始化
@@ -1684,23 +1474,21 @@ public class AuthorizationServiceConfiguration {
     * 参数:
     *   discoveryDoc - AuthorizationServiceDiscovery 发现文档
     */
-    init(discoveryDoc: AuthorizationServiceDiscovery)
-    
-    ## Methods
+    public init(discoveryDoc: AuthorizationServiceDiscovery)
     
     /*
     * 转换为JSON
     * 
     * 返回值: JsonObject JSON对象
     */
-    toJson(): JsonObject
+    public func toJson(): JsonObject
     
     /*
     * 转换为JSON字符串
     * 
     * 返回值: String JSON字符串
     */
-    toJsonString(): String
+    public func toJsonString(): String
     
     /*
     * 从JSON反序列化
@@ -1710,7 +1498,7 @@ public class AuthorizationServiceConfiguration {
     * 
     * 返回值: AuthorizationServiceConfiguration 授权服务配置
     */
-    fromJson(json: JsonObject): AuthorizationServiceConfiguration
+    public static func fromJson(json: JsonObject): AuthorizationServiceConfiguration
     
     /*
     * 从JSON字符串反序列化
@@ -1720,10 +1508,10 @@ public class AuthorizationServiceConfiguration {
     * 
     * 返回值: AuthorizationServiceConfiguration 授权服务配置
     */
-    fromJson(jsonStr: String): AuthorizationServiceConfiguration
+    public static func fromJson(jsonStr: String): AuthorizationServiceConfiguration
 }
 ```
-#### 9.4 AuthorizationServiceDiscovery
+#### 8.4 AuthorizationServiceDiscovery
 
 ```AuthorizationServiceDiscovery
 public class AuthorizationServiceDiscovery {
@@ -1738,298 +1526,296 @@ public class AuthorizationServiceDiscovery {
     *   JSONException - JSON解析异常
     *   MissingArgumentException - 缺少必要字段异常
     */
-    init(discoveryDoc: JsonObject)
-    
-    ## Methods
-    
+    public init(discoveryDoc: JsonObject)
+  
     /*
     * 获取发行方
     * 
     * 返回值: String 发行方
     */
-    getIssuer(): String
+    public func getIssuer(): String
     
     /*
     * 获取授权端点
     * 
     * 返回值: AuthUri 授权端点
     */
-    getAuthorizationEndpoint(): AuthUri
+    public func getAuthorizationEndpoint(): AuthUri
     
     /*
     * 获取令牌端点
     * 
     * 返回值: AuthUri 令牌端点
     */
-    getTokenEndpoint(): AuthUri
+    public func getTokenEndpoint(): AuthUri
     
     /*
     * 获取结束会话端点
     * 
     * 返回值: AuthUri 结束会话端点
     */
-    getEndSessionEndpoint(): AuthUri
+    public func getEndSessionEndpoint(): AuthUri
     
     /*
     * 获取用户信息端点
     * 
     * 返回值: AuthUri 用户信息端点
     */
-    getUserinfoEndpoint(): AuthUri
+    public func getUserinfoEndpoint(): AuthUri
     
     /*
     * 获取JWKS URI
     * 
     * 返回值: AuthUri JWKS URI
     */
-    getJwksUri(): AuthUri
+    public func getJwksUri(): AuthUri
     
     /*
     * 获取注册端点
     * 
     * 返回值: AuthUri 注册端点
     */
-    getRegistrationEndpoint(): AuthUri
+    public func getRegistrationEndpoint(): AuthUri
     
     /*
     * 获取支持的作用域
     * 
     * 返回值: Array<String> 支持的作用域
     */
-    getScopesSupported(): Array<String>
+    public func getScopesSupported(): Array<String>
     
     /*
     * 获取支持的响应类型
     * 
     * 返回值: Array<String> 支持的响应类型
     */
-    getResponseTypesSupported(): Array<String>
+    public func getResponseTypesSupported(): Array<String>
     
     /*
     * 获取支持的响应模式
     * 
     * 返回值: Array<String> 支持的响应模式
     */
-    getResponseModesSupported(): Array<String>
+    public func getResponseModesSupported(): Array<String>
     
     /*
     * 获取支持的授权类型
     * 
     * 返回值: Array<String> 支持的授权类型
     */
-    getGrantTypesSupported(): Array<String>
+    public func getGrantTypesSupported(): Array<String>
     
     /*
     * 获取支持的ACR值
     * 
     * 返回值: Array<String> 支持的ACR值
     */
-    getAcrValuesSupported(): Array<String>
+    public func getAcrValuesSupported(): Array<String>
     
     /*
     * 获取支持的主题类型
     * 
     * 返回值: Array<String> 支持的主题类型
     */
-    getSubjectTypesSupported(): Array<String>
+    public func getSubjectTypesSupported(): Array<String>
     
     /*
     * 获取支持的ID令牌签名算法值
     * 
     * 返回值: Array<String> 支持的ID令牌签名算法值
     */
-    getIdTokenSigningAlgorithmValuesSupported(): Array<String>
+    public func getIdTokenSigningAlgorithmValuesSupported(): Array<String>
     
     /*
     * 获取支持的ID令牌加密算法值
     * 
     * 返回值: Array<String> 支持的ID令牌加密算法值
     */
-    getIdTokenEncryptionAlgorithmValuesSupported(): Array<String>
+    public func getIdTokenEncryptionAlgorithmValuesSupported(): Array<String>
     
     /*
     * 获取支持的ID令牌加密编码值
     * 
     * 返回值: Array<String> 支持的ID令牌加密编码值
     */
-    getIdTokenEncryptionEncodingValuesSupported(): Array<String>
+    public func getIdTokenEncryptionEncodingValuesSupported(): Array<String>
     
     /*
     * 获取支持的用户信息签名算法值
     * 
     * 返回值: Array<String> 支持的用户信息签名算法值
     */
-    getUserinfoSigningAlgorithmValuesSupported(): Array<String>
+    public func getUserinfoSigningAlgorithmValuesSupported(): Array<String>
     
     /*
     * 获取支持的用户信息加密算法值
     * 
     * 返回值: Array<String> 支持的用户信息加密算法值
     */
-    getUserinfoEncryptionAlgorithmValuesSupported(): Array<String>
+    public func getUserinfoEncryptionAlgorithmValuesSupported(): Array<String>
     
     /*
     * 获取支持的用户信息加密编码值
     * 
     * 返回值: Array<String> 支持的用户信息加密编码值
     */
-    getUserinfoEncryptionEncodingValuesSupported(): Array<String>
+    public func getUserinfoEncryptionEncodingValuesSupported(): Array<String>
     
     /*
     * 获取支持的请求对象签名算法值
     * 
     * 返回值: Array<String> 支持的请求对象签名算法值
     */
-    getRequestObjectSigningAlgorithmValuesSupported(): Array<String>
+    public func getRequestObjectSigningAlgorithmValuesSupported(): Array<String>
     
     /*
     * 获取支持的请求对象加密算法值
     * 
     * 返回值: Array<String> 支持的请求对象加密算法值
     */
-    getRequestObjectEncryptionAlgorithmValuesSupported(): Array<String>
+    public func getRequestObjectEncryptionAlgorithmValuesSupported(): Array<String>
     
     /*
     * 获取支持的请求对象加密编码值
     * 
     * 返回值: Array<String> 支持的请求对象加密编码值
     */
-    getRequestObjectEncryptionEncodingValuesSupported(): Array<String>
+    public func getRequestObjectEncryptionEncodingValuesSupported(): Array<String>
     
     /*
     * 获取支持的令牌端点认证方法
     * 
     * 返回值: Array<String> 支持的令牌端点认证方法
     */
-    getTokenEndpointAuthMethodsSupported(): Array<String>
+    public func getTokenEndpointAuthMethodsSupported(): Array<String>
     
     /*
     * 获取支持的令牌端点认证签名算法值
     * 
     * 返回值: Array<String> 支持的令牌端点认证签名算法值
     */
-    getTokenEndpointAuthSigningAlgorithmValuesSupported(): Array<String>
+    public func getTokenEndpointAuthSigningAlgorithmValuesSupported(): Array<String>
     
     /*
     * 获取支持的显示值
     * 
     * 返回值: Array<String> 支持的显示值
     */
-    getDisplayValuesSupported(): Array<String>
+    public func getDisplayValuesSupported(): Array<String>
     
     /*
     * 获取支持的声明类型
     * 
     * 返回值: Array<String> 支持的声明类型
     */
-    getClaimTypesSupported(): Array<String>
+    public func getClaimTypesSupported(): Array<String>
     
     /*
     * 获取支持的声明
     * 
     * 返回值: Array<String> 支持的声明
     */
-    getClaimsSupported(): Array<String>
+    public func getClaimsSupported(): Array<String>
     
     /*
     * 获取服务文档
     * 
     * 返回值: AuthUri 服务文档
     */
-    getServiceDocumentation(): AuthUri
+    public func getServiceDocumentation(): AuthUri
     
     /*
     * 获取支持的声明语言环境
     * 
     * 返回值: Array<String> 支持的声明语言环境
     */
-    getClaimsLocalesSupported(): Array<String>
+    public func getClaimsLocalesSupported(): Array<String>
     
     /*
     * 获取支持的UI语言环境
     * 
     * 返回值: Array<String> 支持的UI语言环境
     */
-    getUiLocalesSupported(): Array<String>
+    public func getUiLocalesSupported(): Array<String>
     
     /*
     * 检查是否支持声明参数
     * 
     * 返回值: Bool 是否支持声明参数
     */
-    isClaimsParameterSupported(): Bool
+    public func isClaimsParameterSupported(): Bool
     
     /*
     * 检查是否支持请求参数
     * 
     * 返回值: Bool 是否支持请求参数
     */
-    isRequestParameterSupported(): Bool
+    public func isRequestParameterSupported(): Bool
     
     /*
     * 检查是否支持请求URI参数
     * 
     * 返回值: Bool 是否支持请求URI参数
     */
-    isRequestUriParameterSupported(): Bool
+    public func isRequestUriParameterSupported(): Bool
     
     /*
     * 检查是否需要请求URI注册
     * 
     * 返回值: Bool 是否需要请求URI注册
     */
-    requireRequestUriRegistration(): Bool
+    public func requireRequestUriRegistration(): Bool
     
     /*
     * 获取操作策略URI
     * 
     * 返回值: AuthUri 操作策略URI
     */
-    getOpPolicyUri(): AuthUri
+    public func getOpPolicyUri(): AuthUri
     
     /*
     * 获取操作服务条款URI
     * 
     * 返回值: AuthUri 操作服务条款URI
     */
-    getOpTosUri(): AuthUri
+    public func getOpTosUri(): AuthUri
 
 }
 ```
-#### 9.5 AuthorizationManagementRequest
+#### 8.5 AuthorizationManagementRequest
 
 ```AuthorizationManagementRequest
-public classinterface AuthorizationManagementRequest {
+public interface AuthorizationManagementRequest {
     /*
     * JSON序列化
     * 
     * 返回值: JsonObject JSON对象
     */
-    jsonSerialize(): JsonObject
+    func jsonSerialize(): JsonObject
     
     /*
     * JSON序列化为字符串
     * 
     * 返回值: String JSON字符串
     */
-    jsonSerializeString(): String
+    func jsonSerializeString(): String
     
     /*
     * 获取状态
     * 
     * 返回值: String 状态
     */
-    getState(): String
+    func getState(): String
     
     /*
     * 转换为URI
     * 
     * 返回值: Uri URI对象
     */
-    toUri(): Uri
+    func toUri(): Uri
 }
 ```
-#### 9.6 AuthorizationManagementResponse
+#### 8.6 AuthorizationManagementResponse
 
 ```AuthorizationManagementResponse
 public abstract class AuthorizationManagementResponse {
@@ -2038,25 +1824,25 @@ public abstract class AuthorizationManagementResponse {
     * 
     * 返回值: String 状态
     */
-    getState(): String
+    public func getState(): String
     
     /*
     * JSON序列化
     * 
     * 返回值: JsonObject JSON对象
     */
-    jsonSerialize(): JsonObject
+    public func jsonSerialize(): JsonObject
     
     /*
     * JSON序列化为字符串
     * 
     * 返回值: String JSON字符串
     */
-    jsonSerializeString(): String
+    public open func jsonSerializeString(): String
 
 }
 ```
-#### 9.7 AuthorizationManagementUtil
+#### 8.7 AuthorizationManagementUtil
 
 ```AuthorizationManagementUtil
 public class AuthorizationManagementUtil {
@@ -2066,7 +1852,7 @@ public class AuthorizationManagementUtil {
     * 
     * 返回值: String 随机状态
     */
-    generateRandomState(): String
+    public static func generateRandomState(): String
     
     /*
     * 获取请求类型
@@ -2076,44 +1862,11 @@ public class AuthorizationManagementUtil {
     * 
     * 返回值: ?String 请求类型
     */
-    requestTypeFor(request: AuthorizationManagementRequest): ?String
-    
-    /*
-    * 从JSON字符串获取请求
-    * 
-    * 参数:
-    *   jsonStr - String JSON字符串
-    *   t - String 类型
-    * 
-    * 返回值: AuthorizationManagementRequest 授权管理请求
-    */
-    requestFrom(jsonStr: String, t: String): AuthorizationManagementRequest
-    
-    /*
-    * 从请求和URI获取响应
-    * 
-    * 参数:
-    *   request - AuthorizationManagementRequest 授权管理请求
-    *   uri - Uri URI
-    * 
-    * 返回值: AuthorizationManagementResponse 授权管理响应
-    */
-    responseWith(request: AuthorizationManagementRequest, uri: Uri): AuthorizationManagementResponse
-    
-    /*
-    * 从意图获取响应
-    * 
-    * 参数:
-    *   dataIntent - Intent 数据意图
-    * 
-    * 返回值: ?AuthorizationManagementResponse 授权管理响应
-    */
-    responseFrom(dataIntent: Intent): ?AuthorizationManagementResponse
-
+    public static func requestTypeFor(request: AuthorizationManagementRequest): ?String
 }
 ```
 
-#### 9.8 AuthorizationService
+#### 8.8 AuthorizationService
 
 ```AuthorizationService
 public class AuthorizationService {
@@ -2147,7 +1900,7 @@ public class AuthorizationService {
 }
 ```
 
-#### 9.9 GrantTypeValues
+#### 8.9 GrantTypeValues
 
 ```GrantTypeValues
 public class GrantTypeValues {
@@ -2161,7 +1914,7 @@ public class GrantTypeValues {
 
 ```
 
-#### 9.10 NoClientAuthentication
+#### 8.10 NoClientAuthentication
 
 ```NoClientAuthentication
 public class NoClientAuthentication <: ClientAuthentication {
@@ -2174,7 +1927,7 @@ public class NoClientAuthentication <: ClientAuthentication {
     /*
     * 认证方式名称
     */
-    public static let NAME: String = "none"
+    public static let NAME: String
 
     /*
     * 获取请求头信息
@@ -2197,7 +1950,7 @@ public class NoClientAuthentication <: ClientAuthentication {
 }
 
 ```
-#### 9.11 Pair
+#### 8.11 Pair
 
 ```Pair
 public class Pair {
@@ -2235,7 +1988,7 @@ public class Pair {
 
 ```
 
-#### 9.12 AuthUri
+#### 8.12 AuthUri
 ```AuthUri
 public abstract class AuthUri {
     /*
@@ -2617,443 +2370,8 @@ public class Uri_Builder {
 }
 ```
 
-### 10. 其他接口
-#### 10.1 JsonUtil
-```
-public class JsonUtil {
-    /*
-    * json对象加入指定数据
-    *
-    * 参数 - json json对象
-    * 参数 - field 加入数据的key值
-    * 参数 - value 加入数据key的映射值(Int64值转成string，再转成JsonValue)
-    *
-    */
-    public static func put(json: JsonObject, field: String, value: Int64): Unit
-    
-    /*
-    * json对象加入指定数据
-    *
-    * 参数 - json json对象
-    * 参数 - field 加入数据的key值
-    * 参数 - value 加入数据key的映射值(转成JsonValue)
-    *
-    */
-    public static func put(json: JsonObject, field: String, value: String): Unit
-
-    
-    /*
-    * json对象加入指定数据
-    *
-    * 参数 - json json对象
-    * 参数 - field 加入数据的key值
-    * 参数 - value 加入数据key的映射值
-    *
-    */
-    public static func put(json: JsonObject, field: String, value: JsonValue): Unit
-
-    /*
-    * json对象加入指定数据
-    *
-    * 参数 - json json对象
-    * 参数 - field 加入数据的key值
-    * 参数 - value 加入数据key的映射值
-    *
-    */
-    public static func put(json: JsonObject, field: String, value: JsonObject): Unit
-    
-    /*
-    * json对象加入指定数据
-    *
-    * 参数 - json json对象
-    * 参数 - field 加入数据的key值
-    * 参数 - value 加入数据key的映射值(Int64值转成string，再转成JsonValue)
-    *
-    */
-    public static func putIfNotNull(json: JsonObject, field: String, value: ?Int64): Unit
-    
-    /*
-    * json对象加入指定数据
-    *
-    * 参数 - json json对象
-    * 参数 - field 加入数据的key值
-    * 参数 - value 加入数据key的映射值(转成JsonValue)
-    *
-    */
-    public static func putIfNotNull(json: JsonObject, field: String, value: ?String): Unit
-    
-    
-    /*
-    * json对象加入指定数据
-    *
-    * 参数 - json json对象
-    * 参数 - field 加入数据的key值
-    * 参数 - value 加入数据key的映射值(Uri值转成string,再转成JsonValue)
-    *
-    */
-    public static func putIfNotNull(json: JsonObject, field: String, value: ?Uri): Unit
-        
-    /*
-    * json对象加入指定数据
-    *
-    * 参数 - json json对象
-    * 参数 - field 加入数据的key值
-    * 参数 - value 加入数据key的映射值
-    *
-    */
-    public static func putIfNotNull(json: JsonObject, field: String, value: ?JsonObject): Unit
-    
-    /*
-    * json对象加入指定数据
-    *
-    * 参数 - json json对象
-    * 参数 - field 加入数据的key值
-    * 参数 - value 加入数据key的映射值(Array<String>值转成string,再转成JsonArray)
-    *
-    */
-    static func putIfNotNull(json: JsonObject, field: String, value: ?Array<String>): Unit
-    
-    /*
-    * json对象加入指定数据
-    *
-    * 参数 - json json对象
-    * 参数 - field 加入数据的key值
-    * 参数 - value 加入数据key的映射值(Map<String, String>遍历转成JsonObject)
-    *
-    */
-    static func putIfNotNull(json: JsonObject, field: String, value: ?Map<String, String>): Unit
-    
-    /*
-    * 返回json对象指定key的值
-    *
-    * 参数 - json 操作的json对象
-    * 参数 - field 检索数据的key值
-    *
-    * 返回值 - String json中key所映射的值
-    */
-    public static func getString(json: JsonObject, field: String): String
-    
-    /*
-    * 返回json对象指定key的值
-    *
-    * 参数 - json 操作的json对象
-    * 参数 - field 检索数据的key值
-    *
-    * 返回值 - String json中key所映射的值
-    */
-    public static func getStringIfDefined(json: JsonObject, field: String): String
-    
-    /*
-    * 返回json对象指定key的值
-    *
-    * 参数 - json 操作的json对象
-    * 参数 - field 检索数据的key值
-    *
-    * 返回值 - ArrayList<String> json中key所映射的值
-    */
-    public static func getStringListIfDefined(json: JsonObject, field: String): ArrayList<String>
-    
-    /*
-    * 返回json对象指定key的值
-    *
-    * 参数 - json 操作的json对象
-    * 参数 - field 检索数据的key值
-    *
-    * 返回值 - Uri json中key所映射的值
-    */
-    public static func getUri(json: JsonObject, field: String): Uri
-    
-    /*
-    * 返回json对象指定key的值
-    *
-    * 参数 - json 操作的json对象
-    * 参数 - field 检索数据的key值
-    *
-    * 返回值 - Option<Uri> json中key所映射的值
-    */
-    public static func getUriIfDefined(json: JsonObject, field: String): Option<Uri>
-    
-    /*
-    * 返回json对象指定key的值
-    *
-    * 参数 - json 操作的json对象
-    * 参数 - field 检索数据的key值
-    *
-    * 返回值 - Int64 json中key所映射的值
-    */
-    public static func getInt64IfDefined(json: JsonObject, field: String): Int64
-    
-    /*
-    * 返回json对象指定key的值
-    *
-    * 参数 - json 操作的json对象
-    * 参数 - field 检索数据的key值
-    *
-    * 返回值 - ArrayList<String> json中key所映射的值
-    */
-    public static func getStringList(json: JsonObject, field: String): ArrayList<String>
-    
-    /*
-    * 返回json对象指定key的值
-    *
-    * 参数 - json 操作的json对象
-    * 参数 - field 检索数据的key值
-    *
-    * 返回值 - ArrayList<Uri> json中key所映射的值
-    */
-    public static func getUriList(json: JsonObject, field: String): ArrayList<Uri>
-    
-    /*
-    * 返回json对象指定key的值
-    *
-    * 参数 - json 操作的json对象
-    * 参数 - field 检索数据的key值
-    *
-    * 返回值 - Map<String, String> json中key所映射的值
-    */
-    public static func getStringMap(json: JsonObject, field: String): Map<String, String>
-    
-    /*
-    * 返回json对象指定key的值
-    *
-    * 参数 - json 操作的json对象
-    * 参数 - field 检索数据的key值
-    *
-    * 返回值 - JsonObject json中key所映射的值
-    */
-    public static func getJsonObjectIfDefined(json: JsonObject, field: String): JsonObject
-    
-    /*
-    * 将JsonArray转化成ArrayList
-    *
-    * 参数 - jsonArray 操作的jsonArray对象
-    *
-    * 返回值 - ArrayList jsonArray对象转化后的值
-    */
-    public static func toStringList(jsonArray: JsonArray): ArrayList<String>
-    
-    /*
-    * 返回json对象转化成HashMap对象
-    *
-    * 参数 - json 操作的json对象
-    *
-    * 返回值 - HashMap
-    */
-    public static func toMap(json: JsonObject): HashMap<String, String>
-    
-    /*
-    * 返回json对象转化成ArrayList对象
-    *
-    * 参数 - jsonArray 操作的json对象
-    *
-    * 返回值 - ArrayList
-    */
-    public static func toList(jsonArray: JsonArray): ArrayList<String>
-    
-    /*
-    * 返回json对象转化成ArrayList对象
-    *
-    * 参数 - jsonArray 操作的json对象
-    *
-    * 返回值 - ArrayList
-    */
-    public static func toUriList(jsonArray: JsonArray): ArrayList<Uri>
-    
-    /*
-    * 将Array<String>转化成JsonArray
-    *
-    * 参数 - list 操作的Array<String>对象
-    *
-    * 返回值 - 转化成JsonArray
-    */
-    public static func toJsonArray(list: Array<String>): JsonArray
-    
-    /*
-    * 将Array<Uri>转化成JsonArray
-    *
-    * 参数 - list 操作的Array<Uri>对象
-    *
-    * 返回值 - 转化成JsonArray
-    */
-    public static func toJsonArray(list: Array<Uri>): JsonArray
-    
-    /*
-    * 将map转化成JsonObject对象
-    *
-    * 参数 - map 待转化的map对象
-    *
-    * 返回值 - JsonObject
-    */
-    public static func mapToJsonObject(map: Map<String, String>): JsonObject
-    
-    /*
-    */
-    public static func get<T>(json: JsonObject, field: String): Unit
-    
-    /*
-    */
-    public static func get(): Unit
-}
-
-open class Field<T> {
-    /*
-    * 初始化Field
-    *
-    * 参数 - key 
-    * 参数 - defaultValue
-    */
-    public init(key: String, defaultValue: ?T)
-    
-    /*
-    * 获取defaultValue值
-    *
-    * 参数 - value 待转化的map对象
-    *
-    * 返回值 - T
-    */
-    public open func convert(value: JsonValue): T
-}
-
-class UriField <: Field<Uri> {
-    /*
-    * 初始化UriField
-    *
-    * 参数 - key 
-    * 参数 - defaultValue
-    */
-    public init(key: String, defaultValue: Uri)
-    
-    /*
-    * 初始化UriField
-    *
-    * 参数 - key 
-    */
-    public init(key: String)
-    
-    /*
-    * 获取Uri()
-    *
-    * 参数 - value
-    *
-    * 返回值 - Uri
-    */
-    public override func convert(value: JsonValue): Uri
-}
-
-class StringField <: Field<String> {
-    /*
-    * 初始化StringField
-    *
-    * 参数 - key 
-    * 参数 - defaultValue
-    */
-    public init(key: String, defaultValue: String)
-    
-    /*
-    * 初始化StringField
-    *
-    * 参数 - key 
-    */
-    public init(key: String)
-    
-    /*
-    * 获取value值
-    *
-    * 参数 - value 
-    *
-    * 返回值 - value的String值
-    */
-    public override func convert(value: JsonValue): String
-}
-
-class BoolField <: Field<Bool> {
-    /*
-    * 初始化BoolField
-    *
-    * 参数 - key 
-    */
-    public init(key: String, defaultValue: Bool)
-    
-    /*
-    * 获取value的Bool类型值
-    *
-    * 参数 - value
-    *
-    * 返回值 - Bool
-    */
-    public override func convert(value: JsonValue): Bool
-}
-
-open class ListField<T> {
-    /*
-    * 初始化ListField
-    *
-    * 参数 - key 
-    * 参数 - defaultValue
-    */
-    public init(key: String, defaultValue: ArrayList<T>)
-    
-    /*
-    * 获取defaultValue[0]
-    *
-    * 参数 - value
-    *
-    * 返回值 - T
-    */
-    public override func convert(value: JsonValue): T
-}
-
-class StringListField <: ListField<String> {
-    /*
-    * 初始化UriField
-    *
-    * 参数 - key 
-    * 参数 - defaultValue
-    */
-    public init(key: String, defaultValue: ArrayList<String>)
-    
-    /*
-    * 初始化UriField
-    *
-    * 参数 - key 
-    */
-    public init(key: String)
-    
-    /*
-    * 获取value的值转化成字符串
-    *
-    * 参数 - value
-    *
-    * 返回值 - String
-    */
-    public override func convert(value: JsonValue): String
-}
-```
-
-#### 10.2 Utils
-```Utils
-class Utils {
-    /*
-    * 
-    * 参数 - input
-    * 
-    * 返回值 - Unit
-    */
-    public static func readInputStream(input: InputStream): Unit
-    
-    /*
-    * 
-    * 参数 - input
-    * 
-    * 返回值 - Unit
-    */
-    public static func closeQuietly(input: InputStream): Unit
-
-}
-
-```
-
-#### 10.3 UriUtil
+### 9. 其他接口
+#### 9.1 UriUtil
 ```UriUtil
 public class UriUtil {
     /*
@@ -3125,7 +2443,7 @@ public class UriUtil {
 
 ```
 
-#### 10.4 CodeVerifierUtil
+#### 9.2 CodeVerifierUtil
 
 ```CodeVerifierUtil
 public class CodeVerifierUtil {
@@ -3170,4 +2488,132 @@ public class CodeVerifierUtil {
     * 返回值 - String
     */
     public static func getCodeVerifierChallengeMethod(): String
+```
+
+#### 9.3 AuthorizationException
+
+```AuthorizationException
+public class AuthorizationException {
+    /*
+    * 返回根据提供的错误字符串匹配异常类型
+    *
+    * 参数 - error 错误字符串
+    *
+    * 返回值 - AuthorizationException
+    */
+    public static func byStringAuthorizationRequestErrors(error: String): AuthorizationException
+    
+    /*
+    * 返回根据提供的错误字符串匹配异常类型
+    *
+    * 参数 - error 错误字符串
+    *
+    * 返回值 - AuthorizationException
+    */
+    public static func byStringTokenRequestErrors(error: String): AuthorizationException
+
+    
+    /*
+    * 返回根据提供的错误字符串匹配异常类型
+    *
+    * 参数 - error 错误字符串
+    *
+    * 返回值 - AuthorizationException
+    */
+    public static func byStringRegistrationRequestErrors(error: String): AuthorizationException
+
+    /*
+    * 根据已有AuthorizationRequestErrors和TokenRequestErrors错误加上一部分信息创建新Exception
+    *
+    * 参数 - ex 错误字符串
+    * 参数 - errorOverride 错误字符串
+    * 参数 - errorDescriptionOverride 错误字符串
+    * 参数 - errorUriOverride 错误字符串
+    *
+    * 返回值 - AuthorizationException
+    */
+    public static func fromOAuthTemplate(ex: AuthorizationException, errorOverride: String, errorDescriptionOverride: String, errorUriOverride: Uri): AuthorizationException
+    
+    /*
+    * 根据json字符串创建新的JsonException
+    *
+    * 参数 - json json字符串
+    *
+    * 返回值 - JsonException
+    */
+    public static func fromJson(json: String): JsonException
+    
+    /*
+    * 根据json数据创建新的JsonException
+    *
+    * 参数 - json json对象
+    *
+    * 返回值 - JsonException
+    */
+    public static func fromJson(json: JsonObject): JsonException
+    
+    
+    /*
+    * 从Intent获取数据创建AuthorizationException
+    *
+    * 参数 - data Intent数据
+    *
+    * 返回值 - AuthorizationException
+    */
+    public static func fromIntent(data: Intent): AuthorizationException
+        
+    /*
+    * tojson返回的值转化成字符串
+    *
+    * 返回值 - String
+    */
+    public func toJsonString(): String
+    
+    /*
+    * 返回json对象
+    *
+    * 返回值 - JsonObject
+    */
+    public func toJson(): JsonObject
+    
+    /*
+    * 将toJson生成的数据转换成Intent
+    *
+    * 返回值 - JsonObject
+    */
+    public func toIntent(): Intent
+    
+    /*
+    * 返回map映射的exception
+    *
+    * 参数 - exceptions exception的集合
+    *
+    * 返回值 - Map<String, AuthorizationException>
+    */
+    public static func exceptionMapByString(exceptions: ArrayList<AuthorizationException>): Map<String, AuthorizationException>
+    
+    /*
+    * 错误相等方法
+    *
+    * 参数 - obj 错误对象
+    *
+    * 返回值 - Bool
+    */
+    public func equals(obj: Object): Bool    
+    
+    /*
+    * 返回hashCode值
+    *
+    * 返回值 - Int32
+    */
+    public func hashCode(): Int32
+    
+    /*
+    * 返回toJsonString()方法修改后的字符串
+    *
+    * 返回值 - String
+    */
+    public func toString(): String
+    
+}
 ```

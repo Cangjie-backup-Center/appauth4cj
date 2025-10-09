@@ -37,7 +37,7 @@ public class EndSessionRequest<: AuthorizationManagementRequest {
 
     var additionalParameters: Map<String, String>
 
-    public init(configuration: AuthorizationServiceConfiguration, idTokenHint: String, postLogoutRedirectUri: ?AuthUri, state: String, uiLocales: String, additionalParameters: Map<String, String>) {
+    init(configuration: AuthorizationServiceConfiguration, idTokenHint: String, postLogoutRedirectUri: ?AuthUri, state: String, uiLocales: String, additionalParameters: Map<String, String>) {
         this.configuration = configuration
         this.idTokenHint = idTokenHint
         this.postLogoutRedirectUri = postLogoutRedirectUri
@@ -106,6 +106,10 @@ public class EndSessionRequest<: AuthorizationManagementRequest {
                 JsonUtil.getStringIfDefined(json, KEY_STATE),
                 JsonUtil.getStringIfDefined(json, KEY_UI_LOCALES),
                 JsonUtil.getStringMap(json, KEY_ADDITIONAL_PARAMETERS))
+    }
+
+    public static func jsonDeserialize(jsonStr: String): EndSessionRequest {
+        return jsonDeserialize(JsonValue.fromStr(jsonStr).asObject())
     }
 }
 

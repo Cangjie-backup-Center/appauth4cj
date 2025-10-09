@@ -9,8 +9,6 @@ import std.convert.*
 import std.collection.Map
 
 public class UriUtil {
-    private UriUtil() {}
-
     /**
      * 解析URI字符串并返回AuthUri对象的可选值
      * 

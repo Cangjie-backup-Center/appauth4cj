@@ -8,16 +8,3 @@ public interface ClientAuthentication {
     func getRequestHeaders(clientId: String): Map<String, String>
     func getRequestParameters(clientId: String): Map<String, String>
 }
-
-class UnsupportedAuthenticationMethod <: Exception {
-    private var mAuthMethod: String = ""
-
-    public UnsupportedAuthenticationMethod(field: String) {
-        super("Unsupported client authentication method: ${field}")
-        mAuthMethod = field
-    }
-
-    public func getUnsupportedAuthenticationMethod(): String {
-        return mAuthMethod
-    }
-}

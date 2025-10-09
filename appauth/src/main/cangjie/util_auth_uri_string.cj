@@ -24,20 +24,6 @@ class StringUri <: AuthUri {
         this.uriString = uriString
     }
 
-    public func isHierarchical(): Bool {
-        var ssi: Int64 = findSchemeSeparator()
-        if (ssi == NOT_FOUND) {
-        	return true
-        }
-
-        if (uriString.size == ssi + 1) {
-        	return false
-        }
-
-        var runeArray = uriString.toRuneArray()
-        return runeArray.get(ssi + 1).getOrThrow() == r'/'
-    }
-
     public func getScheme(): String {
         if (scheme != NOT_CACHED) {
             return scheme
@@ -92,17 +78,11 @@ class StringUri <: AuthUri {
     }
 
     public func buildUpon(): Uri_Builder {
-        if (isHierarchical()) {
-            return Uri_Builder().setScheme(getScheme())
-                    .setAuthority(getAuthorityPart())
-                    .setPath(getPathPart())
-                    .setQuery(getQueryPart())
-                    .setFragment(getFragmentPart())
-        } else {
-            return Uri_Builder().setScheme(getScheme())
-                    .setOpaquePart(getSsp())
-                    .setFragment(getFragmentPart())
-        }
+        return Uri_Builder().setScheme(getScheme())
+            .setAuthority(getAuthorityPart())
+            .setPath(getPathPart())
+            .setQuery(getQueryPart())
+            .setFragment(getFragmentPart())
     }
 
     private func findFragmentSeparator(): Int64 {

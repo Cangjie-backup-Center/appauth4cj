@@ -223,7 +223,7 @@ public class AuthorizationException <: Exception {
     }
 
     public static func fromJson(json: JsonObject): AuthorizationException {
-        return AuthorizationException(Int64(json.get(KEY_TYPE).getOrThrow().asInt().getValue()), Int64(json.get(KEY_CODE).getOrThrow().asInt().getValue()), JsonUtil.getStringIfDefined(json, KEY_ERROR), JsonUtil.getStringIfDefined(json, KEY_ERROR_DESCRIPTION), JsonUtil.getUriIfDefined(json, KEY_ERROR_URI).getOrThrow());
+        return AuthorizationException(Int64(json.get(KEY_TYPE).getOrThrow().asInt().getValue()), Int64(json.get(KEY_CODE).getOrThrow().asInt().getValue()), JsonUtil.getStringIfDefined(json, KEY_ERROR), JsonUtil.getStringIfDefined(json, KEY_ERROR_DESCRIPTION), JsonUtil.getUriIfDefined(json, KEY_ERROR_URI))
     }
 
     public func toJsonString(): String {

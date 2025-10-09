@@ -76,7 +76,7 @@ public class AuthorizationResponse <: AuthorizationManagementResponse {
      * 检查访问令牌是否已过期
      * @return 如果访问令牌已过期返回true，否则返回false
      */
-    func hasAccessTokenExpired(): Bool {
+    public func hasAccessTokenExpired(): Bool {
     	if (accessTokenExpirationTime < 0) {
     		return false
     	}

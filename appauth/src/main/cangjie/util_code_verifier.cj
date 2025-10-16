@@ -122,8 +122,7 @@ public class CodeVerifierUtil {
             var encoder = charset.newEncoder()
             let sha256Instance: SHA256 = SHA256()
             let digestBytes: Array<Byte> = digest(sha256Instance, encoder.encode(codeVerifier))
-
-            return toBase64String(digestBytes)
+            return Base64Utils.encodeUrlWithoutPadding(digestBytes)
         } catch (e: Exception) {
             Hilog.warn(10, "CodeVerifierUtil", "SHA-256 is not supported on this device! Using plain challenge")
             return codeVerifier

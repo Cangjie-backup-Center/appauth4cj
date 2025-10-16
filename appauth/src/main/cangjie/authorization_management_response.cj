@@ -9,8 +9,6 @@ public abstract class AuthorizationManagementResponse {
 
     public func getState(): String
 
-//    public func toIntent(): Intent
-
     /**
      * Produces a JSON representation of the request for persistent storage or local transmission
      * (e.g. between activities).

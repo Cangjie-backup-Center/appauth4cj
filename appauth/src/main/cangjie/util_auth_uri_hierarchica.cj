@@ -82,8 +82,10 @@ class HierarchicalUri <: AuthUri {
         	builder.append("${scheme}:")
         }
         builder.append(appendSspTo().toString())
-        builder.append("#${fragment.getEncoded()}")
-
+        var fragmentTmp = fragment.getEncoded()
+        if (!fragmentTmp.isEmpty()) {
+        	builder.append("#${fragment.getEncoded()}")
+        }
         return builder.toString()
     }
 

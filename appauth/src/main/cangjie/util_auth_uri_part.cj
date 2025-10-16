@@ -55,7 +55,6 @@ class Part {
     	if (encodedString == "" && decodedString == "") {
     		return true
     	}
-        // TODO: NOT_CACHED的应该也算空？
         return false
     }
 
@@ -118,7 +117,6 @@ class PathPart {
     	if (encodedString == "" && decodedString == "") {
     		return true
     	}
-        // TODO: NOT_CACHED的应该也算空？
         return false
     }
 

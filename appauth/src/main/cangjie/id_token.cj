@@ -2,6 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package appauth
+
 import std.collection.HashSet
 import std.collection.Map
 import std.collection.HashMap
@@ -13,7 +14,6 @@ import stdx.encoding.json.JsonException
 import std.collection.ArrayList
 import ohos.system_date_time.SystemDateTime
 import std.math.abs
-import ohos.base.LengthType
 
 public class IdToken {
     private static let KEY_ISSUER: String = "iss"
@@ -89,8 +89,16 @@ public class IdToken {
     }
 
     private static func parseJwtSection(section: String): JsonObject {
-        var decodedSection: Array<Byte> = fromBase64String(section).getOrThrow()
-        var jsonString: String = decodedSection.toString()
+        var startSize = section.size
+        var builder: StringBuilder = StringBuilder(section)
+        var remainder: Int64 = section.size % 4
+        if (remainder != 0) {
+        	for (i in 0..(4-remainder)) {
+                builder.append("=")
+            }
+        }
+        var decodedSection: Array<Byte> = fromBase64String(builder.toString()).getOrThrow()
+        var jsonString: String = String.fromUtf8(decodedSection)
         return JsonValue.fromStr(jsonString).asObject()
     }
 
@@ -165,7 +173,7 @@ public class IdToken {
         }
 
         var clientId: String = tokenRequest.clientId
-        if (audience.contains(clientId) && clientId != authorizedParty) {
+        if (!audience.contains(clientId) && clientId != authorizedParty) {
         	throw AuthorizationException.fromTemplate(AuthorizationException.GENERAL_ERRORS_ID_TOKEN_VALIDATION_ERROR,
                     "Audience mismatch")
         }

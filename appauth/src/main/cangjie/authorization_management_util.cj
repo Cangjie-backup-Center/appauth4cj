@@ -2,11 +2,11 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package appauth
+
 import stdx.crypto.crypto.SecureRandom
 import stdx.encoding.base64.toBase64String
 import stdx.encoding.json.JsonObject
 import stdx.encoding.json.JsonValue
-
 
 public class AuthorizationManagementUtil {
     public static let STATE_LENGTH: Int64 = 16;

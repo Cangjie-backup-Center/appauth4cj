@@ -2,6 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package appauth
+
 import std.collection.TreeSet
 import std.collection.HashSet
 import std.collection.ReadOnlySet
@@ -11,9 +12,7 @@ import std.collection.Set
 import stdx.encoding.json.JsonObject
 import stdx.encoding.url.URL
 
-
 class AdditionalParamsProcessor {
-    // android中是返回不可修改的Set集合
     static func builtInParams(params: Array<String>): HashSet<String> {
         var set: HashSet<String> = HashSet<String>(params)
         return set

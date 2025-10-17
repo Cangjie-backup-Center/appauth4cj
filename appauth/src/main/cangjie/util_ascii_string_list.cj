@@ -6,7 +6,6 @@ package appauth
 import std.collection.TreeSet
 import std.collection.Set
 
-
 class AsciiStringListUtil {
 
     /**

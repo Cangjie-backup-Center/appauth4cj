@@ -6,7 +6,7 @@ package appauth
 import ohos.ability.UIAbilityContext
 import ohos.net.http.createHttp
 import ohos.hilog.Hilog
-import std.collection.HashMap
+import std.collection.*
 import ohos.net.http.*
 
 public class AuthorizationService {
@@ -19,6 +19,10 @@ public class AuthorizationService {
 
     public func performTokenRequest(request: TokenRequest, clientAuthentication: ClientAuthentication, callback: (?TokenResponse, ?AuthorizationException) -> Bool) {
         TokenRequestTask(request, clientAuthentication, callback, true).executeAsync()
+    }
+
+    public func performRegistrationRequest(request: RegistrationRequest, clientName: String, callback: (?RegistrationResponse, ?AuthorizationException) -> Unit) {
+        RegistrationRequestTask(request, clientName, callback).executeAsync()
     }
 }
 
@@ -64,6 +68,7 @@ class TokenRequestTask {
         let option = HttpRequestOptions(
             method: RequestMethod.POST, // 默认为http.RequestMethod.GET
             extraData: HttpData.STRING_DATA(queryData), // 当使用POST请求时此字段用于传递内容
+            expectDataType: HttpDataType.STRING,
             usingCache: true, // 可选，默认为true
             header: headerMap, // 添加header字段
             readTimeout: 60000, // 可选，默认为60000ms
@@ -81,29 +86,37 @@ class TokenRequestTask {
                 return
             }
             if (let Some(r) <- resp) {
-                var responseJson = JsonValue.fromStr(r.toString()).asObject()
-                // TODO: 确认返回值是否需要特殊处理
-                var response: TokenResponse = TokenResponse_Builder(mRequest).fromResponseJson(responseJson).build()
-                if (response.idToken.isEmpty()) {
-                    mCallback(response, Option<AuthorizationException>.None)
-                    return
-                } else {
-                    try {
-                        var idToken: IdToken = IdToken.from(response.idToken)
+                var responseCode = r.responseCode.getValue()
+                var responseString = r.result.toString()
+                if (responseCode == 200) {
+                    var responseJson = JsonValue.fromStr(responseString).asObject()
+                    var response: TokenResponse = TokenResponse_Builder(mRequest).fromResponseJson(responseJson).build()
+                    if (response.idToken.isEmpty()) {
+                        mCallback(response, Option<AuthorizationException>.None)
+                        return
+                    } else {
                         try {
-                            idToken.validate(mRequest)
-                            mCallback(response, Option<AuthorizationException>.None)
-                            return
-                        } catch (ex: AuthorizationException) {
+                            var idToken: IdToken = IdToken.from(response.idToken)
+                            try {
+                                idToken.validate(mRequest)
+                                mCallback(response, Option<AuthorizationException>.None)
+                                return
+                            } catch (ex: AuthorizationException) {
+                                mCallback(Option<TokenResponse>.None, ex)
+                                return
+                            }
+                        } catch (e: IllegalArgumentException) {
+                            var ex: AuthorizationException = AuthorizationException.fromTemplate(AuthorizationException.GENERAL_ERRORS_ID_TOKEN_PARSING_ERROR,
+                                e.message)
                             mCallback(Option<TokenResponse>.None, ex)
                             return
                         }
-                    } catch (e: IllegalArgumentException) {
-                        var ex: AuthorizationException = AuthorizationException.fromTemplate(AuthorizationException.GENERAL_ERRORS_ID_TOKEN_PARSING_ERROR,
-                            e.message)
-                        mCallback(Option<TokenResponse>.None, ex)
-                        return
                     }
+                } else {
+                	// 其他返回码，表示有异常
+                    var ex: AuthorizationException = AuthorizationException.fromTemplate(AuthorizationException.GENERAL_ERRORS_JSON_DESERIALIZATION_ERROR,
+                    "response code is not 200")
+                    mCallback(Option<TokenResponse>.None, ex)
                 }
             } else {
                 Hilog.error(0, "test", "resp is none")
@@ -111,6 +124,70 @@ class TokenRequestTask {
                     "resp is none")
                 mCallback(Option<TokenResponse>.None, ex)
                 return
+            }
+            httpRequest.destroy()
+        }, options: option)
+    }
+}
+
+class RegistrationRequestTask {
+    private var mRequest: RegistrationRequest
+    private var clientName: String = ""
+    private var mCallback: (?RegistrationResponse, ?AuthorizationException) -> Unit
+
+    init(
+        request: RegistrationRequest,
+        name: String,
+        callback: (?RegistrationResponse, ?AuthorizationException) -> Unit
+    ) {
+        mRequest = request
+        clientName = name
+        mCallback = callback
+    }
+
+    func executeAsync(): Unit {
+        let httpRequest = createHttp()
+        var headerMap: HashMap<String, String> = HashMap<String, String>()
+        headerMap.add("Content-Type", "application/json")
+
+        var parameters = HashMap<String, String>()
+        var redirectUris = mRequest.redirectUris.toString()
+        parameters.add("redirect_uris", redirectUris)
+        parameters.add("client_name", clientName)
+        var queryData: String = UriUtil.formUrlEncode(parameters)
+
+        let option = HttpRequestOptions(
+            method: RequestMethod.POST,
+            extraData: HttpData.STRING_DATA(queryData),
+            expectDataType: HttpDataType.STRING,
+            usingCache: true,
+            header: headerMap,
+            readTimeout: 60000,
+            connectTimeout: 60000
+        )
+
+        var requestString = mRequest.configuration.registrationEndpoint.getOrThrow().toString()
+        httpRequest.request(requestString, { err, resp =>
+            if (let Some(e) <- err) {
+                Hilog.error(0, "RegistrationRequestTask","exception: ${e.message}")
+                var ex: AuthorizationException = AuthorizationException.fromTemplate(AuthorizationException.GENERAL_ERRORS_NETWORK_ERROR,
+                    "Failed to complete exchange request")
+                mCallback(Option<RegistrationResponse>.None, ex)
+                return
+            }
+
+            if (let Some(r) <- resp) {
+                var responseCode = r.responseCode.getValue()
+                var responseString = r.result.toString()
+                if (responseCode == 200) {
+                    var responseJson = JsonValue.fromStr(responseString).asObject()
+                    var response: RegistrationResponse = RegistrationResponse_Builder(mRequest).fromResponseJson(responseJson).build()
+                    mCallback(response, Option<AuthorizationException>.None)
+                } else {
+                    var ex: AuthorizationException = AuthorizationException.fromTemplate(AuthorizationException.REGISTRATION_REQUEST_ERRORS_OTHER,
+                        "response code is not 200")
+                    mCallback(Option<RegistrationResponse>.None, ex)
+                }
             }
             httpRequest.destroy()
         }, options: option)

@@ -2,6 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package appauth
+
 import std.collection.HashSet
 import std.collection.Map
 import std.collection.HashMap
@@ -168,7 +169,9 @@ public class TokenResponse_Builder {
         if (json.containsKey(TokenResponse.KEY_EXPIRES_IN)) {
             setAccessTokenExpiresIn(json.get(TokenResponse.KEY_EXPIRES_IN).getOrThrow().asInt().getValue())
         }
-        setRefreshToken(JsonUtil.getStringIfDefined(json, TokenResponse.KEY_REFRESH_TOKEN))
+        if (json.containsKey(TokenResponse.KEY_REFRESH_TOKEN)) {
+        	setRefreshToken(JsonUtil.getStringIfDefined(json, TokenResponse.KEY_REFRESH_TOKEN))
+        }
         setIdToken(JsonUtil.getStringIfDefined(json, TokenResponse.KEY_ID_TOKEN))
         setScope(JsonUtil.getStringIfDefined(json, TokenResponse.KEY_SCOPE))
         setAdditionalParameters(AdditionalParamsProcessor.extractAdditionalParams(json, TokenResponse.BUILT_IN_PARAMS))

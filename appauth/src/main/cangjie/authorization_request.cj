@@ -308,11 +308,7 @@ public class AuthorizationRequest_Builder {
         redirectUri: AuthUri
     ) {
         mConfiguration = configuration
-        if (clientId.isEmpty()) {
-        	throw NoneValueException("client ID cannot be empty")
-        } else {
-        	mClientId = clientId
-        }
+        mClientId = clientId
         mRedirectUri = redirectUri
 
         setResponseType(responseType)

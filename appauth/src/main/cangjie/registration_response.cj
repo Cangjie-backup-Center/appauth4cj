@@ -2,6 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package appauth
+
 import std.collection.HashSet
 import std.collection.Map
 import std.collection.HashMap
@@ -122,7 +123,6 @@ public class RegistrationResponse {
     	if (clientSecretExpiresAt < 0) {
     		return false
     	}
-        // TODO: android这里的比较，把当前时间转换成了单位秒的数值，需要确认
         if (SystemDateTime.getTime() > clientSecretExpiresAt) {
         	return false
         }

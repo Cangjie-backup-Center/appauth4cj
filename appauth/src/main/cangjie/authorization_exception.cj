@@ -8,7 +8,6 @@ import std.collection.ArrayList
 import std.collection.HashMap
 import stdx.encoding.json.JsonObject
 import stdx.encoding.json.JsonValue
-import ohos.hilog.Hilog
 
 public class AuthorizationException <: Exception {
 	public static var EXTRA_EXCEPTION: String = "net.openid.appauth.AuthorizationException"
@@ -226,24 +225,6 @@ public class AuthorizationException <: Exception {
     public static func fromJson(json: JsonObject): AuthorizationException {
         return AuthorizationException(Int64(json.get(KEY_TYPE).getOrThrow().asInt().getValue()), Int64(json.get(KEY_CODE).getOrThrow().asInt().getValue()), JsonUtil.getStringIfDefined(json, KEY_ERROR), JsonUtil.getStringIfDefined(json, KEY_ERROR_DESCRIPTION), JsonUtil.getUriIfDefined(json, KEY_ERROR_URI))
     }
-
-//    public static func fromIntent(data: Intent): AuthorizationException {
-//        data.getOrThrow()
-//        if (!data.hasExtra(EXTRA_EXCEPTION)) {
-//            return null
-//        }
-//        try {
-//            return fromJson(data.getStringExtra(EXTRA_EXCEPTION));
-//        } catch (ex: JsonException) {
-//            throw  IllegalArgumentException("Intent contains malformed exception data ${ex}");
-//        }
-//    }
-
-//    public func toIntent(): Intent {
-//        var data: Intent = Intent();
-//        data.putExtra(EXTRA_EXCEPTION, toJsonString());
-//        return data;
-//    }
 
     public func toJsonString(): String {
         return toJson().toString();

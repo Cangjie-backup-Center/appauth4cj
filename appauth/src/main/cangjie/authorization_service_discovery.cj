@@ -1,8 +1,8 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
-
 package appauth
+
 import std.collection.ArrayList
 import stdx.encoding.json.JsonObject
 import ohos.hilog.Hilog
@@ -107,9 +107,6 @@ public class AuthorizationServiceDiscovery {
     private func get<T>(field: ListField<T>): Array<T> {
         return JsonUtil.get(docJson, field)
     }
-//    private func get<T>(field: Field<T>): Array<T> {
-//        return JsonUtil.get(docJson, field)
-//    }
 
     public func getIssuer(): String {
         var issue: ?String = get<String>(ISSUER)
@@ -147,7 +144,7 @@ public class AuthorizationServiceDiscovery {
         return get<String>(SCOPES_SUPPORTED)
     }
 
-    public func getResponseTypesSupportedgetResponseTypesSupported(): Array<String> {
+    public func getResponseTypesSupported(): Array<String> {
         return get(RESPONSE_TYPES_SUPPORTED)
     }
 

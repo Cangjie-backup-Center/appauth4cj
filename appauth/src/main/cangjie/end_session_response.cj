@@ -48,10 +48,6 @@ public class EndSessionResponse <: AuthorizationManagementResponse {
     public static func jsonDeserialize(jsonStr: String): EndSessionResponse {
         return jsonDeserialize(JsonValue.fromStr(jsonStr).asObject())
     }
-
-//    public func containsEndSessionResponse(intent: Intent): Bool {
-//        return true
-//    }
 }
 
 public class EndSessionResponse_Builder {
@@ -65,17 +61,22 @@ public class EndSessionResponse_Builder {
     public func fromUri(uri: AuthUri): EndSessionResponse_Builder {
         return this
     }
+
+    public func setRequest(request: EndSessionRequest): EndSessionResponse_Builder {
+        mRequest = request
+        return this
+    }
+
     public func setState(state: String): EndSessionResponse_Builder {
-//        if (state.isEmpty()) {
-//        	throw NoneValueException("state must not be empty")
-//        }
-        mState = state
+        if (state.isEmpty()) {
+        	throw  NoneValueException("state must not be empty")
+        } else {
+        	mState = state
+        }
         return this
     }
 
     public func build() {
-    	return EndSessionResponse(
-            mRequest,
-            mState)
+    	return EndSessionResponse(mRequest, mState)
     }
 }

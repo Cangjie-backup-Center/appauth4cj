@@ -17,7 +17,6 @@ public class EndSessionRequest<: AuthorizationManagementRequest {
 
     public static let BUILT_IN_PARAMS: HashSet<String> = AdditionalParamsProcessor.builtInParams([PARAM_ID_TOKEN_HINT, PARAM_POST_LOGOUT_REDIRECT_URI, PARAM_STATE, PARAM_UI_LOCALES])
 
-
     private static let KEY_CONFIGURATION = "configuration"
     private static let KEY_ID_TOKEN_HINT = "id_token_hint"
     private static let KEY_POST_LOGOUT_REDIRECT_URI = "post_logout_redirect_uri"
@@ -72,8 +71,7 @@ public class EndSessionRequest<: AuthorizationManagementRequest {
         UriUtil.appendQueryParameterIfNotNull(uriBuilder, PARAM_STATE, state);
         UriUtil.appendQueryParameterIfNotNull(uriBuilder, PARAM_UI_LOCALES, uiLocales);
         if (let Some(rUri) <- postLogoutRedirectUri) {
-        	uriBuilder.appendQueryParameter(PARAM_POST_LOGOUT_REDIRECT_URI,
-                    rUri.toString())
+        	uriBuilder.appendQueryParameter(PARAM_POST_LOGOUT_REDIRECT_URI, rUri.toString())
         }
         var keys = additionalParameters.keys()
         for (key in keys) {
@@ -132,6 +130,11 @@ public class EndSessionRequest_Builder {
         setState(AuthorizationManagementUtil.generateRandomState())
     }
 
+    public func setAuthorizationServiceConfiguration(configuration: AuthorizationServiceConfiguration): EndSessionRequest_Builder {
+        mConfiguration = configuration
+        return this
+    }
+
     public func setIdTokenHint(idTokenHint: String): EndSessionRequest_Builder {
         mIdTokenHint = idTokenHint
         return this
@@ -165,6 +168,7 @@ public class EndSessionRequest_Builder {
         mAdditionalParameters = additionalParameters
         return this
     }
+
     public func build(): EndSessionRequest {
         return EndSessionRequest(
             mConfiguration,

@@ -2,6 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package appauth
+
 import std.collection.HashMap
 import std.collection.HashSet
 import std.collection.Set
@@ -337,7 +338,7 @@ public class TokenRequest_Builder {
         }
 
         if (GrantTypeValues.REFRESH_TOKEN == grantType && mRefreshToken.isEmpty()) {
-            throw NoneValueException("authorization code must be specified for grant_type = ${GrantTypeValues.REFRESH_TOKEN}")
+            throw NoneValueException("refresh token must be specified for grant_type = ${GrantTypeValues.REFRESH_TOKEN}")
         }
 
         if (GrantTypeValues.AUTHORIZATION_CODE == grantType && mRedirectUri.isNone()) {

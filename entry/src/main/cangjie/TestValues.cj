@@ -58,18 +58,25 @@ public class TestValues {
 
     public static let TEST_EMAIL_ADDRESS: String = "test@example.com"
 
-    static let TEST_AUTHORIZATION_ENDPOINT: String = "http://test.openid.com/o/oauth/auth"
-    static let TEST_TOKEN_ENDPOINT: String = "http://test.openid.com/o/oauth/token"
-    static let TEST_USERINFO_ENDPOINT: String = "http://test.openid.com/o/oauth/userinfo"
-    static let TEST_REGISTRATION_ENDPOINT: String = "http://test.openid.com/o/oauth/register"
-    static let TEST_END_SESSION_ENDPOINT: String = "http://test.openid.com/o/oauth/logout"
-    static let TEST_JWKS_URI: String = "http://test.openid.com/o/oauth/jwks"
-    static let TEST_RESPONSE_TYPES_SUPPORTED: String = "[\"code\", \"token\"]"
-    static let TEST_SUBJECT_TYPES_SUPPORTED: String = "[\"public\"]"
-    static let TEST_ID_TOKEN_SIGNING_ALG_VALUES: String = "[\"RS256\"]"
-    static let TEST_SCOPES_SUPPORTED: String = "[\"openid\", \"profile\"]"
-    static let TEST_TOKEN_ENDPOINT_AUTH_METHODS: String = "[\"client_secret_post\", \"client_secret_basic\"]"
-    static let TEST_CLAIMS_SUPPORTED: String = "[\"aud\", \"exp\"]"
+    public static let TEST_AUTHORIZATION_ENDPOINT: String = "http://test.openid.com/o/oauth/auth"
+    public static let TEST_TOKEN_ENDPOINT: String = "http://test.openid.com/o/oauth/token"
+    public static let TEST_USERINFO_ENDPOINT: String = "http://test.openid.com/o/oauth/userinfo"
+    public static let TEST_REGISTRATION_ENDPOINT: String = "http://test.openid.com/o/oauth/register"
+    public static let TEST_END_SESSION_ENDPOINT: String = "http://test.openid.com/o/oauth/logout"
+    public static let TEST_JWKS_URI: String = "http://test.openid.com/o/oauth/jwks"
+    public static let TEST_RESPONSE_TYPES_SUPPORTED: String = "[\"code\", \"token\"]"
+    public static let TEST_SUBJECT_TYPES_SUPPORTED: String = "[\"public\"]"
+    public static let TEST_ID_TOKEN_SIGNING_ALG_VALUES: String = "[\"RS256\"]"
+    public static let TEST_SCOPES_SUPPORTED: String = "[\"openid\", \"profile\"]"
+    public static let TEST_TOKEN_ENDPOINT_AUTH_METHODS: String = "[\"client_secret_post\", \"client_secret_basic\"]"
+    public static let TEST_CLAIMS_SUPPORTED: String = "[\"aud\", \"exp\"]"
+
+    public static let TEST_RESPONSE_TYPES_SUPPORTED_ARRAY: Array<String> = ["code", "token"]
+    public static let TEST_SUBJECT_TYPES_SUPPORTED_ARRAY: Array<String> = ["public"]
+    public static let TEST_ID_TOKEN_SIGNING_ALG_VALUES_ARRAY: Array<String> = ["RS256"]
+    public static let TEST_SCOPES_SUPPORTED_ARRAY: Array<String> = ["openid", "profile"]
+    public static let TEST_TOKEN_ENDPOINT_AUTH_METHODS_ARRAY: Array<String> = ["client_secret_post", "client_secret_basic"]
+    public static let TEST_CLAIMS_SUPPORTED_ARRAY: Array<String> = ["aud", "exp"]
 
     private static var configuration: ?AuthorizationServiceConfiguration = Option<AuthorizationServiceConfiguration>.None
 
@@ -99,6 +106,40 @@ public class TestValues {
             + TEST_TOKEN_ENDPOINT_AUTH_METHODS + ",\n"
             + " \"claims_supported\": " + TEST_CLAIMS_SUPPORTED + "\n"
             + "}"
+
+    public static func getTestDiscoveryDocument(
+        issuer: String,
+        authorizationEndpoint: String,
+        tokenEndpoint: String,
+        userInfoEndpoint: String,
+        registrationEndpoint: String,
+        endSessionEndpoint: String,
+        jwksUri: String,
+        responseTypesSupported: Array<String>,
+        subjectTypesSupported: Array<String>,
+        idTokenSigningAlgValues: Array<String>,
+        scopesSupported: Array<String>,
+        tokenEndpointAuthMethods: Array<String>,
+        claimsSupported: Array<String>
+    ): String {
+        return "{\n"
+            + " \"issuer\": \"" + issuer + "\",\n"
+            + " \"authorization_endpoint\": \"" + authorizationEndpoint + "\",\n"
+            + " \"token_endpoint\": \"" + tokenEndpoint + "\",\n"
+            + " \"userinfo_endpoint\": \"" + userInfoEndpoint + "\",\n"
+            + " \"end_session_endpoint\": \"" + endSessionEndpoint + "\",\n"
+            + " \"registration_endpoint\": \"" + registrationEndpoint + "\",\n"
+            + " \"jwks_uri\": \"" + jwksUri + "\",\n"
+            + " \"response_types_supported\": " + toJson(responseTypesSupported) + ",\n"
+            + " \"subject_types_supported\": " + toJson(subjectTypesSupported) + ",\n"
+            + " \"id_token_signing_alg_values_supported\": "
+            + toJson(idTokenSigningAlgValues) + ",\n"
+            + " \"scopes_supported\": " + toJson(scopesSupported) + ",\n"
+            + " \"token_endpoint_auth_methods_supported\": "
+            + toJson(tokenEndpointAuthMethods) + ",\n"
+            + " \"claims_supported\": " + toJson(claimsSupported) + "\n"
+            + "}"
+    }
 
     public static func getTestDiscoveryDocument(): AuthorizationServiceDiscovery {
         try {

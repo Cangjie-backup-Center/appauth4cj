@@ -301,15 +301,15 @@ public class AuthState {
         action: ?AuthStateAction
     ): Unit {
         if (service.isNone()) {
-            throw NoneValueException("service cannot be null")
+            throw NoneValueException("service cannot be none")
         }
 
         if (clientAuth.isNone()) {
-            throw NoneValueException("client authentication cannot be null")
+            throw NoneValueException("client authentication cannot be none")
         }
 
         if (action.isNone()) {
-            throw NoneValueException("action cannot be null")
+            throw NoneValueException("action cannot be none")
         }
         
         if (!getNeedsTokenRefresh()) {
@@ -435,7 +435,7 @@ public class AuthState {
 
     public static func jsonDeserialize(jsonStr: String): AuthState {
         if (jsonStr.isEmpty()) {
-        	throw NoneValueException("jsonStr cannot be null or empty")
+        	throw NoneValueException("jsonStr cannot be empty")
         }
         return jsonDeserialize(JsonValue.fromStr(jsonStr).asObject())
     }

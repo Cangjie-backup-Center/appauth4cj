@@ -2,6 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package appauth
+
 import std.collection.HashSet
 import std.collection.Map
 import std.collection.TreeMap
@@ -76,7 +77,7 @@ public class AuthorizationResponse <: AuthorizationManagementResponse {
      * 检查访问令牌是否已过期
      * @return 如果访问令牌已过期返回true，否则返回false
      */
-    func hasAccessTokenExpired(): Bool {
+    public func hasAccessTokenExpired(): Bool {
     	if (accessTokenExpirationTime < 0) {
     		return false
     	}
@@ -186,29 +187,6 @@ public class AuthorizationResponse <: AuthorizationManagementResponse {
     public static func jsonDeserialize(jsonStr: String): AuthorizationResponse {
         return jsonDeserialize(JsonValue.fromStr(jsonStr).asObject())
     }
-
-    // TODO: android里面的Intent可能对应Want？需要进一步验证
-//    public func toIntent(): Intent {
-//        Intent data = new Intent()
-//        data.putExtra(EXTRA_RESPONSE, this.jsonSerializeString())
-//        return data
-//    }
-//
-//    public func fromIntent(dataIntent: Intent): AuthorizationResponse {
-//        if (!dataIntent.hasExtra(EXTRA_RESPONSE)) {
-//            return null
-//        }
-//
-//        try {
-//            return AuthorizationResponse.jsonDeserialize(dataIntent.getStringExtra(EXTRA_RESPONSE))
-//        } catch (JSONException ex) {
-//            throw new IllegalArgumentException("Intent contains malformed auth response", ex)
-//        }
-//    }
-
-//    static func containsAuthorizationResponse(intent: Intent): Bool {
-//    	return intent.hasExtra(EXTRA_RESPONSE)
-//    }
 }
 
 public class AuthorizationResponse_Builder {
@@ -266,7 +244,7 @@ public class AuthorizationResponse_Builder {
      */
     public func setTokenType(tokenType: String): AuthorizationResponse_Builder {
         if (tokenType.isEmpty()) {
-        	throw NoneValueException("state must not be empty")
+        	throw NoneValueException("tokenType must not be empty")
         }
         mTokenType = tokenType
         return this
@@ -280,7 +258,7 @@ public class AuthorizationResponse_Builder {
      */
     public func setAuthorizationCode(authorizationCode: String): AuthorizationResponse_Builder {
         if (authorizationCode.isEmpty()) {
-        	throw NoneValueException("state must not be empty")
+        	throw NoneValueException("authorizationCode must not be empty")
         }
         mAuthorizationCode = authorizationCode
         return this
@@ -294,7 +272,7 @@ public class AuthorizationResponse_Builder {
      */
     public func setAccessToken(accessToken: String): AuthorizationResponse_Builder {
         if (accessToken.isEmpty()) {
-        	throw NoneValueException("state must not be empty")
+        	throw NoneValueException("accessToken must not be empty")
         }
         mAccessToken = accessToken
         return this
@@ -328,7 +306,7 @@ public class AuthorizationResponse_Builder {
      */
     public func setIdToken(idToken: String): AuthorizationResponse_Builder {
         if (idToken.isEmpty()) {
-        	throw NoneValueException("state must not be empty")
+        	throw NoneValueException("idToken must not be empty")
         }
         mIdToken = idToken
         return this

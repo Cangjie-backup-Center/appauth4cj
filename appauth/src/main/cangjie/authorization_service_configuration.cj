@@ -2,8 +2,10 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package appauth
+
 import stdx.encoding.json.JsonObject
 import ohos.hilog.Hilog
+import ohos.net.http.*
 
 public class AuthorizationServiceConfiguration {
     public static let WELL_KNOWN_PATH: String = ".well-known"
@@ -93,5 +95,66 @@ public class AuthorizationServiceConfiguration {
 
     public static func fromJson(jsonStr: String): AuthorizationServiceConfiguration{
         return AuthorizationServiceConfiguration.fromJson(JsonValue.fromStr(jsonStr).asObject())
+    }
+
+    public static func fetchFromUrl(openIdConnectDiscoveryUri: AuthUri, callback: (?AuthorizationServiceConfiguration, ?AuthorizationException) -> Unit): Unit {
+        ConfigurationRetrievalTask(openIdConnectDiscoveryUri, callback).executeAsync()
+    }
+}
+
+class ConfigurationRetrievalTask {
+    private var mUri: AuthUri
+    private var mCallback: (?AuthorizationServiceConfiguration, ?AuthorizationException) -> Unit
+
+    init(
+        uri: AuthUri,
+        callback: (?AuthorizationServiceConfiguration, ?AuthorizationException) -> Unit
+    ) {
+        mUri = uri
+        mCallback = callback
+    }
+
+    func executeAsync(): Unit {
+        let httpRequest = createHttp()
+        let option = HttpRequestOptions(
+            method: RequestMethod.GET,
+            expectDataType: HttpDataType.STRING,
+            usingCache: true,
+            readTimeout: 60000,
+            connectTimeout: 60000
+        )
+
+        var requestString = mUri.toString()
+        httpRequest.request(requestString, { err, resp =>
+            if (let Some(e) <- err) {
+                Hilog.error(0, "ConfigurationRetrievalTask","exception: ${e.message}")
+                var ex: AuthorizationException = AuthorizationException.fromTemplate(AuthorizationException.GENERAL_ERRORS_NETWORK_ERROR,
+                    "Failed to complete exchange request")
+                mCallback(Option<AuthorizationServiceConfiguration>.None, ex)
+                return
+            }
+
+            if (let Some(r) <- resp) {
+                var responseCode = r.responseCode.getValue()
+                var responseString = r.result.toString()
+                if (responseCode == 200) {
+                    var responseJson = JsonValue.fromStr(responseString).asObject()
+                    var discovery = AuthorizationServiceDiscovery(responseJson)
+                    var config = AuthorizationServiceConfiguration(discovery)
+                    mCallback(config, Option<AuthorizationException>.None)
+                } else {
+                    var ex: AuthorizationException = AuthorizationException.fromTemplate(AuthorizationException.GENERAL_ERRORS_JSON_DESERIALIZATION_ERROR,
+                    "response code is not 200")
+                    mCallback(Option<AuthorizationServiceConfiguration>.None, ex)
+                }
+            } else {
+                Hilog.error(0, "ConfigurationRetrievalTask", "resp is none")
+                var ex: AuthorizationException = AuthorizationException.fromTemplate(AuthorizationException.GENERAL_ERRORS_JSON_DESERIALIZATION_ERROR,
+                    "resp is none")
+                mCallback(Option<AuthorizationServiceConfiguration>.None, ex)
+                return
+            }
+            httpRequest.destroy()
+        }, options: option)
     }
 }

@@ -45,121 +45,241 @@ class EntryView {
     func build() {
         Row {
             Column {
-                // EndSessionResponse_EndSessionRequest -------------------------------------------------------------
-                Button("EndSessionResponse_EndSessionRequest")
+                // TestAuthState -------------------------------------------------------------
+                Button("TestAuthState")
                     .width(100.percent)
                     .fontSize(14)
                     .margin(top: 2)
-                    .id("EndSessionResponse_EndSessionRequest")
-                    .onClick({evt => Router.push(url: "EndSessionResponse_EndSessionRequest")})
-                // AuthorizationException -------------------------------------------------------------
-                Button("AuthorizationExceptionTest")
-                    .width(100.percent)
-                    .fontSize(14)
-                    .margin(top: 2)
-                    .id("AuthorizationExceptionTest")
-                    .onClick({evt => Router.push(url: "AuthorizationExceptionTest")})
-                // TokenRequest -------------------------------------------------------------
-                Button("TokenRequestTest")
-                    .width(100.percent)
-                    .fontSize(14)
-                    .margin(top: 2)
-                    .id("TokenRequestTest")
-                    .onClick({evt => Router.push(url: "TokenRequestTest")})
-                // TokenResponse -------------------------------------------------------------
-                Button("TokenResponseTest")
-                    .width(100.percent)
-                    .fontSize(14)
-                    .margin(top: 2)
-                    .id("TokenResponseTest")
-                    .onClick({evt => Router.push(url: "TokenResponseTest")})
+                    .id("TestAuthState")
+                    .onClick({evt => Router.push(url: "TestAuthState")})
 
-                // EndSessionResponse_EndSessionRequest2 -------------------------------------------------------------
-                Button("EndSessionResponse_EndSessionRequest2")
+                // TestAuthorizationException -------------------------------------------------------------
+                Button("TestAuthorizationException")
                     .width(100.percent)
                     .fontSize(14)
                     .margin(top: 2)
-                    .id("EndSessionResponse_EndSessionRequest2")
-                    .onClick({evt => Router.push(url: "EndSessionResponse_EndSessionRequest2")})
-                // AuthorizationRequestTest01 -------------------------------------------------------------
-                Button("AuthorizationRequestTest01")
-                    .width(100.percent)
-                    .fontSize(14)
-                    .margin(top: 2)
-                    .id("AuthorizationRequestTest01")
-                    .onClick({evt => Router.push(url: "AuthorizationRequestTest01")})
-                // AuthorizationRequestTest02 -------------------------------------------------------------
-                Button("AuthorizationRequestTest02")
-                    .width(100.percent)
-                    .fontSize(14)
-                    .margin(top: 2)
-                    .id("AuthorizationRequestTest02")
-                    .onClick({evt => Router.push(url: "AuthorizationRequestTest02")})
-                // AuthorizationResponseTest -------------------------------------------------------------
-                Button("AuthorizationResponseTest01")
-                    .width(100.percent)
-                    .fontSize(14)
-                    .margin(top: 2)
-                    .id("AuthorizationResponseTest01")
-                    .onClick({evt => Router.push(url: "AuthorizationResponseTest01")})
-               // RegistrationRequestTest -------------------------------------------------------------
-                Button("RegistrationRequestTest")
-                    .width(100.percent)
-                    .fontSize(14)
-                    .margin(top: 2)
-                    .id("RegistrationRequestTest")
-                    .onClick({evt => Router.push(url: "RegistrationRequestTest")})
-                // RegistrationResponseTest -------------------------------------------------------------
-                Button("RegistrationResponseTest")
-                    .width(100.percent)
-                    .fontSize(14)
-                    .margin(top: 2)
-                    .id("RegistrationResponseTest")
-                    .onClick({evt => Router.push(url: "RegistrationResponseTest")})
-                // AuthStateTest01 -------------------------------------------------------------
-                 Button("AuthStateTest01")
-                    .width(100.percent)
-                    .fontSize(14)
-                    .margin(top: 2)
-                    .id("AuthStateTest01")
-                    .onClick({evt => Router.push(url: "AuthStateTest01")})
-                // AuthorizationServiceConfigurationTest -------------------------------------------------------------
+                    .id("TestAuthorizationException")
+                    .onClick({evt => Router.push(url: "TestAuthorizationException")})
 
-                Button("AuthorizationServiceConfigurationTest")
+                // TestAuthorizationRequest -------------------------------------------------------------
+                Button("TestAuthorizationRequest")
                     .width(100.percent)
                     .fontSize(14)
                     .margin(top: 2)
-                    .id("AuthorizationServiceConfigurationTest")
-                    .onClick({evt => Router.push(url: "AuthorizationServiceConfigurationTest")})
-                // UtilBase64Test01 -------------------------------------------------------------
-                Button("UtilBase64Test01")
-                    .width(100.percent)
-                    .fontSize(14)
-                    .margin(top: 2)
-                    .id("UtilBase64Test01")
-                    .onClick({evt => Router.push(url: "UtilBase64Test01")})
-                // JsonUtilsTest01 -------------------------------------------------------------
-                Button("JsonUtilsTest01")
-                    .width(100.percent)
-                    .fontSize(14)
-                    .margin(top: 2)
-                    .id("JsonUtilsTest01")
-                    .onClick({evt => Router.push(url: "JsonUtilsTest01")})
-                // UtilURLEncoderTest01 -------------------------------------------------------------
-                Button("UtilURLEncoderTest01")
-                    .width(100.percent)
-                    .fontSize(14)
-                    .margin(top: 2)
-                    .id("UtilURLEncoderTest01")
-                    .onClick({evt => Router.push(url: "UtilURLEncoderTest01")})
+                    .id("TestAuthorizationRequest")
+                    .onClick({evt => Router.push(url: "TestAuthorizationRequest")})
 
-                // IdToken -------------------------------------------------------------
-                Button("IdTokenTest")
+                // TestAuthorizationResponse -------------------------------------------------------------
+                Button("TestAuthorizationResponse")
                     .width(100.percent)
-                    .fontSize(18)
-                    .margin(top: 10)
-                    .id("IdTokenTest")
-                    .onClick({evt => Router.push(url: "IdTokenTest")})
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .id("TestAuthorizationResponse")
+                    .onClick({evt => Router.push(url: "TestAuthorizationResponse")})
+
+                // TestAuthorizationServiceConfiguration -------------------------------------------------------------
+                Button("TestAuthorizationServiceConfiguration")
+                    .width(100.percent)
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .id("TestAuthorizationServiceConfiguration")
+                    .onClick({evt => Router.push(url: "TestAuthorizationServiceConfiguration")})
+
+                // TestEndSession -------------------------------------------------------------
+                Button("TestEndSession")
+                    .width(100.percent)
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .id("TestEndSession")
+                    .onClick({evt => Router.push(url: "TestEndSession")})
+
+                // TestIdToken -------------------------------------------------------------
+                Button("TestIdToken")
+                    .width(100.percent)
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .id("TestIdToken")
+                    .onClick({evt => Router.push(url: "TestIdToken")})
+
+                // TestRegistrationRequest -------------------------------------------------------------
+                Button("TestRegistrationRequest")
+                    .width(100.percent)
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .id("TestRegistrationRequest")
+                    .onClick({evt => Router.push(url: "TestRegistrationRequest")})
+
+                // TestRegistrationResponse -------------------------------------------------------------
+                Button("TestRegistrationResponse")
+                    .width(100.percent)
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .id("TestRegistrationResponse")
+                    .onClick({evt => Router.push(url: "TestRegistrationResponse")})
+
+                // TestTokenRequest -------------------------------------------------------------
+                Button("TestTokenRequest")
+                    .width(100.percent)
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .id("TestTokenRequest")
+                    .onClick({evt => Router.push(url: "TestTokenRequest")})
+
+                // TestTokenResponse -------------------------------------------------------------
+                Button("TestTokenResponse")
+                    .width(100.percent)
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .id("TestTokenResponse")
+                    .onClick({evt => Router.push(url: "TestTokenResponse")})
+
+                // TestURLEncoder -------------------------------------------------------------
+                Button("TestURLEncoder")
+                    .width(100.percent)
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .id("TestURLEncoder")
+                    .onClick({evt => Router.push(url: "TestURLEncoder")})
+
+                // TestUtilBase64 -------------------------------------------------------------
+                Button("TestUtilBase64")
+                    .width(100.percent)
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .id("TestUtilBase64")
+                    .onClick({evt => Router.push(url: "TestUtilBase64")})
+
+                // TestJsonUtils -------------------------------------------------------------
+                Button("TestJsonUtils")
+                    .width(100.percent)
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .id("TestJsonUtils")
+                    .onClick({evt => Router.push(url: "TestJsonUtils")})
+
+
+
+
+
+
+
+//
+//
+//                // EndSessionResponse_EndSessionRequest -------------------------------------------------------------
+//                Button("EndSessionResponse_EndSessionRequest")
+//                    .width(100.percent)
+//                    .fontSize(14)
+//                    .margin(top: 2)
+//                    .id("EndSessionResponse_EndSessionRequest")
+//                    .onClick({evt => Router.push(url: "EndSessionResponse_EndSessionRequest")})
+//                // AuthorizationException -------------------------------------------------------------
+//                Button("AuthorizationExceptionTest")
+//                    .width(100.percent)
+//                    .fontSize(14)
+//                    .margin(top: 2)
+//                    .id("AuthorizationExceptionTest")
+//                    .onClick({evt => Router.push(url: "AuthorizationExceptionTest")})
+//                // TokenRequest -------------------------------------------------------------
+//                Button("TokenRequestTest")
+//                    .width(100.percent)
+//                    .fontSize(14)
+//                    .margin(top: 2)
+//                    .id("TokenRequestTest")
+//                    .onClick({evt => Router.push(url: "TokenRequestTest")})
+//                // TokenResponse -------------------------------------------------------------
+//                Button("TokenResponseTest")
+//                    .width(100.percent)
+//                    .fontSize(14)
+//                    .margin(top: 2)
+//                    .id("TokenResponseTest")
+//                    .onClick({evt => Router.push(url: "TokenResponseTest")})
+//
+//                // EndSessionResponse_EndSessionRequest2 -------------------------------------------------------------
+//                Button("EndSessionResponse_EndSessionRequest2")
+//                    .width(100.percent)
+//                    .fontSize(14)
+//                    .margin(top: 2)
+//                    .id("EndSessionResponse_EndSessionRequest2")
+//                    .onClick({evt => Router.push(url: "EndSessionResponse_EndSessionRequest2")})
+//                // AuthorizationRequestTest01 -------------------------------------------------------------
+//                Button("AuthorizationRequestTest01")
+//                    .width(100.percent)
+//                    .fontSize(14)
+//                    .margin(top: 2)
+//                    .id("AuthorizationRequestTest01")
+//                    .onClick({evt => Router.push(url: "AuthorizationRequestTest01")})
+//                // AuthorizationRequestTest02 -------------------------------------------------------------
+//                Button("AuthorizationRequestTest02")
+//                    .width(100.percent)
+//                    .fontSize(14)
+//                    .margin(top: 2)
+//                    .id("AuthorizationRequestTest02")
+//                    .onClick({evt => Router.push(url: "AuthorizationRequestTest02")})
+//                // AuthorizationResponseTest -------------------------------------------------------------
+//                Button("AuthorizationResponseTest01")
+//                    .width(100.percent)
+//                    .fontSize(14)
+//                    .margin(top: 2)
+//                    .id("AuthorizationResponseTest01")
+//                    .onClick({evt => Router.push(url: "AuthorizationResponseTest01")})
+//               // RegistrationRequestTest -------------------------------------------------------------
+//                Button("RegistrationRequestTest")
+//                    .width(100.percent)
+//                    .fontSize(14)
+//                    .margin(top: 2)
+//                    .id("RegistrationRequestTest")
+//                    .onClick({evt => Router.push(url: "RegistrationRequestTest")})
+//                // RegistrationResponseTest -------------------------------------------------------------
+//                Button("RegistrationResponseTest")
+//                    .width(100.percent)
+//                    .fontSize(14)
+//                    .margin(top: 2)
+//                    .id("RegistrationResponseTest")
+//                    .onClick({evt => Router.push(url: "RegistrationResponseTest")})
+//
+//                 Button("AuthStateTest")
+//                    .width(100.percent)
+//                    .fontSize(14)
+//                    .margin(top: 2)
+//                    .id("AuthStateTest")
+//                    .onClick({evt => Router.push(url: "AuthStateTest")})
+//                // AuthorizationServiceConfigurationTest -------------------------------------------------------------
+//
+//                Button("AuthorizationServiceConfigurationTest")
+//                    .width(100.percent)
+//                    .fontSize(14)
+//                    .margin(top: 2)
+//                    .id("AuthorizationServiceConfigurationTest")
+//                    .onClick({evt => Router.push(url: "AuthorizationServiceConfigurationTest")})
+//                // UtilBase64Test01 -------------------------------------------------------------
+//                Button("UtilBase64Test01")
+//                    .width(100.percent)
+//                    .fontSize(14)
+//                    .margin(top: 2)
+//                    .id("UtilBase64Test01")
+//                    .onClick({evt => Router.push(url: "UtilBase64Test01")})
+//                // JsonUtilsTest01 -------------------------------------------------------------
+//                Button("JsonUtilsTest01")
+//                    .width(100.percent)
+//                    .fontSize(14)
+//                    .margin(top: 2)
+//                    .id("JsonUtilsTest01")
+//                    .onClick({evt => Router.push(url: "JsonUtilsTest01")})
+//                // UtilURLEncoderTest01 -------------------------------------------------------------
+//                Button("UtilURLEncoderTest01")
+//                    .width(100.percent)
+//                    .fontSize(14)
+//                    .margin(top: 2)
+//                    .id("UtilURLEncoderTest01")
+//                    .onClick({evt => Router.push(url: "UtilURLEncoderTest01")})
+//
+//                // IdToken -------------------------------------------------------------
+//                Button("IdTokenTest")
+//                    .width(100.percent)
+//                    .fontSize(18)
+//                    .margin(top: 10)
+//                    .id("IdTokenTest")
+//                    .onClick({evt => Router.push(url: "IdTokenTest")})
 
             }.width(100.percent)
         }.height(100.percent)

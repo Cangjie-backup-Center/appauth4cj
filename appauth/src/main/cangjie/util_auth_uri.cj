@@ -11,7 +11,7 @@ import charset4cj.charset.unicode.UTF8Charset
 import charset4cj.charset.encoding.Decoder
 import std.io.ByteBuffer
 
-public abstract class AuthUri {
+public abstract class AuthUri <: ToString {
     public static let NOT_FOUND: Int64 = -1
     public static let NOT_CALCULATED: Int64 = -2
 
@@ -334,7 +334,7 @@ public abstract class AuthUri {
                     } else {
                         builder.append(r'+')
                     }
-                case r' ' =>
+                case r'%' =>
                     var hexValue: UInt8 = 0
                     for (j in 0..2) {
                     	try {
@@ -358,7 +358,7 @@ public abstract class AuthUri {
                     		} else {
                                 builder.append(decoder.decode(byteBuffer.bytes()))
                                 builder.append(INVALID_INPUT_CHARACTER)
-                                return builder.toString()
+                                break
                     		}
                         }
                         hexValue = UInt8(Int64(hexValue) * 0x10 + newDigit)
@@ -366,6 +366,7 @@ public abstract class AuthUri {
                     byteBuffer.writeByte(hexValue)
                 case _ =>
                     builder.append(decoder.decode(byteBuffer.bytes()))
+                    byteBuffer.clear()
                     builder.append(c)
             }
         }

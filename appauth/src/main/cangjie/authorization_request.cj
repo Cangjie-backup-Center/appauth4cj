@@ -275,7 +275,7 @@ public class AuthorizationRequest <: AuthorizationManagementRequest{
      */
     public static func jsonDeserialize(jsonStr: String): AuthorizationRequest {
     	if (jsonStr.isEmpty()) {
-    		throw NoneValueException("json string cannot be null")
+    		throw NoneValueException("json string cannot be empty")
     	}
         return jsonDeserialize(JsonValue.fromStr(jsonStr).asObject())
     }
@@ -308,11 +308,7 @@ public class AuthorizationRequest_Builder {
         redirectUri: AuthUri
     ) {
         mConfiguration = configuration
-        if (clientId.isEmpty()) {
-        	throw NoneValueException("client ID cannot be empty")
-        } else {
-        	mClientId = clientId
-        }
+        mClientId = clientId
         mRedirectUri = redirectUri
 
         setResponseType(responseType)
@@ -354,7 +350,7 @@ public class AuthorizationRequest_Builder {
      */
     public func setDisplay(display: String): AuthorizationRequest_Builder {
         if (display.isEmpty()) {
-        	throw NoneValueException("display ID cannot be empty")
+        	throw NoneValueException("display cannot be empty")
         } else {
         	mDisplay = display
         }
@@ -369,7 +365,7 @@ public class AuthorizationRequest_Builder {
      */
     public func setLoginHint(loginHint: String): AuthorizationRequest_Builder {
         if (loginHint.isEmpty()) {
-        	throw NoneValueException("loginHint ID cannot be empty")
+        	throw NoneValueException("loginHint cannot be empty")
         } else {
         	mLoginHint = loginHint
         }
@@ -384,7 +380,7 @@ public class AuthorizationRequest_Builder {
      */
     public func setPrompt(prompt: String): AuthorizationRequest_Builder {
         if (prompt.isEmpty()) {
-        	throw NoneValueException("display ID cannot be empty")
+        	throw NoneValueException("prompt cannot be empty")
         } else {
         	mPrompt = prompt
         }
@@ -413,7 +409,7 @@ public class AuthorizationRequest_Builder {
      */
     public func setUiLocales(uiLocales: String): AuthorizationRequest_Builder {
         if (uiLocales.isEmpty()) {
-        	throw NoneValueException("uiLocales ID cannot be empty")
+        	throw NoneValueException("uiLocales cannot be empty")
         } else {
         	mUiLocales = uiLocales
         }
@@ -549,17 +545,17 @@ public class AuthorizationRequest_Builder {
         if (!codeVerifier.isEmpty()) {
             CodeVerifierUtil.checkCodeVerifier(codeVerifier)
             if (codeVerifierChallenge.isEmpty()) {
-            	throw NoneValueException("code verifier challenge cannot be null or empty if verifier is set")
+            	throw NoneValueException("code verifier challenge cannot be empty if verifier is set")
             }
             if (codeVerifierChallengeMethod.isEmpty()) {
-            	throw NoneValueException("code verifier challenge method cannot be null or empty if verifier is set")
+            	throw NoneValueException("code verifier challenge method cannot be empty if verifier is set")
             }
         } else {
             if (!codeVerifierChallenge.isEmpty()) {
-            	throw NoneValueException("code verifier challenge must be null if verifier is null")
+            	throw NoneValueException("code verifier challenge must be empty if verifier is empty")
             }
             if (!codeVerifierChallengeMethod.isEmpty()) {
-            	throw NoneValueException("code verifier challenge method must be null if verifier is null")
+            	throw NoneValueException("code verifier challenge method must be empty if verifier is empty")
             }
         }
         mCodeVerifier = codeVerifier

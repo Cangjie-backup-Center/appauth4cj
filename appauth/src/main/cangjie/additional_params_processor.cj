@@ -2,6 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  */
 package appauth
+
 import std.collection.TreeSet
 import std.collection.HashSet
 import std.collection.ReadOnlySet
@@ -11,9 +12,7 @@ import std.collection.Set
 import stdx.encoding.json.JsonObject
 import stdx.encoding.url.URL
 
-
 class AdditionalParamsProcessor {
-    // android中是返回不可修改的Set集合
     static func builtInParams(params: Array<String>): HashSet<String> {
         var set: HashSet<String> = HashSet<String>(params)
         return set
@@ -25,7 +24,7 @@ class AdditionalParamsProcessor {
         for (key in keys) {
             var value = params.get(key).getOrThrow()
             if (value.isEmpty()) {
-            	throw NoneValueException("additional parameter ${key} values cannot be null")
+            	throw NoneValueException("additional parameter ${key} values cannot be empty")
             }
             if (builtInParams.contains(key)) {
             	throw IllegalArgumentException("Parameter ${key} is directly supported via the authorization request builder, use the builder method instead")

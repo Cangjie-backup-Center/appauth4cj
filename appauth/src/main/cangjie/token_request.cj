@@ -338,7 +338,7 @@ public class TokenRequest_Builder {
         }
 
         if (GrantTypeValues.REFRESH_TOKEN == grantType && mRefreshToken.isEmpty()) {
-            throw NoneValueException("authorization code must be specified for grant_type = ${GrantTypeValues.REFRESH_TOKEN}")
+            throw NoneValueException("refresh code must be specified for grant_type = ${GrantTypeValues.REFRESH_TOKEN}")
         }
 
         if (GrantTypeValues.AUTHORIZATION_CODE == grantType && mRedirectUri.isNone()) {

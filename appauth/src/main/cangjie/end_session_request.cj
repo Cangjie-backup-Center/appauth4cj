@@ -130,6 +130,11 @@ public class EndSessionRequest_Builder {
         setState(AuthorizationManagementUtil.generateRandomState())
     }
 
+    public func setAuthorizationServiceConfiguration(configuration: AuthorizationServiceConfiguration): EndSessionRequest_Builder {
+        mConfiguration = configuration
+        return this
+    }
+
     public func setIdTokenHint(idTokenHint: String): EndSessionRequest_Builder {
         mIdTokenHint = idTokenHint
         return this

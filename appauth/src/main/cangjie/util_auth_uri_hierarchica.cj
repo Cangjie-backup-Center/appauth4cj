@@ -112,7 +112,10 @@ class HierarchicalUri <: AuthUri {
         	builder.append(encodedPath)
         }
 
-        builder.append("?${query.getEncoded()}")
+        var encoded = query.getEncoded()
+        if (!encoded.isEmpty()) {
+            builder.append("?${encoded}")
+        }
 
         return builder
     }

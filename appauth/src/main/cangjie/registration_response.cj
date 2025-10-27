@@ -67,7 +67,7 @@ public class RegistrationResponse {
 
     public static func fromJson(request: RegistrationRequest, jsonStr: String): RegistrationResponse {
         if (jsonStr.isEmpty()) {
-        	throw NoneValueException("jsonStr cannot be null or empty")
+        	throw NoneValueException("jsonStr cannot be empty")
         }
         return fromJson(request, JsonValue.fromStr(jsonStr).asObject())
     }
@@ -114,7 +114,7 @@ public class RegistrationResponse {
 
     public static func jsonDeserialize(jsonStr: String): RegistrationResponse {
         if (jsonStr.isEmpty()) {
-        	throw NoneValueException("jsonStr cannot be null or empty")
+        	throw NoneValueException("jsonStr cannot be empty")
         }
         return jsonDeserialize(JsonValue.fromStr(jsonStr).asObject())
     }
@@ -152,7 +152,7 @@ public class RegistrationResponse_Builder {
 
     public func setClientId(clientId: String): RegistrationResponse_Builder {
         if (clientId.isEmpty()) {
-        	throw NoneValueException("client ID cannot be null or empty")
+        	throw NoneValueException("client ID cannot be empty")
         }
         mClientId = clientId
         return this
@@ -208,7 +208,7 @@ public class RegistrationResponse_Builder {
 
     public func fromResponseJsonString(jsonStr: String): RegistrationResponse_Builder {
         if (jsonStr.isEmpty()) {
-        	throw NoneValueException("json cannot be null or empty")
+        	throw NoneValueException("json cannot be empty")
         }
         return fromResponseJson(JsonValue.fromStr(jsonStr).asObject())
     }

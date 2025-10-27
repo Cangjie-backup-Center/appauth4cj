@@ -87,7 +87,7 @@ class JsonUtil {
     public static func putIfNotNull(json: JsonObject, field: String, value: ?Int64): Unit {
         if (let Some(v) <- value) {
         	try {
-                json.put(field, JsonString(v.toString()))
+                json.put(field, JsonInt(v))
             } catch (ex: JsonException) {
                 throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
             }
@@ -426,7 +426,7 @@ class JsonUtil {
         var arrayList: ArrayList<AuthUri> = ArrayList<AuthUri>()
         var tmpArray = jsonArray.getItems()
         for (item in tmpArray) {
-        	arrayList.add(AuthUri.parse(item.toString()))
+        	arrayList.add(AuthUri.parse(item.asString().getValue()))
         }
         return arrayList
     }

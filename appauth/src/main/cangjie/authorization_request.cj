@@ -275,7 +275,7 @@ public class AuthorizationRequest <: AuthorizationManagementRequest{
      */
     public static func jsonDeserialize(jsonStr: String): AuthorizationRequest {
     	if (jsonStr.isEmpty()) {
-    		throw NoneValueException("json string cannot be null")
+    		throw NoneValueException("json string cannot be empty")
     	}
         return jsonDeserialize(JsonValue.fromStr(jsonStr).asObject())
     }
@@ -520,8 +520,8 @@ public class AuthorizationRequest_Builder {
      * @return AuthorizationRequest_Builder对象
      */
     public func setCodeVerifier(codeVerifier: String): AuthorizationRequest_Builder {
+        CodeVerifierUtil.checkCodeVerifier(codeVerifier)
         if (!codeVerifier.isEmpty()) {
-        	CodeVerifierUtil.checkCodeVerifier(codeVerifier)
             mCodeVerifier = codeVerifier
             mCodeVerifierChallenge = CodeVerifierUtil.deriveCodeVerifierChallenge(codeVerifier)
             mCodeVerifierChallengeMethod = CodeVerifierUtil.getCodeVerifierChallengeMethod()
@@ -542,20 +542,20 @@ public class AuthorizationRequest_Builder {
      * @throws NoneValueException 当参数不匹配时抛出异常
      */
     public func setCodeVerifier(codeVerifier: String, codeVerifierChallenge: String, codeVerifierChallengeMethod: String): AuthorizationRequest_Builder {
+        CodeVerifierUtil.checkCodeVerifier(codeVerifier)
         if (!codeVerifier.isEmpty()) {
-            CodeVerifierUtil.checkCodeVerifier(codeVerifier)
             if (codeVerifierChallenge.isEmpty()) {
-            	throw NoneValueException("code verifier challenge cannot be null or empty if verifier is set")
+            	throw NoneValueException("code verifier challenge cannot be empty if verifier is set")
             }
             if (codeVerifierChallengeMethod.isEmpty()) {
-            	throw NoneValueException("code verifier challenge method cannot be null or empty if verifier is set")
+            	throw NoneValueException("code verifier challenge method cannot be empty if verifier is set")
             }
         } else {
             if (!codeVerifierChallenge.isEmpty()) {
-            	throw NoneValueException("code verifier challenge must be null if verifier is null")
+            	throw NoneValueException("code verifier challenge must be empty if verifier is empty")
             }
             if (!codeVerifierChallengeMethod.isEmpty()) {
-            	throw NoneValueException("code verifier challenge method must be null if verifier is null")
+            	throw NoneValueException("code verifier challenge method must be empty if verifier is empty")
             }
         }
         mCodeVerifier = codeVerifier

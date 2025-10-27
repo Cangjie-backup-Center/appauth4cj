@@ -100,7 +100,7 @@ public abstract class AuthUri <: ToString {
             	separator = end
             }
 
-            var name = query[(separator + 1)..end]
+            var name = query[start..separator]
             names.add(decode(name))
 
             start = end + 1

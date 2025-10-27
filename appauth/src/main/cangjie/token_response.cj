@@ -127,7 +127,7 @@ public class TokenResponse {
      */
     public static func jsonDeserialize(jsonStr: String): TokenResponse {
         if (jsonStr.isEmpty()) {
-        	throw NoneValueException("jsonStr cannot be null or empty")
+        	throw NoneValueException("jsonStr cannot be empty")
         }
         return jsonDeserialize(JsonValue.fromStr(jsonStr).asObject())
     }
@@ -213,7 +213,7 @@ public class TokenResponse_Builder {
         if (accessToken.isEmpty()) {
             throw NoneValueException("access token cannot be empty if specified")
         } else {
-            mTokenType = accessToken
+            mAccessToken = accessToken
         }
         return this
     }

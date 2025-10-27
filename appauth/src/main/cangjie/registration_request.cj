@@ -73,7 +73,7 @@ public class RegistrationRequest {
     }
 
     public func toJsonString(): String {
-    	var json: JsonObject = JsonObject()
+    	var json: JsonObject = jsonSerializeParams()
         var keys = additionalParameters.keys()
         for (key in keys) {
         	var value = additionalParameters.get(key).getOrThrow()
@@ -143,7 +143,7 @@ public class RegistrationRequest_Builder {
     public init(configuration: AuthorizationServiceConfiguration, redirectUri: ArrayList<AuthUri>) {
     	mConfiguration = configuration
         if (redirectUri.isEmpty()) {
-        	throw NoneValueException("redirectUriValues cannot be null")
+        	throw NoneValueException("redirectUriValues cannot be empty")
         }
         mRedirectUris = redirectUri
     }
@@ -155,7 +155,7 @@ public class RegistrationRequest_Builder {
 
     public func name(redirectUri: ArrayList<AuthUri>): RegistrationRequest_Builder {
         if (redirectUri.isEmpty()) {
-        	throw NoneValueException("redirectUriValues cannot be null")
+        	throw NoneValueException("redirectUriValues cannot be empty")
         }
         mRedirectUris = redirectUri
         return this

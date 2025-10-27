@@ -280,11 +280,15 @@ public class AuthorizationResponse_Builder {
 
     /**
      * 设置访问令牌过期时间
-     * @param expirationTime 过期时间
+     * @param expirationTime 过期时间, 单位毫秒
      * @return AuthorizationResponse_Builder对象
      */
-    public func setAccessTokenExpiresIn(expirationTime: Int64): AuthorizationResponse_Builder {
-        mAccessTokenExpirationTime = expirationTime + SystemDateTime.getTime()
+    public func setAccessTokenExpiresIn(expirationTime: Int64, testTime!: Int64 = 0): AuthorizationResponse_Builder {
+        if (testTime == 0) {
+        	mAccessTokenExpirationTime = expirationTime + SystemDateTime.getTime()
+        } else {
+        	mAccessTokenExpirationTime = expirationTime + testTime
+        }
         return this
     }
 

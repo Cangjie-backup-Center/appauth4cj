@@ -14,7 +14,7 @@ import stdx.encoding.json.*
 @Component
 public class TestAuthorizationResponse {
     private let TEST_START_TIME: Int64 = 23
-    private let TEST_EXPIRES_IN: Int64 = 78
+    private let TEST_EXPIRES_IN: Int64 = 78000
     private let TEST_TOKEN_EXPIRE_TIME: Int64 = 78023
     
     // 存放每个用例的执行结果
@@ -106,7 +106,7 @@ public class TestAuthorizationResponse {
                 .fontSize(20).width(100.percent).margin(2)
                 .onClick {
                     =>
-
+                        test04_ExpiresIn()
                 }
 
             Scroll() {
@@ -127,22 +127,26 @@ public class TestAuthorizationResponse {
     }
 
     func test02_BuildFromUri(): Unit {
-        var testUri: AuthUri = AuthUri.parse("aaaa") //TODO: 构建一个正确的uri
+        var testUri: AuthUri = Uri_Builder().appendQueryParameter(AuthorizationResponse.KEY_STATE, TestValues.TEST_STATE)
+                .appendQueryParameter(AuthorizationResponse.KEY_AUTHORIZATION_CODE, TestValues.TEST_AUTH_CODE)
+                .appendQueryParameter(AuthorizationResponse.KEY_ACCESS_TOKEN, TestValues.TEST_ACCESS_TOKEN)
+                .appendQueryParameter(AuthorizationResponse.KEY_TOKEN_TYPE,  AuthorizationResponse.TOKEN_TYPE_BEARER)
+                .appendQueryParameter(AuthorizationResponse.KEY_ID_TOKEN, TestValues.TEST_ID_TOKEN)
+                .build()
 
-//        var authRequest: AuthorizationRequest = TestValues
-//            .getTestAuthRequestBuilder()
-//            .setState(TestValues.TEST_STATE)
-//            .build()
-//        var authResponse: AuthorizationResponse = AuthorizationResponse_Builder(authRequest)
-//            .fromUri(testUri)
-//            .build()
-//
-//        testResultMap.add("test02_BuildFromUri_1", authResponse.state == TestValues.TEST_STATE)
-//        testResultMap.add("test02_BuildFromUri_2", authResponse.authorizationCode == TestValues.TEST_AUTH_CODE)
-//        testResultMap.add("test02_BuildFromUri_3", authResponse.accessToken == TestValues.TEST_ACCESS_TOKEN)
-//        testResultMap.add("test02_BuildFromUri_4", authResponse.tokenType == AuthorizationResponse.TOKEN_TYPE_BEARER)
-//        testResultMap.add("test02_BuildFromUri_5", authResponse.idToken == TestValues.TEST_ID_TOKEN)
-//        testResultMap.add("test02_BuildFromUri_6", authResponse.accessTokenExpirationTime == TEST_TOKEN_EXPIRE_TIME)
+        var authRequest: AuthorizationRequest = TestValues
+            .getTestAuthRequestBuilder()
+            .setState(TestValues.TEST_STATE)
+            .build()
+        var authResponse: AuthorizationResponse = AuthorizationResponse_Builder(authRequest)
+            .fromUri(testUri)
+            .build()
+
+        testResultMap.add("test02_BuildFromUri_1", authResponse.state == TestValues.TEST_STATE)
+        testResultMap.add("test02_BuildFromUri_2", authResponse.authorizationCode == TestValues.TEST_AUTH_CODE)
+        testResultMap.add("test02_BuildFromUri_3", authResponse.accessToken == TestValues.TEST_ACCESS_TOKEN)
+        testResultMap.add("test02_BuildFromUri_4", authResponse.tokenType == AuthorizationResponse.TOKEN_TYPE_BEARER)
+        testResultMap.add("test02_BuildFromUri_5", authResponse.idToken == TestValues.TEST_ID_TOKEN)
     }
 
     func test03_Build_setAdditionalParams_withBuiltInParam(): Unit {
@@ -157,8 +161,7 @@ public class TestAuthorizationResponse {
     }
 
     func test04_ExpiresIn(): Unit {
-        var authResponse: AuthorizationResponse = mAuthorizationResponseBuilder.setAccessTokenExpiresIn(TEST_EXPIRES_IN).build()
-
+        var authResponse: AuthorizationResponse = mAuthorizationResponseBuilder.setAccessTokenExpiresIn(TEST_EXPIRES_IN, testTime: TEST_START_TIME).build()
         testResultMap.add("test04_ExpiresIn", authResponse.accessTokenExpirationTime == TEST_TOKEN_EXPIRE_TIME)
     }
 
@@ -190,6 +193,7 @@ public class TestAuthorizationResponse {
             .setAccessToken("token")
             .setTokenType(AuthorizationResponse.TOKEN_TYPE_BEARER)
             .setAccessTokenExpiresIn(30)
+            .setAccessTokenExpirationTime(30)
             .setState(request.state)
             .build()
 

@@ -12,6 +12,8 @@ import std.collection.Set
 import stdx.encoding.json.JsonObject
 import stdx.encoding.url.URL
 
+internal import ohos.hilog.*
+
 class AdditionalParamsProcessor {
     static func builtInParams(params: Array<String>): HashSet<String> {
         var set: HashSet<String> = HashSet<String>(params)

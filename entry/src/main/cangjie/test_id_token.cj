@@ -71,7 +71,7 @@ public class TestIdToken {
                 .fontSize(20).width(100.percent).margin(2)
                 .onClick {
                     =>
-
+                        test03_IdTokenFrom()
                 }
 
             Scroll() {
@@ -156,7 +156,7 @@ public class TestIdToken {
 
         testResultMap.add("test03_IdTokenFrom_1", idToken.issuer == "https://issuer.example.com")
         testResultMap.add("test03_IdTokenFrom_2", idToken.subject == "subject123")
-        testResultMap.add("test03_IdTokenFrom_3", idToken.audience.contains("client1"))
+        testResultMap.add("test03_IdTokenFrom_3", idToken.audience.contains("\"client1\""))
         testResultMap.add("test03_IdTokenFrom_4", idToken.expiration == 1234567890)
         testResultMap.add("test03_IdTokenFrom_5", idToken.issuedAt == 1234567000)
 
@@ -272,7 +272,7 @@ public class TestIdToken {
             idToken.validate(tokenRequest)
             testResultMap.add("test07_IdTokenValidateExpiredToken", false)
         } catch (e: AuthorizationException) {
-            if (e.message.contains("ID Token expired")) {
+            if (e.error.contains("ID Token expired")) {
                 testResultMap.add("test07_IdTokenValidateExpiredToken", true)
             } else {
             	testResultMap.add("test07_IdTokenValidateExpiredToken", false)
@@ -297,7 +297,7 @@ public class TestIdToken {
             idToken.validate(tokenRequest)
             testResultMap.add("test08_IdTokenValidateNonceMismatch", false)
         } catch (e: AuthorizationException) {
-            if (e.message.contains("Nonce mismatch")) {
+            if (e.error.contains("Nonce mismatch")) {
                 testResultMap.add("test08_IdTokenValidateNonceMismatch", true)
             } else {
             	testResultMap.add("test08_IdTokenValidateNonceMismatch", false)
@@ -337,7 +337,7 @@ public class TestIdToken {
             idToken.validate(tokenRequest)
             testResultMap.add("test10_IdTokenValidateEdgeCases", false)
         } catch (e: AuthorizationException) {
-            if (e.message.contains("Issued at time is more than 10 minutes before or after the current time")) {
+            if (e.error.contains("Issued at time is more than 10 minutes before or after the current time")) {
                 testResultMap.add("test10_IdTokenValidateEdgeCases", true)
             } else {
             	testResultMap.add("test10_IdTokenValidateEdgeCases", false)
@@ -406,6 +406,7 @@ public class TestIdToken {
             .setRefreshToken("111")
             .setCodeVerifier("test_code_verifier11111_11111_11111_11111_11111_11111")
             .setAdditionalParameters(additionalParameters)
+            .setNonce(nonce)
         var tokenRequest: TokenRequest = builderAuthCode.build()
         return tokenRequest
     }

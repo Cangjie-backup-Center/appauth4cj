@@ -16,16 +16,16 @@ public class AuthorizationResponse <: AuthorizationManagementResponse {
     public static let EXTRA_RESPONSE: String = "net.openid.appauth.AuthorizationResponse"
     public static let TOKEN_TYPE_BEARER: String = "bearer"
 
-    static let KEY_REQUEST: String = "request"
-    static let KEY_ADDITIONAL_PARAMETERS: String = "additional_parameters"
-    static let KEY_EXPIRES_AT: String = "expires_at"
-    static let KEY_STATE: String = "state"
-    static let KEY_TOKEN_TYPE: String = "token_type"
-    static let KEY_AUTHORIZATION_CODE: String = "code"
-    static let KEY_ACCESS_TOKEN: String = "access_token"
-    static let KEY_EXPIRES_IN: String = "expires_in"
-    static let KEY_ID_TOKEN: String = "id_token"
-    static let KEY_SCOPE: String = "scope"
+    public static let KEY_REQUEST: String = "request"
+    public static let KEY_ADDITIONAL_PARAMETERS: String = "additional_parameters"
+    public static let KEY_EXPIRES_AT: String = "expires_at"
+    public static let KEY_STATE: String = "state"
+    public static let KEY_TOKEN_TYPE: String = "token_type"
+    public static let KEY_AUTHORIZATION_CODE: String = "code"
+    public static let KEY_ACCESS_TOKEN: String = "access_token"
+    public static let KEY_EXPIRES_IN: String = "expires_in"
+    public static let KEY_ID_TOKEN: String = "id_token"
+    public static let KEY_SCOPE: String = "scope"
 
     private static let ARRAY_PARAMS: Array<String> = [
         KEY_REQUEST,
@@ -280,11 +280,15 @@ public class AuthorizationResponse_Builder {
 
     /**
      * 设置访问令牌过期时间
-     * @param expirationTime 过期时间
+     * @param expirationTime 过期时间, 单位毫秒
      * @return AuthorizationResponse_Builder对象
      */
-    public func setAccessTokenExpiresIn(expirationTime: Int64): AuthorizationResponse_Builder {
-        mAccessTokenExpirationTime = expirationTime + SystemDateTime.getTime()
+    public func setAccessTokenExpiresIn(expirationTime: Int64, testTime!: Int64 = 0): AuthorizationResponse_Builder {
+        if (testTime == 0) {
+        	mAccessTokenExpirationTime = expirationTime + SystemDateTime.getTime()
+        } else {
+        	mAccessTokenExpirationTime = expirationTime + testTime
+        }
         return this
     }
 

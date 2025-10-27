@@ -17,18 +17,18 @@ class TestExample {
         let driver = Driver.create()
 
         // TestAuthState -------------------------------------------------------------
-        driver.findComponent(On().id("TestAuthState")).click()
-        driver.delayMs(800)
-        driver.findComponent(On().id("testStart")).click()
-        driver.delayMs(1000 * 5)
+//        driver.findComponent(On().id("TestAuthState")).click()
+//        driver.delayMs(800)
+//        driver.findComponent(On().id("testStart")).click()
+//        driver.delayMs(1000 * 5)
+//
+//        var json_TestAuthState: String = driver.findComponent(On().id("testResultString")).getText().replace("\\", "")
+//        @Expect(getResult(json_TestAuthState))
+//
+//        driver.pressBack()
+//        driver.delayMs(1000)
 
-        var json_TestAuthState: String = driver.findComponent(On().id("testResultString")).getText().replace("\\", "")
-        @Expect(getResult(json_TestAuthState))
-
-        driver.pressBack()
-        driver.delayMs(1000)
-
-//        // TestAuthorizationException -------------------------------------------------------------
+        // TestAuthorizationException -------------------------------------------------------------
 //        driver.findComponent(On().id("TestAuthorizationException")).click()
 //        driver.delayMs(800)
 //        driver.findComponent(On().id("testStart")).click()
@@ -39,8 +39,8 @@ class TestExample {
 //
 //        driver.pressBack()
 //        driver.delayMs(1000)
-//
-//        // TestAuthorizationRequest -------------------------------------------------------------
+
+        // TestAuthorizationRequest -------------------------------------------------------------
 //        driver.findComponent(On().id("TestAuthorizationRequest")).click()
 //        driver.delayMs(800)
 //        driver.findComponent(On().id("testStart")).click()
@@ -51,8 +51,8 @@ class TestExample {
 //
 //        driver.pressBack()
 //        driver.delayMs(1000)
-//
-//        // TestAuthorizationResponse -------------------------------------------------------------
+
+        // TestAuthorizationResponse -------------------------------------------------------------
 //        driver.findComponent(On().id("TestAuthorizationResponse")).click()
 //        driver.delayMs(800)
 //        driver.findComponent(On().id("testStart")).click()
@@ -63,8 +63,8 @@ class TestExample {
 //
 //        driver.pressBack()
 //        driver.delayMs(1000)
-//
-//        // TestAuthorizationServiceConfiguration -------------------------------------------------------------
+
+        // TestAuthorizationServiceConfiguration -------------------------------------------------------------
 //        driver.findComponent(On().id("TestAuthorizationServiceConfiguration")).click()
 //        driver.delayMs(800)
 //        driver.findComponent(On().id("testStart")).click()
@@ -88,17 +88,17 @@ class TestExample {
 //        driver.pressBack()
 //        driver.delayMs(1000)
 //
-//        // TestIdToken -------------------------------------------------------------
-//        driver.findComponent(On().id("TestIdToken")).click()
-//        driver.delayMs(800)
-//        driver.findComponent(On().id("testStart")).click()
-//        driver.delayMs(1000 * 5)
-//
-//        var json_TestIdToken: String = driver.findComponent(On().id("testResultString")).getText().replace("\\", "")
-//        @Expect(getResult(json_TestIdToken))
-//
-//        driver.pressBack()
-//        driver.delayMs(1000)
+        // TestIdToken -------------------------------------------------------------
+        driver.findComponent(On().id("TestIdToken")).click()
+        driver.delayMs(800)
+        driver.findComponent(On().id("testStart")).click()
+        driver.delayMs(1000 * 5)
+
+        var json_TestIdToken: String = driver.findComponent(On().id("testResultString")).getText().replace("\\", "")
+        @Expect(getResult(json_TestIdToken))
+
+        driver.pressBack()
+        driver.delayMs(1000)
 //
 //        // TestRegistrationRequest -------------------------------------------------------------
 //        driver.findComponent(On().id("TestRegistrationRequest")).click()

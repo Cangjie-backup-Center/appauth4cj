@@ -150,7 +150,7 @@ public class TestAuthorizationException {
 
         testResultMap.add("test05_JsonSerialization_4", exFromJson.typeValue == 0)
         testResultMap.add("test05_JsonSerialization_5", exFromJson.code == 0)
-        testResultMap.add("test05_JsonSerialization_6", exFromJson.errorDescription == "\"Invalid discovery document\"")
+        testResultMap.add("test05_JsonSerialization_6", exFromJson.errorDescription == "Invalid discovery document")
 
         var jsonObj: JsonObject = ex.toJson()
         var exFromJsonObject: AuthorizationException = AuthorizationException.fromJson(jsonObj)
@@ -208,7 +208,7 @@ public class TestAuthorizationException {
             AuthorizationException.fromJson("")
             testResultMap.add("test09_EdgeCases_1", false)
         } catch (e: NoneValueException) {
-            testResultMap.add("test09_EdgeCases_1", false)
+            testResultMap.add("test09_EdgeCases_1", true)
         }
 
         var emptyList: ArrayList<AuthorizationException> = ArrayList<AuthorizationException>(0)

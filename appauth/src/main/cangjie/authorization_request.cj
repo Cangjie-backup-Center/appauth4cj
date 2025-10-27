@@ -520,8 +520,8 @@ public class AuthorizationRequest_Builder {
      * @return AuthorizationRequest_Builder对象
      */
     public func setCodeVerifier(codeVerifier: String): AuthorizationRequest_Builder {
+        CodeVerifierUtil.checkCodeVerifier(codeVerifier)
         if (!codeVerifier.isEmpty()) {
-        	CodeVerifierUtil.checkCodeVerifier(codeVerifier)
             mCodeVerifier = codeVerifier
             mCodeVerifierChallenge = CodeVerifierUtil.deriveCodeVerifierChallenge(codeVerifier)
             mCodeVerifierChallengeMethod = CodeVerifierUtil.getCodeVerifierChallengeMethod()
@@ -542,8 +542,8 @@ public class AuthorizationRequest_Builder {
      * @throws NoneValueException 当参数不匹配时抛出异常
      */
     public func setCodeVerifier(codeVerifier: String, codeVerifierChallenge: String, codeVerifierChallengeMethod: String): AuthorizationRequest_Builder {
+        CodeVerifierUtil.checkCodeVerifier(codeVerifier)
         if (!codeVerifier.isEmpty()) {
-            CodeVerifierUtil.checkCodeVerifier(codeVerifier)
             if (codeVerifierChallenge.isEmpty()) {
             	throw NoneValueException("code verifier challenge cannot be empty if verifier is set")
             }

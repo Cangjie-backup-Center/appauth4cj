@@ -16,7 +16,8 @@ import stdx.encoding.json.JsonObject
 import stdx.encoding.json.JsonValue
 
 public class AuthState {
-    public static let EXPIRY_TIME_TOLERANCE_MS: Int64 = 60000
+    public static let MILLIS_PER_SECOND: Int64 = 1000
+    public static let EXPIRY_TIME_TOLERANCE_MS: Int64 = 60000 // 60s，在令牌剩余时间小于60s时，视为已过期
 
     private static let KEY_CONFIG: String = "config"
     private static let KEY_REFRESH_TOKEN: String = "refreshToken"
@@ -175,11 +176,11 @@ public class AuthState {
         if (getAccessTokenExpirationTime() == -1) {
             return getAccessToken() == ""
         }
-        
+        var expirationTime = getAccessTokenExpirationTime()
         if (time != -1) {
-        	return getAccessTokenExpirationTime() <= time + EXPIRY_TIME_TOLERANCE_MS
+        	return expirationTime <= time + EXPIRY_TIME_TOLERANCE_MS
         } else {
-        	return getAccessTokenExpirationTime() <= SystemDateTime.getTime() + EXPIRY_TIME_TOLERANCE_MS
+        	return expirationTime <= SystemDateTime.getTime() + EXPIRY_TIME_TOLERANCE_MS
         }
     }
 
@@ -192,9 +193,9 @@ public class AuthState {
             return false
         }
         if (time != -1) {
-        	return getClientSecretExpirationTime() <= time
+        	return getClientSecretExpirationTime() * MILLIS_PER_SECOND <= time
         } else {
-        	return getClientSecretExpirationTime() <= SystemDateTime.getTime()
+        	return getClientSecretExpirationTime() * MILLIS_PER_SECOND <= SystemDateTime.getTime()
         }
     }
 

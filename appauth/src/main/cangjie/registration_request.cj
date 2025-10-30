@@ -13,14 +13,14 @@ import stdx.encoding.json.JsonValue
 public class RegistrationRequest {
     public static let APPLICATION_TYPE_NATIVE: String = "native"
 
-    static let PARAM_REDIRECT_URIS: String = "redirect_uris"
-    static let PARAM_RESPONSE_TYPES: String = "response_types"
-    static let PARAM_GRANT_TYPES: String = "grant_types"
-    static let PARAM_APPLICATION_TYPE: String = "application_type"
-    static let PARAM_SUBJECT_TYPE: String = "subject_type"
-    static let PARAM_JWKS_URI: String = "jwks_uri"
-    static let PARAM_JWKS: String = "jwks"
-    static let PARAM_TOKEN_ENDPOINT_AUTHENTICATION_METHOD: String = "token_endpoint_auth_method"
+    public static let PARAM_REDIRECT_URIS: String = "redirect_uris"
+    public static let PARAM_RESPONSE_TYPES: String = "response_types"
+    public static let PARAM_GRANT_TYPES: String = "grant_types"
+    public static let PARAM_APPLICATION_TYPE: String = "application_type"
+    public static let PARAM_SUBJECT_TYPE: String = "subject_type"
+    public static let PARAM_JWKS_URI: String = "jwks_uri"
+    public static let PARAM_JWKS: String = "jwks"
+    public static let PARAM_TOKEN_ENDPOINT_AUTHENTICATION_METHOD: String = "token_endpoint_auth_method"
     private static let PARAMS_ARRAY: Array<String> = [
             PARAM_REDIRECT_URIS,
             PARAM_RESPONSE_TYPES,

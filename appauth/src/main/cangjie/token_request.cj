@@ -12,24 +12,24 @@ import stdx.encoding.json.JsonObject
 import stdx.encoding.json.JsonValue
 
 public class TokenRequest {
-    static let KEY_CONFIGURATION: String = "configuration"
-    static let KEY_CLIENT_ID: String = "clientId"
-    static let KEY_NONCE: String = "nonce"
-    static let KEY_GRANT_TYPE: String = "grantType"
-    static let KEY_REDIRECT_URI: String = "redirectUri"
-    static let KEY_SCOPE: String = "scope"
-    static let KEY_AUTHORIZATION_CODE: String = "authorizationCode"
-    static let KEY_REFRESH_TOKEN: String = "refreshToken"
-    static let KEY_CODE_VERIFIER: String = "codeVerifier"
-    static let KEY_ADDITIONAL_PARAMETERS: String = "additionalParameters"
+    public static let KEY_CONFIGURATION: String = "configuration"
+    public static let KEY_CLIENT_ID: String = "clientId"
+    public static let KEY_NONCE: String = "nonce"
+    public static let KEY_GRANT_TYPE: String = "grantType"
+    public static let KEY_REDIRECT_URI: String = "redirectUri"
+    public static let KEY_SCOPE: String = "scope"
+    public static let KEY_AUTHORIZATION_CODE: String = "authorizationCode"
+    public static let KEY_REFRESH_TOKEN: String = "refreshToken"
+    public static let KEY_CODE_VERIFIER: String = "codeVerifier"
+    public static let KEY_ADDITIONAL_PARAMETERS: String = "additionalParameters"
 
     public static let PARAM_CLIENT_ID: String = "client_id"
-    static let PARAM_CODE: String = "code"
-    static let PARAM_CODE_VERIFIER: String = "code_verifier"
-    static let PARAM_GRANT_TYPE: String = "grant_type"
-    static let PARAM_REDIRECT_URI: String = "redirect_uri"
-    static let PARAM_REFRESH_TOKEN: String = "refresh_token"
-    static let PARAM_SCOPE: String = "scope"
+    public static let PARAM_CODE: String = "code"
+    public static let PARAM_CODE_VERIFIER: String = "code_verifier"
+    public static let PARAM_GRANT_TYPE: String = "grant_type"
+    public static let PARAM_REDIRECT_URI: String = "redirect_uri"
+    public static let PARAM_REFRESH_TOKEN: String = "refresh_token"
+    public static let PARAM_SCOPE: String = "scope"
     private static let PARAMS_ARRAY: Array<String> = [
             PARAM_CLIENT_ID,
             PARAM_CODE,
@@ -78,6 +78,8 @@ public class TokenRequest {
         this.refreshToken = refreshToken
         this.codeVerifier = codeVerifier
         this.additionalParameters = additionalParameters
+
+
     }
 
     /**
@@ -147,12 +149,12 @@ public class TokenRequest {
     public static func jsonDeserialize(json: JsonObject): TokenRequest {
         return TokenRequest(
                 AuthorizationServiceConfiguration.fromJson(json.get(KEY_CONFIGURATION).getOrThrow().toString()),
-                JsonUtil.getString(json, KEY_CLIENT_ID),
                 JsonUtil.getStringIfDefined(json, KEY_NONCE),
+                JsonUtil.getString(json, KEY_CLIENT_ID),
                 JsonUtil.getString(json, KEY_GRANT_TYPE),
                 JsonUtil.getUriIfDefined(json, KEY_REDIRECT_URI),
-                JsonUtil.getStringIfDefined(json, KEY_SCOPE),
                 JsonUtil.getStringIfDefined(json, KEY_AUTHORIZATION_CODE),
+                JsonUtil.getStringIfDefined(json, KEY_SCOPE),
                 JsonUtil.getStringIfDefined(json, KEY_REFRESH_TOKEN),
                 JsonUtil.getStringIfDefined(json, KEY_CODE_VERIFIER),
                 JsonUtil.getStringMap(json, KEY_ADDITIONAL_PARAMETERS))

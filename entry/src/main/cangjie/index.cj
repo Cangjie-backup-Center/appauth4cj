@@ -85,6 +85,14 @@ class EntryView {
                     .id("TestAuthorizationServiceConfiguration")
                     .onClick({evt => Router.push(url: "TestAuthorizationServiceConfiguration")})
 
+                // TestAuthorizationServiceDiscovery -------------------------------------------------------------
+                Button("TestAuthorizationServiceDiscovery")
+                    .width(100.percent)
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .id("TestAuthorizationServiceDiscovery")
+                    .onClick({evt => Router.push(url: "TestAuthorizationServiceDiscovery")})
+
                 // TestEndSession -------------------------------------------------------------
                 Button("TestEndSession")
                     .width(100.percent)

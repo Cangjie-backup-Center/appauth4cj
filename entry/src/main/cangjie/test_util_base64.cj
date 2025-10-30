@@ -12,6 +12,7 @@ import ohos.hilog.Hilog
 import appauth.*
 import stdx.encoding.base64.toBase64String
 import std.random.Random
+import stdx.encoding.base64.fromBase64String
 
 @Entry
 @Component
@@ -37,11 +38,9 @@ public class TestUtilBase64 {
         test10_formUrlDecodeUnique()
         test11_Pair()
         test12_AuthUri()
-        test13_HierarchicaUri()
+        test13_testEncode01()
         test14_testEncode02()
         test15_testEncode03()
-        test16_testEncode04()
-        test17_testEncode05()
 
         testEndfunc()
     }
@@ -146,7 +145,7 @@ public class TestUtilBase64 {
         var bParam = testB.getRequestParameters("key")
 
         testResultMap.add("test06_RequestParameters_3", bHeader.size == 0)
-        testResultMap.add("test06_RequestParameters_4", bParam.size == 1)
+        testResultMap.add("test06_RequestParameters_4", bParam.get("client_secret").getOrThrow() == "456")
 
         var testC = NoClientAuthentication.INSTANCE
         var cHeader = testC.getRequestHeaders("key")
@@ -188,8 +187,7 @@ public class TestUtilBase64 {
         testResultMap.add("test09_parseUriIfAvailable_2", uriOption.getOrThrow().getScheme() == "https")
 
         var uriOption02 = UriUtil.parseUriIfAvailable("")
-
-        testResultMap.add("test09_parseUriIfAvailable_3", uriOption02.isSome())
+        testResultMap.add("test09_parseUriIfAvailable_3", uriOption02.isNone())
     }
 
     func test10_formUrlDecodeUnique(): Unit {
@@ -226,115 +224,41 @@ public class TestUtilBase64 {
     }
 
     func test12_AuthUri(): Unit {
-        var uri = AuthUri.parse(TestValues.TEST_JSON)
+        var docString = ##"{"issuer":"http://dev-frkthfphnj7l171p.us.auth0.com/","authorization_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/authorize","token_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oauth/token","device_authorization_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oauth/device/code","userinfo_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/userinfo","mfa_challenge_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/mfa/challenge","jwks_uri":"https://dev-frkthfphnj7l171p.us.auth0.com/.well-known/jwks.json","registration_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oidc/register","revocation_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oauth/revoke","scopes_supported":["openid","profile","offline_access","name","given_name","family_name","nickname","email","email_verified","picture","created_at","identities","phone","address"],"response_types_supported":["code","token","id_token","code token","code id_token","token id_token","code token id_token"],"code_challenge_methods_supported":["S256","plain"],"response_modes_supported":["query","fragment","form_post"],"subject_types_supported":["public"],"token_endpoint_auth_methods_supported":["client_secret_basic","client_secret_post","private_key_jwt","tls_client_auth","self_signed_tls_client_auth"],"token_endpoint_auth_signing_alg_values_supported":["RS256","RS384","PS256"],"claims_supported":["aud","auth_time","created_at","email","email_verified","exp","family_name","given_name","iat","identities","iss","name","nickname","phone_number","picture","sub"],"request_uri_parameter_supported":false,"request_parameter_supported":true,"id_token_signing_alg_values_supported":["HS256","RS256","PS256"],"tls_client_certificate_bound_access_tokens":true,"request_object_signing_alg_values_supported":["RS256","RS384","PS256"],"backchannel_logout_supported":true,"backchannel_logout_session_supported":true,"end_session_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oidc/logout","backchannel_authentication_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/bc-authorize","backchannel_token_delivery_modes_supported":["poll"],"global_token_revocation_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oauth/global-token-revocation/connection/{connectionName}","global_token_revocation_endpoint_auth_methods_supported":["global-token-revocation+jwt"]}"##
+        var jsonObj = JsonValue.fromStr(docString).asObject()
+        var doc = AuthorizationServiceDiscovery(jsonObj)
+        var configuration = AuthorizationServiceConfiguration(doc)
+        var testUri: AuthUri = AuthorizationRequest_Builder(configuration, "", ResponseTypeValues.CODE, TestValues.TEST_APP_REDIRECT_URI).build().toUri()
 
-//        resultMessage = "方法:testAuthUri =====> ${uri.getScheme()}"
-//                                    resultMessage = "方法:testAuthUri =====> ${uri.getSchemeSpecificPart()}"
-//                                    resultMessage = "方法:testAuthUri =====> ${uri.getEncodedSchemeSpecificPart()}"
-//                                    resultMessage = "方法:testAuthUri =====> ${uri.getEncodedAuthority()}"
-//                                    resultMessage = "方法:testAuthUri =====> ${uri.getAuthority()}"
-//                                    resultMessage = "方法:testAuthUri =====> ${uri.getEncodedPath()}"
-//                                    resultMessage = "方法:testAuthUri =====> ${uri.getPath()}"
-//                                    resultMessage = "方法:testAuthUri =====> ${uri.getEncodedQuery()}"
-//                                    resultMessage = "方法:testAuthUri =====> ${uri.getQuery()}"
-//                                    resultMessage = "方法:testAuthUri =====> ${uri.getEncodedFragment()}"
-//                                    resultMessage = "方法:testAuthUri =====> ${uri.getFragment()}"
-//                                    resultMessage = "方法:testAuthUri =====> ${uri.toString()}"
-//
-//                                    resultMessage = "方法:testAuthUri =====> ${uri.getUserInfo()}"
-//                                    resultMessage = "方法:testAuthUri =====> ${uri.getEncodedUserInfo()}"
-//                                    resultMessage = "方法:testAuthUri =====> ${uri.getHost()}"
-//                                    resultMessage = "方法:testAuthUri =====> ${uri.getPort()}"
-//
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
+        testResultMap.add("", testUri.getScheme() == "https")
+        testResultMap.add("", testUri.getEncodedPath() == "/authorize")
+        testResultMap.add("", testUri.getPath() == "/authorize")
+        testResultMap.add("", testUri.getFragment() == "")
+        testResultMap.add("", testUri.getHost() == "dev-frkthfphnj7l171p.us.auth0.com")
+        testResultMap.add("", testUri.getPort() == -1)
     }
 
-    func test13_HierarchicaUri(): Unit {
-        var uri = AuthUri.parse(TestValues.TEST_JSON).buildUpon().build()
-
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.getScheme()}"
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.getSchemeSpecificPart()}"
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.getEncodedSchemeSpecificPart()}"
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.getEncodedAuthority()}"
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.getAuthority()}"
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.getEncodedPath()}"
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.getPath()}"
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.getEncodedQuery()}"
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.getQuery()}"
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.getEncodedFragment()}"
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.getFragment()}"
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.toString()}"
-//
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.getUserInfo()}"
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.getEncodedUserInfo()}"
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.getHost()}"
-//        resultMessage = "方法:testHierarchicaUri =====> ${uri.getPort()}"
-//
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
-//        testResultMap.add("", false)
+    func test13_testEncode01(): Unit {
+        var params = "hello & world".toArray()
+        var re = Base64Utils.encode(params)
+        var de = fromBase64String(re).getOrThrow()
+        testResultMap.add("test17_testEncode05", String.fromUtf8(de) == "hello & world")
     }
 
     func test14_testEncode02(): Unit {
-        var params=Array<UInt8>(10000, repeat:0)
-        var re=Base64Utils.encode(params)
-
-        testResultMap.add("test14_testEncode02", re == toBase64String(params))
+        var params = Array<UInt8>(10000, repeat:0)
+        var re = Base64Utils.encode(params)
+        var de = fromBase64String(re).getOrThrow()
+        testResultMap.add("test14_testEncode02", params == de)
     }
 
     func test15_testEncode03(): Unit {
-        var params="hello & world".toArray()
-        var re=Base64Utils.encode(params)
-
-        testResultMap.add("test15_testEncode03", re == toBase64String(params))
-    }
-
-    func test16_testEncode04(): Unit {
         var params=Array<UInt8>(256, repeat:0)
         for (i in 0..params.size){
             params[i]=UInt8(i)
         }
         var re=Base64Utils.encode(params)
-
-        testResultMap.add("test16_testEncode04", re == toBase64String(params))
-    }
-
-    func test17_testEncode05(): Unit {
-        var params="hello & world".toArray()
-        var re=Base64Utils.encode(Base64Utils.encode(params).toArray())
-
-        testResultMap.add("test17_testEncode05", re == toBase64String(toBase64String(params).toArray()))
+        var de = fromBase64String(re).getOrThrow()
+        testResultMap.add("test16_testEncode04", params == de)
     }
 }

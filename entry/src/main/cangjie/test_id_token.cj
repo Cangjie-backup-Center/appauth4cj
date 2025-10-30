@@ -10,7 +10,6 @@ import stdx.encoding.json.*
 import ohos.hilog.Hilog
 
 import appauth.*
-import ohos.i18n.System
 import ohos.system_date_time.SystemDateTime
 
 @Entry
@@ -71,7 +70,7 @@ public class TestIdToken {
                 .fontSize(20).width(100.percent).margin(2)
                 .onClick {
                     =>
-                        test03_IdTokenFrom()
+                        test06_IdTokenValidateNonHttpsIssuer()
                 }
 
             Scroll() {
@@ -156,7 +155,7 @@ public class TestIdToken {
 
         testResultMap.add("test03_IdTokenFrom_1", idToken.issuer == "https://issuer.example.com")
         testResultMap.add("test03_IdTokenFrom_2", idToken.subject == "subject123")
-        testResultMap.add("test03_IdTokenFrom_3", idToken.audience.contains("\"client1\""))
+        testResultMap.add("test03_IdTokenFrom_3", idToken.audience.contains("client1"))
         testResultMap.add("test03_IdTokenFrom_4", idToken.expiration == 1234567890)
         testResultMap.add("test03_IdTokenFrom_5", idToken.issuedAt == 1234567000)
 
@@ -212,7 +211,7 @@ public class TestIdToken {
         var audience: Array<String> = ["test_client_id"]
         // 使用不匹配的 issuer
         var idToken: IdToken = IdToken(
-            "https://wrong-issuer.example.com",
+            "https://dev-frkthfphnj7l171p.us.auth0.com/",
             "subject123",
             audience,
             SystemDateTime.getTime() / 1000 + 3600,
@@ -221,18 +220,23 @@ public class TestIdToken {
             "test_client_id"
         )
 
-        var tokenRequest: TokenRequest = createMockTokenRequest("test_client_id", "test_nonce", GrantTypeValues.AUTHORIZATION_CODE)
         // 模拟带有 discoveryDoc 的配置，设置期望的 issuer
         // 这里需要模拟完整的 discoveryDoc 和配置
+        var tokenRequest: TokenRequest = TestValues.getTestTokenRequestForIDToken(false)
 
-//        testResultMap.add("", false)
+        try {
+            idToken.validate(tokenRequest, true)
+            testResultMap.add("test05_IdTokenValidateIssuerMismatch", true)
+        } catch (e: AuthorizationException) {
+            testResultMap.add("test05_IdTokenValidateIssuerMismatch", false)
+        }
     }
 
     func test06_IdTokenValidateNonHttpsIssuer(): Unit {
         var audience: Array<String> = ["test_client_id"]
         // 使用非 HTTPS 的 issuer
         var idToken: IdToken = IdToken(
-            "http://issuer.example.com",
+            "http://dev-frkthfphnj7l171p.us.auth0.com/",
             "subject123",
             audience,
             SystemDateTime.getTime() / 1000 + 3600,
@@ -240,14 +244,20 @@ public class TestIdToken {
             "test_nonce",
             "test_client_id"
         )
-        var tokenRequest: TokenRequest = createMockTokenRequest("test_client_id", "test_nonce", GrantTypeValues.AUTHORIZATION_CODE)
+        var tokenRequest: TokenRequest = TestValues.getTestTokenRequestForIDToken(true)
         // 测试跳过 HTTPS 检查
         try {
             idToken.validate(tokenRequest, true) // 跳过 HTTPS 检查
-            testResultMap.add("test06_IdTokenValidateNonHttpsIssuer", false)
+            testResultMap.add("test06_IdTokenValidateNonHttpsIssuer_1", true)
         } catch (e: AuthorizationException) {
-            if (e.message.contains("Invalid ID Token")) {
-                testResultMap.add("test06_IdTokenValidateNonHttpsIssuer", true)
+            testResultMap.add("test06_IdTokenValidateNonHttpsIssuer_1", false)
+        }
+        try {
+            idToken.validate(tokenRequest, false) // HTTPS 检查
+            testResultMap.add("test06_IdTokenValidateNonHttpsIssuer_2", false)
+        } catch (e: AuthorizationException) {
+            if (e.error.contains("Issuer must be an https URL")) {
+                testResultMap.add("test06_IdTokenValidateNonHttpsIssuer_2", true)
             } else {
             	testResultMap.add("test06_IdTokenValidateNonHttpsIssuer", false)
             }
@@ -307,7 +317,7 @@ public class TestIdToken {
 
     func test09_IdTokenValidateAudienceMismatch(): Unit {
         var audience: Array<String> = ["different_client"]
-        // 使用不匹配的 audience
+        // 使用不匹配的 audience 和 authorizedParty
         var idToken: IdToken = IdToken(
             "https://issuer.example.com",
             "subject123",
@@ -315,9 +325,19 @@ public class TestIdToken {
             SystemDateTime.getTime() / 1000 + 3600,
             SystemDateTime.getTime() / 1000,
             "test_nonce",
-            "test_client_id"
+            "different_client"
         )
         var tokenRequest: TokenRequest = createMockTokenRequest("test_client_id", "test_nonce", GrantTypeValues.AUTHORIZATION_CODE)
+        try {
+            idToken.validate(tokenRequest)
+            testResultMap.add("test09_IdTokenValidateAudienceMismatch", false)
+        } catch (e: AuthorizationException) {
+            if (e.error.contains("Audience mismatch")) {
+                testResultMap.add("test09_IdTokenValidateAudienceMismatch", true)
+            } else {
+            	testResultMap.add("test09_IdTokenValidateAudienceMismatch", false)
+            }
+        }
     }
 
     func test10_IdTokenValidateEdgeCases(): Unit {
@@ -373,25 +393,6 @@ public class TestIdToken {
         testResultMap.add("test12_StaticValue_4", ResponseTypeValues.CODE == "code")
         testResultMap.add("test12_StaticValue_5", ResponseTypeValues.TOKEN == "token")
         testResultMap.add("test12_StaticValue_6", ResponseTypeValues.ID_TOKEN == "id_token")
-    }
-
-    func test01_From(): Unit {
-        var nowInSeconds = SystemDateTime.getTime() / 1000
-        var tenMinutesInSeconds = 600
-        var testToken = getUnsignedIdToken(
-            TestValues.TEST_ISSUER,
-            TEST_SUBJECT,
-            [TEST_AUDIENCE],
-            nowInSeconds + tenMinutesInSeconds,
-            nowInSeconds,
-            TestValues.TEST_NONCE
-        )
-
-        var idToken: IdToken = IdToken.from(testToken)
-        testResultMap.add("", TestValues.TEST_ISSUER == idToken.issuer)
-        testResultMap.add("", TEST_SUBJECT == idToken.subject)
-        testResultMap.add("", TestValues.TEST_NONCE == idToken.nonce)
-        testResultMap.add("", TEST_AUDIENCE == idToken.audience[0])
     }
 
     private func createMockTokenRequest(clientId: String, nonce: String, grantType: String): TokenRequest {

@@ -24,11 +24,7 @@ public class JsonUtil {
      * @param value 要放入的Int64值
      */
     public static func put(json: JsonObject, field: String, value: Int64): Unit {
-        try {
-            json.put(field, JsonInt(value))
-        } catch (ex: JsonException) {
-            throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
-        }
+        json.put(field, JsonInt(value))
     }
 
     /**
@@ -39,11 +35,7 @@ public class JsonUtil {
      * @param value 要放入的String值
      */
     public static func put(json: JsonObject, field: String, value: String): Unit {
-        try {
-            json.put(field, JsonString(value))
-        } catch (ex: JsonException) {
-            throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
-        }
+        json.put(field, JsonString(value))
     }
 
     /**
@@ -54,11 +46,7 @@ public class JsonUtil {
      * @param value 要放入的JsonValue
      */
     public static func put(json: JsonObject, field: String, value: JsonValue): Unit {
-        try {
-            json.put(field, value)
-        } catch (ex: JsonException) {
-            throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
-        }
+        json.put(field, value)
     }
 
     /**
@@ -69,11 +57,7 @@ public class JsonUtil {
      * @param value 要放入的JsonObject
      */
     public static func put(json: JsonObject, field: String, value: JsonObject): Unit {
-        try {
-            json.put(field, value)
-        } catch (ex: JsonException) {
-            throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
-        }
+        json.put(field, value)
     }
 
     /**
@@ -85,11 +69,7 @@ public class JsonUtil {
      */
     public static func putIfNotNull(json: JsonObject, field: String, value: ?Int64): Unit {
         if (let Some(v) <- value) {
-        	try {
-                json.put(field, JsonInt(v))
-            } catch (ex: JsonException) {
-                throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
-            }
+        	json.put(field, JsonInt(v))
         }
     }
 
@@ -105,11 +85,7 @@ public class JsonUtil {
             return
         }
         if (let Some(v) <- value) {
-            	try {
-                    json.put(field, JsonString(value.getOrThrow().toString()))
-                } catch (ex: JsonException) {
-                    throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
-                }
+            json.put(field, JsonString(v.toString()))
         }
     }
 
@@ -125,6 +101,9 @@ public class JsonUtil {
             return
         }
         if (let Some(v) <- value) {
+            if (v.toString().isEmpty()) {
+            	return
+            }
             try {
                 var val = v.toString()
                 if (!val.startsWith("\"")) {
@@ -149,11 +128,7 @@ public class JsonUtil {
      */
     public static func putIfNotNull(json: JsonObject, field: String, value: ?JsonObject): Unit {
         if (let Some(v) <- value) {
-            try {
-                json.put(field, v)
-            } catch (ex: JsonException) {
-                throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
-            }
+            json.put(field, v)
         }
     }
 
@@ -359,7 +334,7 @@ public class JsonUtil {
         var arrayList: ArrayList<String> = ArrayList<String>()
         var tmpArray = jsonArray.getItems()
         for (item in tmpArray) {
-        	arrayList.add(item.asString().toString())
+        	arrayList.add(item.asString().getValue())
         }
         return arrayList
     }
@@ -372,7 +347,8 @@ public class JsonUtil {
      */
     public static func toMap(json: JsonObject): HashMap<String, String> {
         var hashMap: HashMap<String, String> = HashMap<String, String>()
-        var mapKeys = hashMap.keys()
+        var fields = json.getFields()
+        var mapKeys = fields.keys()
         for (key in mapKeys) {
         	var mapValue: JsonValue = json.get(key).getOrThrow()
             try {
@@ -384,7 +360,10 @@ public class JsonUtil {
                     var objValue = mapValue.asObject()
                     var value = toMap(objValue)
                     hashMap.add(key, value.toString())
-                } catch (ex: JsonException) {}
+                } catch (ex: JsonException) {
+                    var strValue = mapValue.asString().getValue()
+                    hashMap.add(key, strValue)
+                }
             }
         }
         return hashMap
@@ -409,7 +388,10 @@ public class JsonUtil {
                     var objValue = item.asObject()
                     var value = toMap(objValue)
                     arrayList.add(value.toString())
-                } catch (ex: JsonException) {}
+                } catch (ex: JsonException) {
+                    var strValue = item.asString().getValue()
+                    arrayList.add(strValue)
+                }
             }
         }
         return arrayList
@@ -490,8 +472,11 @@ public class JsonUtil {
         return field.defaultValue
     }
 
-    public static func get<T>(json: JsonObject, field: ListField<T>): Array<T> {
-        return field.defaultValue.toArray()
+    public static func get<T>(json: JsonObject, field: ListField<T>): ArrayList<T> {
+        if (!json.containsKey(field.key)) {
+            return field.defaultValue
+        }
+        return field.convert(json.get(field.key)())
     }
 }
 
@@ -535,7 +520,7 @@ class StringField <: Field<String> {
     }
 
     public override func convert(value: JsonValue): String {
-        return value.asString().toString()
+        return value.asString().getValue()
     }
 }
 
@@ -561,8 +546,8 @@ public open class ListField<T> {
         this.defaultValue = defaultValue
     }
 
-    public open func convert(value: JsonValue): T {
-        return defaultValue[0]
+    public open func convert(value: JsonValue): ArrayList<T> {
+        return defaultValue
     }
 }
 
@@ -576,7 +561,12 @@ class StringListField <: ListField<String> {
     	super(key, ArrayList<String>())
     }
 
-    public override func convert(value: JsonValue): String {
-        return value.asString().toString()
+    public override func convert(value: JsonValue): ArrayList<String> {
+        var array = value.asArray().getItems()
+        var resultArray = ArrayList<String>()
+        for (item in array) {
+        	resultArray.add(item.asString().getValue())
+        }
+        return resultArray
     }
 }

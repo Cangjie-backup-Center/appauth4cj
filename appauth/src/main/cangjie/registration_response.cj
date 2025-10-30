@@ -11,6 +11,8 @@ import stdx.encoding.json.JsonObject
 import ohos.system_date_time.SystemDateTime
 
 public class RegistrationResponse {
+    public static let MILLIS_PER_SECOND: Int64 = 1000
+
     static let PARAM_CLIENT_ID: String = "client_id"
     static let PARAM_CLIENT_SECRET: String = "client_secret"
     static let PARAM_CLIENT_SECRET_EXPIRES_AT: String = "client_secret_expires_at"
@@ -123,7 +125,7 @@ public class RegistrationResponse {
     	if (clientSecretExpiresAt < 0) {
     		return false
     	}
-        if (SystemDateTime.getTime() > clientSecretExpiresAt) {
+        if (SystemDateTime.getTime() > (clientSecretExpiresAt * MILLIS_PER_SECOND)) {
         	return false
         }
         return true

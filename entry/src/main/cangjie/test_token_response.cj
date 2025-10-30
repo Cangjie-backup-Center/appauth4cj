@@ -171,14 +171,17 @@ public class TestTokenResponse {
         }
         // 测试setScope和setScopes方法
         builder.setScope("openid profile email")
-        builder.setScopes(["openid", "profile", "email"])
         // 测试setAccessTokenExpirationTime方法
         builder.setAccessTokenExpirationTime(1234567890)
         // 测试setAccessTokenExpiresIn方法
         var currentTime: Int64 = SystemDateTime.getTime()
         builder.setAccessTokenExpiresIn(3600) // 1小时后过期
+        builder.setAccessTokenExpirationTime(60)
 
-        // 注意：这个测试可能需要更复杂的验证，因为涉及系统时间
+        var result = builder.build().jsonSerialize()
+
+        testResultMap.add("test02_TokenResponseBuilderSetMethods_4", result.get(TokenResponse.KEY_EXPIRES_AT).getOrThrow().asInt().getValue() == 60)
+        testResultMap.add("test02_TokenResponseBuilderSetMethods_5", result.get(TokenResponse.KEY_SCOPE).getOrThrow().asString().getValue() == "openid profile email")
     }
 
     func test03_TokenResponseJsonSerialization(): Unit {
@@ -201,12 +204,12 @@ public class TestTokenResponse {
             .setAccessTokenExpirationTime(123)
             .build()
         var json: JsonObject = tokenResponse.jsonSerialize()
-        testResultMap.add("test03_TokenResponseJsonSerialization_1", json.get("token_type").getOrThrow().toString() == "Bearer")
-        testResultMap.add("test03_TokenResponseJsonSerialization_2", json.get("access_token").getOrThrow().toString() == "test_access_token")
+        testResultMap.add("test03_TokenResponseJsonSerialization_1", json.get("token_type").getOrThrow().asString().getValue() == "Bearer")
+        testResultMap.add("test03_TokenResponseJsonSerialization_2", json.get("access_token").getOrThrow().asString().getValue() == "test_access_token")
         testResultMap.add("test03_TokenResponseJsonSerialization_3", json.get("expires_at").getOrThrow().asInt().getValue() == 123)
-        testResultMap.add("test03_TokenResponseJsonSerialization_4", json.get("id_token").getOrThrow().toString() == "test_id_token")
-        testResultMap.add("test03_TokenResponseJsonSerialization_5", json.get("refresh_token").getOrThrow().toString() == "test_refresh_token")
-        testResultMap.add("test03_TokenResponseJsonSerialization_6", json.get("scope").getOrThrow().toString() == "openid profile")
+        testResultMap.add("test03_TokenResponseJsonSerialization_4", json.get("id_token").getOrThrow().asString().getValue() == "test_id_token")
+        testResultMap.add("test03_TokenResponseJsonSerialization_5", json.get("refresh_token").getOrThrow().asString().getValue() == "test_refresh_token")
+        testResultMap.add("test03_TokenResponseJsonSerialization_6", json.get("scope").getOrThrow().asString().getValue() == "openid profile")
 
         var jsonStr: String = tokenResponse.jsonSerializeString()
 
@@ -287,7 +290,7 @@ public class TestTokenResponse {
         testResultMap.add("test05_TokenResponseBuilderBuild_3", tokenResponse.accessTokenExpirationTime == 1234567890)
         testResultMap.add("test05_TokenResponseBuilderBuild_4", tokenResponse.idToken == "test_id_token")
         testResultMap.add("test05_TokenResponseBuilderBuild_5", tokenResponse.refreshToken == "test_refresh_token")
-        testResultMap.add("test05_TokenResponseBuilderBuild_6", tokenResponse.scope == "email openid profile")
+        testResultMap.add("test05_TokenResponseBuilderBuild_6", tokenResponse.scope == "openid profile email")
         testResultMap.add("test05_TokenResponseBuilderBuild_7", tokenResponse.additionalParameters.get("custom_param").getOrThrow() == "custom_value")
         testResultMap.add("test05_TokenResponseBuilderBuild_8", tokenResponse.request.clientId == request.clientId)
     }

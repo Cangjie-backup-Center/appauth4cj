@@ -16,7 +16,7 @@ public class EndSessionResponse <: AuthorizationManagementResponse {
 
     public var request: EndSessionRequest
 
-    var state: String
+    public var state: String
 
     public init(request: EndSessionRequest, state: String) {
         this.request = request
@@ -59,6 +59,7 @@ public class EndSessionResponse_Builder {
     }
 
     public func fromUri(uri: AuthUri): EndSessionResponse_Builder {
+        setState(uri.getQueryParameter(EndSessionResponse.KEY_STATE))
         return this
     }
 

@@ -27,6 +27,8 @@ public class AuthorizationResponse <: AuthorizationManagementResponse {
     public static let KEY_ID_TOKEN: String = "id_token"
     public static let KEY_SCOPE: String = "scope"
 
+    public static let MILLIS_PER_SECOND: Int64 = 1000
+
     private static let ARRAY_PARAMS: Array<String> = [
         KEY_REQUEST,
         KEY_ADDITIONAL_PARAMETERS,
@@ -81,7 +83,7 @@ public class AuthorizationResponse <: AuthorizationManagementResponse {
     	if (accessTokenExpirationTime < 0) {
     		return false
     	}
-        if (SystemDateTime.getTime() > accessTokenExpirationTime) {
+        if (SystemDateTime.getTime() > (accessTokenExpirationTime * MILLIS_PER_SECOND)) {
         	return false
         }
         return true
@@ -279,13 +281,13 @@ public class AuthorizationResponse_Builder {
     }
 
     /**
-     * 设置访问令牌过期时间
-     * @param expirationTime 过期时间, 单位毫秒
+     * 设置访问令牌过期时间，相对于当前系统时间
+     * @param expirationTime 过期时间, 单位秒
      * @return AuthorizationResponse_Builder对象
      */
     public func setAccessTokenExpiresIn(expirationTime: Int64, testTime!: Int64 = 0): AuthorizationResponse_Builder {
         if (testTime == 0) {
-        	mAccessTokenExpirationTime = expirationTime + SystemDateTime.getTime()
+        	mAccessTokenExpirationTime = expirationTime * AuthorizationResponse.MILLIS_PER_SECOND + SystemDateTime.getTime()
         } else {
         	mAccessTokenExpirationTime = expirationTime + testTime
         }
@@ -293,7 +295,7 @@ public class AuthorizationResponse_Builder {
     }
 
     /**
-     * 设置访问令牌过期时间
+     * 设置访问令牌过期时间，具体的时间戳
      * @param expirationTime 过期时间
      * @return AuthorizationResponse_Builder对象
      */

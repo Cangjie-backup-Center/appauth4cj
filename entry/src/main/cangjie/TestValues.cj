@@ -1,29 +1,9 @@
 
 package ohos_app_cangjie_entry
-import appauth.AuthorizationServiceDiscovery
-import stdx.encoding.json.JsonObject
-import stdx.encoding.json.JsonArray
-import appauth.AuthorizationServiceConfiguration
 import stdx.encoding.json.*
 import ohos.hilog.Hilog
-import appauth.UriUtil
-import appauth.AuthUri
-import appauth.AuthorizationRequest_Builder
-import appauth.AuthorizationRequest_Scope
-import appauth.ResponseTypeValues
-import appauth.AuthorizationRequest
-import appauth.AuthorizationResponse
-import appauth.AuthorizationResponse_Builder
-import appauth.TokenResponse_Builder
-import appauth.TokenResponse
-import appauth.RegistrationResponse_Builder
-import appauth.RegistrationResponse
-import appauth.RegistrationRequest_Builder
-import appauth.RegistrationRequest
-import std.collection.ArrayList
-import appauth.TokenRequest_Builder
-import appauth.GrantTypeValues
-import appauth.TokenRequest
+import appauth.*
+import std.collection.*
 
 public class TestValues {
 
@@ -183,13 +163,13 @@ public class TestValues {
                 .setCodeVerifier(TEST_CODE_VERIFIER)
     }
 
-//
-//    public static func getTestEndSessionRequestBuilder(): EndSessionRequest.Builder {
-//        return new EndSessionRequest.Builder(getTestServiceConfig())
-//            .setIdTokenHint(TEST_ID_TOKEN)
-//            .setPostLogoutRedirectUri(TEST_APP_REDIRECT_URI)
-//    }
-//
+
+    public static func getTestEndSessionRequestBuilder(): EndSessionRequest_Builder {
+        return EndSessionRequest_Builder(getTestServiceConfig())
+            .setIdTokenHint(TEST_ID_TOKEN)
+            .setPostLogoutRedirectUri(TEST_APP_REDIRECT_URI)
+    }
+
     public static func getTestAuthRequest(): AuthorizationRequest {
         return getTestAuthRequestBuilder()
 //            .setNonce("nonce")
@@ -201,7 +181,7 @@ public class TestValues {
 //            .build()
 //    }
 //
-public static func getTestAuthResponseBuilder(): AuthorizationResponse_Builder {
+    public static func getTestAuthResponseBuilder(): AuthorizationResponse_Builder {
         let req = getTestAuthRequest()
         return AuthorizationResponse_Builder(req)
                 .setState(req.state)
@@ -259,13 +239,29 @@ public static func getTestAuthResponseBuilder(): AuthorizationResponse_Builder {
                 .setClientSecretExpiresAt(TEST_CLIENT_SECRET_EXPIRES_AT)
                 .build()
     }
-        public static func getTestIdTokenWithNonce(nonce: String): String {
-//        return IdTokenTest.getUnsignedIdToken(
-//            TEST_ISSUER,
-//            TEST_SUBJECT,
-//            TEST_CLIENT_ID,
-//            nonce
-//        )
-            return ""
+
+    public static func getTestTokenRequestForIDToken(useHttp: Bool): TokenRequest {
+        var docString1 = ##"{"issuer":"http://dev-frkthfphnj7l171p.us.auth0.com/","authorization_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/authorize","token_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oauth/token","device_authorization_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oauth/device/code","userinfo_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/userinfo","mfa_challenge_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/mfa/challenge","jwks_uri":"https://dev-frkthfphnj7l171p.us.auth0.com/.well-known/jwks.json","registration_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oidc/register","revocation_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oauth/revoke","scopes_supported":["openid","profile","offline_access","name","given_name","family_name","nickname","email","email_verified","picture","created_at","identities","phone","address"],"response_types_supported":["code","token","id_token","code token","code id_token","token id_token","code token id_token"],"code_challenge_methods_supported":["S256","plain"],"response_modes_supported":["query","fragment","form_post"],"subject_types_supported":["public"],"token_endpoint_auth_methods_supported":["client_secret_basic","client_secret_post","private_key_jwt","tls_client_auth","self_signed_tls_client_auth"],"token_endpoint_auth_signing_alg_values_supported":["RS256","RS384","PS256"],"claims_supported":["aud","auth_time","created_at","email","email_verified","exp","family_name","given_name","iat","identities","iss","name","nickname","phone_number","picture","sub"],"request_uri_parameter_supported":false,"request_parameter_supported":true,"id_token_signing_alg_values_supported":["HS256","RS256","PS256"],"tls_client_certificate_bound_access_tokens":true,"request_object_signing_alg_values_supported":["RS256","RS384","PS256"],"backchannel_logout_supported":true,"backchannel_logout_session_supported":true,"end_session_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oidc/logout","backchannel_authentication_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/bc-authorize","backchannel_token_delivery_modes_supported":["poll"],"global_token_revocation_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oauth/global-token-revocation/connection/{connectionName}","global_token_revocation_endpoint_auth_methods_supported":["global-token-revocation+jwt"]}"##
+        var docString2 = ##"{"issuer":"https://dev-frkthfphnj7l171p.us.auth0.com/","authorization_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/authorize","token_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oauth/token","device_authorization_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oauth/device/code","userinfo_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/userinfo","mfa_challenge_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/mfa/challenge","jwks_uri":"https://dev-frkthfphnj7l171p.us.auth0.com/.well-known/jwks.json","registration_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oidc/register","revocation_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oauth/revoke","scopes_supported":["openid","profile","offline_access","name","given_name","family_name","nickname","email","email_verified","picture","created_at","identities","phone","address"],"response_types_supported":["code","token","id_token","code token","code id_token","token id_token","code token id_token"],"code_challenge_methods_supported":["S256","plain"],"response_modes_supported":["query","fragment","form_post"],"subject_types_supported":["public"],"token_endpoint_auth_methods_supported":["client_secret_basic","client_secret_post","private_key_jwt","tls_client_auth","self_signed_tls_client_auth"],"token_endpoint_auth_signing_alg_values_supported":["RS256","RS384","PS256"],"claims_supported":["aud","auth_time","created_at","email","email_verified","exp","family_name","given_name","iat","identities","iss","name","nickname","phone_number","picture","sub"],"request_uri_parameter_supported":false,"request_parameter_supported":true,"id_token_signing_alg_values_supported":["HS256","RS256","PS256"],"tls_client_certificate_bound_access_tokens":true,"request_object_signing_alg_values_supported":["RS256","RS384","PS256"],"backchannel_logout_supported":true,"backchannel_logout_session_supported":true,"end_session_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oidc/logout","backchannel_authentication_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/bc-authorize","backchannel_token_delivery_modes_supported":["poll"],"global_token_revocation_endpoint":"https://dev-frkthfphnj7l171p.us.auth0.com/oauth/global-token-revocation/connection/{connectionName}","global_token_revocation_endpoint_auth_methods_supported":["global-token-revocation+jwt"]}"##
+        var docString = ""
+        if (useHttp) {
+        	docString = docString1
+        } else {
+        	docString = docString2
         }
+        var jsonObj = JsonValue.fromStr(docString).asObject()
+        var doc = AuthorizationServiceDiscovery(jsonObj)
+        var configuration = AuthorizationServiceConfiguration(doc)
+        var additionalParameters: HashMap<String, String> = HashMap<String, String>()
+        var builderAuthCode: TokenRequest_Builder = TokenRequest_Builder(configuration, "test_client_id")
+        builderAuthCode.setGrantType(GrantTypeValues.AUTHORIZATION_CODE)
+            .setAuthorizationCode("123")
+            .setRedirectUri(Uri_Builder().setScheme("123").decodedAuthority("222").build())
+            .setScope("123")
+            .setRefreshToken("111")
+            .setCodeVerifier("test_code_verifier11111_11111_11111_11111_11111_11111")
+            .setAdditionalParameters(additionalParameters)
+            .setNonce("test_nonce")
+        return builderAuthCode.build()
+    }
 }

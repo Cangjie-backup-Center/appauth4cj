@@ -179,12 +179,12 @@ public class IdToken {
         }
 
         var nowInSeconds = SystemDateTime.getTime() / MILLIS_PER_SECOND
-        if (nowInSeconds > expiration) { // 单位是毫秒
+        if (nowInSeconds > expiration) { // 时间戳
         	throw AuthorizationException.fromTemplate(AuthorizationException.GENERAL_ERRORS_ID_TOKEN_VALIDATION_ERROR,
                     "ID Token expired")
         }
         
-        if (abs(nowInSeconds - issuedAt) > TEN_MINUTES_IN_SECONDS) {
+        if (abs(nowInSeconds - issuedAt) > TEN_MINUTES_IN_SECONDS) { // 单位秒
         	throw AuthorizationException.fromTemplate(AuthorizationException.GENERAL_ERRORS_ID_TOKEN_VALIDATION_ERROR,
                     "Issued at time is more than 10 minutes before or after the current time")
         }

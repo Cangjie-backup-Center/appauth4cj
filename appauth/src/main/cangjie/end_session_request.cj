@@ -32,7 +32,7 @@ public class EndSessionRequest<: AuthorizationManagementRequest {
 
     var state: String
 
-    public var uiLocales: String
+    var uiLocales: String
 
     var additionalParameters: Map<String, String>
 
@@ -49,7 +49,7 @@ public class EndSessionRequest<: AuthorizationManagementRequest {
         return state
     }
 
-    public func gePostLogoutRedirectUri(): ?AuthUri {
+    public func getPostLogoutRedirectUri(): ?AuthUri {
         return postLogoutRedirectUri
     }
 
@@ -61,12 +61,13 @@ public class EndSessionRequest<: AuthorizationManagementRequest {
         return AsciiStringListUtil.stringToSet(uiLocales)
     }
 
-    public func geAdditionalParameters(): Map<String, String> {
+    public func getAdditionalParameters(): Map<String, String> {
         return additionalParameters
     }
 
     public func toUri(): AuthUri {
-        var uriBuilder =  Uri_Builder()
+        var uriBuilder = configuration.endSessionEndpoint.getOrThrow().buildUpon()
+
         UriUtil.appendQueryParameterIfNotNull(uriBuilder, PARAM_ID_TOKEN_HINT, idTokenHint)
         UriUtil.appendQueryParameterIfNotNull(uriBuilder, PARAM_STATE, state);
         UriUtil.appendQueryParameterIfNotNull(uriBuilder, PARAM_UI_LOCALES, uiLocales);

@@ -61,7 +61,7 @@ public class TestTokenRequest {
                 .fontSize(20).width(100.percent).margin(2)
                 .onClick {
                     =>
-
+                        test03_TokenRequestBuilderBuild()
                 }
 
             Scroll() {
@@ -77,16 +77,14 @@ public class TestTokenRequest {
         // 测试clientId为空的情况
         try {
             var builderEmptyClient: TokenRequest_Builder = TokenRequest_Builder(config, "")
-            testResultMap.add("", false)
+            testResultMap.add("test01_TokenRequestBuilderCreation", false)
         } catch (e: NoneValueException) {
             if (e.message.contains("clientId cannot be empty")) {
-                testResultMap.add("", true)
+                testResultMap.add("test01_TokenRequestBuilderCreation", true)
             } else {
-            	testResultMap.add("", false)
+            	testResultMap.add("test01_TokenRequestBuilderCreation", false)
             }
         }
-
-        testResultMap.add("", false)
     }
 
     func test02_TokenRequestBuilderSetMethods(): Unit {
@@ -147,7 +145,6 @@ public class TestTokenRequest {
         }
 
         // 测试setScope和setScopes方法
-        builder.setScope("openid profile email")
         builder.setScopes(["openid", "profile", "email"])
         // 测试setNonce方法
         builder.setNonce("test_nonce")
@@ -160,6 +157,14 @@ public class TestTokenRequest {
         var additionalParams: Map<String, String> = HashMap<String, String>()
         additionalParams.add("custom_param", "custom_value")
         builder.setAdditionalParameters(additionalParams)
+
+        var result = (builder.build().getRequestParameters() as HashMap<String, String>).getOrThrow()
+
+        testResultMap.add("test02_TokenRequestBuilderSetMethods_5", result.get(TokenRequest.PARAM_GRANT_TYPE).getOrThrow() == "authorization_code")
+        testResultMap.add("test02_TokenRequestBuilderSetMethods_6", result.get(TokenRequest.PARAM_CODE).getOrThrow() == "test_auth_code")
+        testResultMap.add("test02_TokenRequestBuilderSetMethods_7", result.get(TokenRequest.PARAM_REFRESH_TOKEN).getOrThrow() == "test_refresh_token")
+        testResultMap.add("test02_TokenRequestBuilderSetMethods_8", result.get(TokenRequest.PARAM_CODE_VERIFIER).getOrThrow() == "test_code_verifier11111_11111_11111_11111_11111_11111")
+        testResultMap.add("test02_TokenRequestBuilderSetMethods_9", result.get(TokenRequest.PARAM_SCOPE).getOrThrow() == "openid profile email")
     }
 
     func test03_TokenRequestBuilderBuild(): Unit {
@@ -212,7 +217,7 @@ public class TestTokenRequest {
             builderMissingRefresh.build()
             testResultMap.add("test03_TokenRequestBuilderBuild_7", false)
         } catch (e: NoneValueException) {
-            if (e.message.contains("authorization code must be specified")) {
+            if (e.message.contains("refresh token must be specified")) {
                 testResultMap.add("test03_TokenRequestBuilderBuild_7", true)
             } else {
             	testResultMap.add("test03_TokenRequestBuilderBuild_7", false)
@@ -314,7 +319,7 @@ public class TestTokenRequest {
         var params: Map<String, String> = tokenRequest.getRequestParameters()
 
         testResultMap.add("test05_TokenRequestGetRequestParameters_1", params.get("grant_type").getOrThrow() == "authorization_code")
-        testResultMap.add("test05_TokenRequestGetRequestParameters_2", params.get("redirect_uri").getOrThrow() == "https://example.com?#")
+        testResultMap.add("test05_TokenRequestGetRequestParameters_2", params.get("redirect_uri").getOrThrow() == "https://example.com")
         testResultMap.add("test05_TokenRequestGetRequestParameters_3", params.get("code").getOrThrow() == "test_auth_code")
         testResultMap.add("test05_TokenRequestGetRequestParameters_4", params.get("refresh_token").getOrThrow() == "test_refresh_token")
         testResultMap.add("test05_TokenRequestGetRequestParameters_5", params.get("code_verifier").getOrThrow() == "test_code_verifier11111_11111_11111_11111_11111_11111")
@@ -349,14 +354,14 @@ public class TestTokenRequest {
             .setAuthorizationCode("test_auth_code")
             .setRedirectUri(Uri_Builder().setScheme("https").decodedAuthority("example.com").build())
             .setScope("openid profile")
-            .setClientId("test_nonce")
+            .setNonce("test_nonce")
             .setRefreshToken("test_refresh_token")
             .setCodeVerifier("test_code_verifier11111_11111_11111_11111_11111_11111")
             .setAdditionalParameters(additionalParams)
         var tokenRequest: TokenRequest = builderAuthCode.build()
         var json: JsonObject = tokenRequest.jsonSerialize()
 
-        testResultMap.add("test06_TokenRequestJsonSerialization_1", json.get("clientId").getOrThrow().toString() == "\"test_nonce\"")
+        testResultMap.add("test06_TokenRequestJsonSerialization_1", json.get("clientId").getOrThrow().toString() == "\"test_client_id\"")
         testResultMap.add("test06_TokenRequestJsonSerialization_2", json.get("grantType").getOrThrow().toString() == "\"authorization_code\"")
         testResultMap.add("test06_TokenRequestJsonSerialization_3", json.get("scope").getOrThrow().toString() == "\"openid profile\"")
         testResultMap.add("test06_TokenRequestJsonSerialization_4", json.get("authorizationCode").getOrThrow().toString() == "\"test_auth_code\"")
@@ -364,7 +369,6 @@ public class TestTokenRequest {
         testResultMap.add("test06_TokenRequestJsonSerialization_6", json.get("codeVerifier").getOrThrow().toString() == "\"test_code_verifier11111_11111_11111_11111_11111_11111\"")
 
         var jsonStr: String = tokenRequest.jsonSerializeString()
-
         testResultMap.add("test06_TokenRequestJsonSerialization_7", jsonStr.contains("\"clientId\":\"test_client_id\""))
         testResultMap.add("test06_TokenRequestJsonSerialization_8", jsonStr.contains("\"grantType\":\"authorization_code\""))
 

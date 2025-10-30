@@ -264,11 +264,12 @@ public class TestAuthorizationRequest {
 
     func test11_CodeVerifier_disabled(): Unit {
         AuthorizationRequestTestInit()
-        var request: AuthorizationRequest = mRequestBuilder.setCodeVerifier("").build()
-
-        testResultMap.add("test11_CodeVerifier_disabled_1", request.codeVerifier.isEmpty())
-        testResultMap.add("test11_CodeVerifier_disabled_2", request.codeVerifierChallenge.isEmpty())
-        testResultMap.add("test11_CodeVerifier_disabled_3", request.codeVerifierChallengeMethod.isEmpty())
+        try {
+            var request: AuthorizationRequest = mRequestBuilder.setCodeVerifier("").build()
+            testResultMap.add("test11_CodeVerifier_disabled", false)
+        } catch (e: IllegalArgumentException) {
+            testResultMap.add("test11_CodeVerifier_disabled", true)
+        }
     }
 
     func test12_CodeVerifier_customized(): Unit {

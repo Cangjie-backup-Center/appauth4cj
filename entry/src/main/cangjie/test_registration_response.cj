@@ -97,7 +97,7 @@ public class TestRegistrationResponse {
         testResultMap.add("test01_RegistrationResponseConstructorAndProperties_4", registrationResponse.clientSecret == "test_client_secret")
         testResultMap.add("test01_RegistrationResponseConstructorAndProperties_5", registrationResponse.clientSecretExpiresAt == 9876543210)
         testResultMap.add("test01_RegistrationResponseConstructorAndProperties_6", registrationResponse.registrationAccessToken == "test_access_token")
-        testResultMap.add("test01_RegistrationResponseConstructorAndProperties_7", registrationResponse.registrationClientUri.getOrThrow().toString() == "https://client.example.com?#")
+        testResultMap.add("test01_RegistrationResponseConstructorAndProperties_7", registrationResponse.registrationClientUri.getOrThrow().toString() == "https://client.example.com")
         testResultMap.add("test01_RegistrationResponseConstructorAndProperties_8", registrationResponse.tokenEndpointAuthMethod == "client_secret_basic")
         testResultMap.add("test01_RegistrationResponseConstructorAndProperties_9", registrationResponse.additionalParameters.get("custom_param").getOrThrow() == "custom_value")
     }
@@ -107,16 +107,39 @@ public class TestRegistrationResponse {
         // 测试 fromJson(String) 方法异常情况
         try {
             var response: RegistrationResponse = RegistrationResponse.fromJson(request, "")
-            testResultMap.add("test02_RegistrationResponseFromJson", false)
+            testResultMap.add("test02_RegistrationResponseFromJson_1", false)
         } catch (e: NoneValueException) {
             if (e.message.contains("jsonStr cannot be null or empty")) {
-                testResultMap.add("test02_RegistrationResponseFromJson", true)
+                testResultMap.add("test02_RegistrationResponseFromJson_1", true)
             } else {
-            	testResultMap.add("test02_RegistrationResponseFromJson", false)
+            	testResultMap.add("test02_RegistrationResponseFromJson_1", false)
             }
         }
         // 测试正常的 fromJson 方法（需要完整的JSON结构）
-        // 由于依赖复杂的JSON结构，这里只测试异常路径
+        var additionalParameters: Map<String, String> = HashMap<String, String>()
+        additionalParameters.add("custom_param", "custom_value")
+        // 测试构造函数
+        var registrationResponse: RegistrationResponse = RegistrationResponse_Builder(request)
+            .setClientId("test_client_id")
+            .setClientIdIssuedAt(1234567890)
+            .setClientSecret("test_client_secret")
+            .setClientSecretExpiresAt(9876543210)
+            .setRegistrationAccessToken("test_access_token")
+            .setRegistrationClientUri(Uri_Builder().setScheme("https").decodedAuthority("client.example.com").build())
+            .setTokenEndpointAuthMethod("client_secret_basic")
+            .setAdditionalParameters(additionalParameters)
+            .build()
+
+        var testJson = registrationResponse.jsonSerializeString()
+        var response2: RegistrationResponse = RegistrationResponse.fromJson(request, testJson)
+
+        testResultMap.add("test02_RegistrationResponseFromJson_2", response2.clientId == "test_client_id")
+        testResultMap.add("test02_RegistrationResponseFromJson_3", response2.clientSecret == "test_client_secret")
+        testResultMap.add("test02_RegistrationResponseFromJson_4", response2.clientIdIssuedAt == 1234567890)
+        testResultMap.add("test02_RegistrationResponseFromJson_5", response2.clientSecretExpiresAt == 9876543210)
+        testResultMap.add("test02_RegistrationResponseFromJson_6", response2.registrationAccessToken == "test_access_token")
+        testResultMap.add("test02_RegistrationResponseFromJson_7", response2.tokenEndpointAuthMethod == "client_secret_basic")
+        testResultMap.add("test02_RegistrationResponseFromJson_8", response2.registrationClientUri.getOrThrow().toString() == "https://client.example.com")
     }
 
     func test03_RegistrationResponseJsonSerialization(): Unit {
@@ -180,7 +203,31 @@ public class TestRegistrationResponse {
             }
         }
         // 测试正常的 jsonDeserialize 方法（需要完整的JSON结构）
-        // 由于依赖复杂的JSON结构和RegistrationRequest，这里只测试异常路径
+        var request: RegistrationRequest = createMockRegistrationRequest()
+        var additionalParameters: Map<String, String> = HashMap<String, String>()
+        additionalParameters.add("custom_param", "custom_value")
+        var registrationResponse: RegistrationResponse = RegistrationResponse_Builder(request)
+            .setClientId("test_client_id")
+            .setClientIdIssuedAt(123456)
+            .setClientSecret("test_client_secret")
+            .setClientSecretExpiresAt(987654)
+            .setRegistrationAccessToken("test_access_token")
+            .setRegistrationClientUri(Uri_Builder().setScheme("https").decodedAuthority("client.example.com").build())
+            .setTokenEndpointAuthMethod("client_secret_basic")
+            .setAdditionalParameters(additionalParameters)
+            .build()
+
+        var jsonObject: JsonObject = registrationResponse.jsonSerialize()
+
+        var response2: RegistrationResponse = RegistrationResponse.jsonDeserialize(jsonObject)
+
+        testResultMap.add("test04_RegistrationResponseJsonDeserialization_3", response2.clientId == "test_client_id")
+        testResultMap.add("test04_RegistrationResponseJsonDeserialization_4", response2.clientSecret == "test_client_secret")
+        testResultMap.add("test04_RegistrationResponseJsonDeserialization_5", response2.clientIdIssuedAt == 123456)
+        testResultMap.add("test04_RegistrationResponseJsonDeserialization_6", response2.clientSecretExpiresAt == 987654)
+        testResultMap.add("test04_RegistrationResponseJsonDeserialization_7", response2.registrationAccessToken == "test_access_token")
+        testResultMap.add("test04_RegistrationResponseJsonDeserialization_8", response2.tokenEndpointAuthMethod == "client_secret_basic")
+        testResultMap.add("test04_RegistrationResponseJsonDeserialization_9", response2.registrationClientUri.getOrThrow().toString() == "https://client.example.com")
     }
 
     func test05_RegistrationResponseHasClientSecretExpired(): Unit {
@@ -215,7 +262,7 @@ public class TestRegistrationResponse {
         testResultMap.add("test05_RegistrationResponseHasClientSecretExpired_2", response2.hasClientSecretExpired())
 
         // 测试 clientSecretExpiresAt < 当前时间的情况
-        var pastTime: Int64 = SystemDateTime.getTime() - 3600000 // 1小时前
+        var pastTime: Int64 = SystemDateTime.getTime() / 1000 - 3600 // 1小时前
         var response3: RegistrationResponse = RegistrationResponse_Builder(request)
             .setClientId("test_client_id")
             .setClientIdIssuedAt(1234567890)
@@ -249,20 +296,20 @@ public class TestRegistrationResponse {
         // 测试 setClientId 空值异常
         try {
             builder.setClientId("")
-            testResultMap.add("test07_RegistrationResponseBuilderSetMethods", false)
+            testResultMap.add("test07_RegistrationResponseBuilderSetMethods_1", false)
         } catch (e: NoneValueException) {
             if (e.message.contains("client ID cannot be null or empty")) {
-                testResultMap.add("test07_RegistrationResponseBuilderSetMethods", true)
+                testResultMap.add("test07_RegistrationResponseBuilderSetMethods_1", true)
             } else {
-            	testResultMap.add("test07_RegistrationResponseBuilderSetMethods", false)
+            	testResultMap.add("test07_RegistrationResponseBuilderSetMethods_1", false)
             }
         }
         // 测试 setClientIdIssuedAt 方法
-        builder.setClientIdIssuedAt(1234567890)
+        builder.setClientIdIssuedAt(222222)
         // 测试 setClientSecret 方法
         builder.setClientSecret("test_client_secret")
         // 测试 setClientSecretExpiresAt 方法
-        builder.setClientSecretExpiresAt(9876543210)
+        builder.setClientSecretExpiresAt(333333)
         // 测试 setRegistrationAccessToken 方法
         builder.setRegistrationAccessToken("test_access_token")
         // 测试 setTokenEndpointAuthMethod 方法
@@ -274,6 +321,16 @@ public class TestRegistrationResponse {
         var additionalParameters: Map<String, String> = HashMap<String, String>()
         additionalParameters.add("custom_param", "custom_value")
         builder.setAdditionalParameters(additionalParameters)
+
+        var result = builder.build()
+
+        testResultMap.add("test07_RegistrationResponseBuilderSetMethods_2", result.clientId == "test_client_id")
+        testResultMap.add("test07_RegistrationResponseBuilderSetMethods_3", result.clientSecret == "test_client_secret")
+        testResultMap.add("test07_RegistrationResponseBuilderSetMethods_4", result.clientIdIssuedAt == 222222)
+        testResultMap.add("test07_RegistrationResponseBuilderSetMethods_5", result.clientSecretExpiresAt == 333333)
+        testResultMap.add("test07_RegistrationResponseBuilderSetMethods_6", result.registrationAccessToken == "test_access_token")
+        testResultMap.add("test07_RegistrationResponseBuilderSetMethods_7", result.tokenEndpointAuthMethod == "client_secret_basic")
+        testResultMap.add("test07_RegistrationResponseBuilderSetMethods_8", result.registrationClientUri.getOrThrow().toString() == "https://client.example.com")
     }
 
     func test08_RegistrationResponseBuilderBuild(): Unit {
@@ -309,17 +366,42 @@ public class TestRegistrationResponse {
 
         try {
             builder.fromResponseJsonString("")
-            testResultMap.add("test09_RegistrationResponseBuilderFromResponseJsonString", false)
+            testResultMap.add("test09_RegistrationResponseBuilderFromResponseJsonString_1", false)
         } catch (e: NoneValueException) {
             if (e.message.contains("json cannot be null or empty")) {
-                testResultMap.add("test09_RegistrationResponseBuilderFromResponseJsonString", true)
+                testResultMap.add("test09_RegistrationResponseBuilderFromResponseJsonString_1", true)
             } else {
-            	testResultMap.add("test09_RegistrationResponseBuilderFromResponseJsonString", false)
+            	testResultMap.add("test09_RegistrationResponseBuilderFromResponseJsonString_1", false)
             }
         }
 
+        var additionalParameters: Map<String, String> = HashMap<String, String>()
+        additionalParameters.add("custom_param", "custom_value")
+        // 使用 builder 构建 RegistrationResponse
+        var builder2: RegistrationResponse_Builder = RegistrationResponse_Builder(request)
+        builder2.setClientId("test_client_id")
+            .setClientIdIssuedAt(1234567890)
+            .setClientSecret("test_client_secret")
+            .setClientSecretExpiresAt(9876543210)
+            .setRegistrationAccessToken("test_access_token")
+            .setTokenEndpointAuthMethod("client_secret_basic")
+            .setRegistrationClientUri(Uri_Builder().setScheme("https").decodedAuthority("client.example.com").build())
+            .setAdditionalParameters(additionalParameters)
+        var registrationResponse: RegistrationResponse = builder2.build()
+
         // 测试正常的 fromResponseJsonString 方法（需要完整的JSON结构）
-        // 由于依赖复杂的JSON结构，这里只测试异常路径
+        var jsonstr: String = registrationResponse.jsonSerializeString()
+
+        var resultBuilder: RegistrationResponse_Builder = RegistrationResponse_Builder(request)
+        var result: RegistrationResponse = resultBuilder.fromResponseJsonString(jsonstr).build()
+
+        testResultMap.add("test09_RegistrationResponseBuilderFromResponseJsonString_2", result.clientId == "test_client_id")
+        testResultMap.add("test09_RegistrationResponseBuilderFromResponseJsonString_3", result.clientSecret == "test_client_secret")
+        testResultMap.add("test09_RegistrationResponseBuilderFromResponseJsonString_4", result.clientIdIssuedAt == 1234567890)
+        testResultMap.add("test09_RegistrationResponseBuilderFromResponseJsonString_5", result.clientSecretExpiresAt == 9876543210)
+        testResultMap.add("test09_RegistrationResponseBuilderFromResponseJsonString_6", result.registrationAccessToken == "test_access_token")
+        testResultMap.add("test09_RegistrationResponseBuilderFromResponseJsonString_7", result.tokenEndpointAuthMethod == "client_secret_basic")
+        testResultMap.add("test09_RegistrationResponseBuilderFromResponseJsonString_8", result.registrationClientUri.getOrThrow().toString() == "https://client.example.com")
     }
 
     func test10_RegistrationResponseBuilderFromResponseJson(): Unit {

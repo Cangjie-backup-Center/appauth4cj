@@ -128,14 +128,17 @@ public class TestAuthorizationServiceConfiguration {
         discoveryJson.put("id_token_signing_alg_values_supported", jsonArray3)
 
         var discoveryDoc: AuthorizationServiceDiscovery = AuthorizationServiceDiscovery(discoveryJson)
-
         var config: AuthorizationServiceConfiguration = AuthorizationServiceConfiguration(discoveryDoc)
 
-        // TODO: 重新找判断点
-//        message = "authorizationEndpoint: " + config.authorizationEndpoint.getOrThrow().toString()
-//        message2 = "authorizationEndpoint: " + config.tokenEndpoint.getOrThrow().toString()
-//
-//        testResultMap.add("", false)
+        var authorizationEndpoint = config.authorizationEndpoint.getOrThrow().toString().replace("\"", "")
+        var tokenEndpoint = config.tokenEndpoint.getOrThrow().toString().replace("\"", "")
+        var endSessionEndpoint = config.endSessionEndpoint.getOrThrow().toString().replace("\"", "")
+        var registrationEndpoint = config.registrationEndpoint.getOrThrow().toString().replace("\"", "")
+
+        testResultMap.add("test02_AuthorizationServiceConfigurationWithDiscoveryDoc_1", authorizationEndpoint == "https://auth.example.com")
+        testResultMap.add("test02_AuthorizationServiceConfigurationWithDiscoveryDoc_2", tokenEndpoint == "https://token.example.com")
+        testResultMap.add("test02_AuthorizationServiceConfigurationWithDiscoveryDoc_3", endSessionEndpoint == "https://test.openid.com/o/oauth/logout")
+        testResultMap.add("test02_AuthorizationServiceConfigurationWithDiscoveryDoc_4", registrationEndpoint == "https://test.openid.com/o/oauth/registration")
     }
 
     func test03_AuthorizationServiceConfigurationToJson(): Unit {
@@ -144,22 +147,31 @@ public class TestAuthorizationServiceConfiguration {
         var registrationUri: AuthUri = Uri_Builder().setScheme("https").decodedAuthority("register.example.com").build()
         var endSessionUri: AuthUri = Uri_Builder().setScheme("https").decodedAuthority("logout.example.com").build()
 
-        // TODO: 重新找判断点
-//        var config: AuthorizationServiceConfiguration = AuthorizationServiceConfiguration(authUri, tokenUri, registrationUri, endSessionUri)
-//        var json: JsonObject = config.toJson()
-//        message = json.toString()
-//
-//        var jsonString: String = config.toJsonString()
-//        message2 = jsonString.toString()
-//
-//        var basicConfig: AuthorizationServiceConfiguration = AuthorizationServiceConfiguration(authUri, tokenUri)
-//        var basicJson: JsonObject = basicConfig.toJson()
-//        message3 = basicJson.get(AuthorizationServiceConfiguration.KEY_AUTHORIZATION_ENDPOINT).getOrThrow().toString()
-//            + basicJson.get(AuthorizationServiceConfiguration.KEY_TOKEN_ENDPOINT).getOrThrow().toString()
-//            + basicJson.get(AuthorizationServiceConfiguration.KEY_REGISTRATION_ENDPOINT).isNone().toString()
-//            + basicJson.get(AuthorizationServiceConfiguration.KEY_END_SESSION_ENPOINT).isNone().toString()
-//
-//        testResultMap.add("", false)
+        var config: AuthorizationServiceConfiguration = AuthorizationServiceConfiguration(authUri, tokenUri, registrationUri, endSessionUri)
+        var configJson: JsonObject = config.toJson()
+
+        var authorizationEndpoint = configJson.get(AuthorizationServiceConfiguration.KEY_AUTHORIZATION_ENDPOINT).getOrThrow().toString().replace("\"", "")
+        var tokenEndpoint = configJson.get(AuthorizationServiceConfiguration.KEY_TOKEN_ENDPOINT).getOrThrow().toString().replace("\"", "")
+        var endSessionEndpoint = configJson.get(AuthorizationServiceConfiguration.KEY_END_SESSION_ENPOINT).getOrThrow().toString().replace("\"", "")
+        var registrationEndpoint = configJson.get(AuthorizationServiceConfiguration.KEY_REGISTRATION_ENDPOINT).getOrThrow().toString().replace("\"", "")
+
+        testResultMap.add("test03_AuthorizationServiceConfigurationToJson_1", authorizationEndpoint == "https://auth.example.com")
+        testResultMap.add("test03_AuthorizationServiceConfigurationToJson_2", tokenEndpoint == "https://token.example.com")
+        testResultMap.add("test03_AuthorizationServiceConfigurationToJson_3", endSessionEndpoint == "https://logout.example.com")
+        testResultMap.add("test03_AuthorizationServiceConfigurationToJson_4", registrationEndpoint == "https://register.example.com")
+
+        var basicConfig: AuthorizationServiceConfiguration = AuthorizationServiceConfiguration(authUri, tokenUri)
+        var basicJson: JsonObject = basicConfig.toJson()
+
+        var authorizationEndpoint2 = basicJson.get(AuthorizationServiceConfiguration.KEY_AUTHORIZATION_ENDPOINT).getOrThrow().toString().replace("\"", "")
+        var tokenEndpoint2 = basicJson.get(AuthorizationServiceConfiguration.KEY_TOKEN_ENDPOINT).getOrThrow().toString().replace("\"", "")
+        var endSessionEndpoint2 = basicJson.get(AuthorizationServiceConfiguration.KEY_END_SESSION_ENPOINT).isNone()
+        var registrationEndpoint2 = basicJson.get(AuthorizationServiceConfiguration.KEY_REGISTRATION_ENDPOINT).isNone()
+
+        testResultMap.add("test03_AuthorizationServiceConfigurationToJson_", authorizationEndpoint2 == "https://auth.example.com")
+        testResultMap.add("test03_AuthorizationServiceConfigurationToJson_", tokenEndpoint2 == "https://token.example.com")
+        testResultMap.add("test03_AuthorizationServiceConfigurationToJson_", endSessionEndpoint2)
+        testResultMap.add("test03_AuthorizationServiceConfigurationToJson_", registrationEndpoint2)
     }
 
     func test04_AuthorizationServiceConfigurationFromJson(): Unit {
@@ -172,18 +184,11 @@ public class TestAuthorizationServiceConfiguration {
         var discoveryJson: JsonObject = config_o.toJson()
 
         var config: AuthorizationServiceConfiguration = AuthorizationServiceConfiguration.fromJson(discoveryJson)
-        var str = discoveryJson.toString()
 
+        var str = discoveryJson.toString()
         var configFromObj: AuthorizationServiceConfiguration = AuthorizationServiceConfiguration.fromJson(str)
 
-        // TODO: 重新找判断点
-//        var json: JsonObject = config.toJson()
-//        message = json.toString()
-//
-//        var jsonString: String = configFromObj.toJsonString()
-//        message2 = jsonString.toString()
-//
-//        testResultMap.add("", false)
+        testResultMap.add("test04_AuthorizationServiceConfigurationFromJson", config.toJson().toString() == configFromObj.toJsonString())
     }
 
     func test05_AuthorizationServiceConfigurationExceptions(): Unit {

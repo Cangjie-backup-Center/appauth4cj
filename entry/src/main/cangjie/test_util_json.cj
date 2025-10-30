@@ -33,7 +33,7 @@ public class TestJsonUtils {
         test08_PutIfNotNullString_null()
         test09_PutIfNotNullUri()
         test10_PutIfNotNullUri_null()
-        test11_PutIfNotNullUri_nullKey()
+        test11_PutUriList()
         test12_PutIfNotNullLong()
         test13_PutIfNotNullLong_null()
         test14_PutIfNotNullJson()
@@ -41,7 +41,7 @@ public class TestJsonUtils {
         test16_GetString()
         test17_GetString_missing()
         test18_GetStringMap()
-        test19_GetStringMap_nullKey()
+        test19_GetStringMap_OtherKey()
         test20_putIfNotNull_map()
         test21_putIfNotNull_Array()
 
@@ -76,7 +76,8 @@ public class TestJsonUtils {
                 .fontSize(20).width(100.percent).margin(2)
                 .onClick {
                     =>
-
+                        test05_PutJsonObject()
+                        test04_PutArray_JsonException()
                 }
 
             Scroll() {
@@ -91,26 +92,33 @@ public class TestJsonUtils {
         var mJson = JsonObject()
         JsonUtil.put(mJson, testKey, testString)
 
-        testResultMap.add("test01_Put", mJson.containsKey(testKey))
+        testResultMap.add("test01_Put_1", JsonUtil.getStringIfDefined(mJson, testKey) == testString)
+        testResultMap.add("test01_Put_2", JsonUtil.getStringIfDefined(mJson, "aaa") == "")
     }
 
     func test02_Put_JsonException(): Unit {
+        var testKey = "key"
+        var testString = "value"
         var mJson = JsonObject()
-        JsonUtil.put(mJson, "", "")
+        JsonUtil.put(mJson, testKey, testString)
         try {
+            JsonUtil.getString(mJson, "aaa")
             testResultMap.add("test02_Put_JsonException", false)
-        } catch (e: IllegalStateException) {
+        } catch (e: JsonException) {
             testResultMap.add("test02_Put_JsonException", true)
         }
     }
 
     func test03_PutArray(): Unit {
         var testKey = "key"
-        var testArray = JsonArray()
+        var tmp: Array<String> = ["value1", "value2"]
+        var testArray = JsonUtil.toJsonArray(tmp)
         var mJson = JsonObject()
         JsonUtil.put(mJson, testKey, testArray)
-
-        testResultMap.add("test03_PutArray", mJson.containsKey(testKey))
+        var result = JsonUtil.getStringListIfDefined(mJson, testKey)
+        testResultMap.add("test03_PutArray_1", result.size == 2)
+        testResultMap.add("test03_PutArray_2", result.contains("value1"))
+        testResultMap.add("test03_PutArray_3", result.contains("value2"))
     }
 
     func test04_PutArray_JsonException(): Unit {
@@ -118,11 +126,8 @@ public class TestJsonUtils {
         var testKey = "key"
         var testArray = JsonArray()
         JsonUtil.put(mJson, testKey, testArray)
-        try {
-            testResultMap.add("test04_PutArray_JsonException", false)
-        } catch (e: IllegalStateException) {
-            testResultMap.add("test04_PutArray_JsonException", true)
-        }
+
+        testResultMap.add("test04_PutArray_JsonException", JsonUtil.getStringList(mJson, testKey).size == 0)
     }
 
     func test05_PutJsonObject(): Unit {
@@ -134,6 +139,12 @@ public class TestJsonUtils {
 
         testResultMap.add("test05_PutJsonObject_1", mJson.containsKey(testKey))
         testResultMap.add("test05_PutJsonObject_2", mJson.get(testKey).getOrThrow().toString() == testJson.toString())
+
+        var result = JsonUtil.getJsonObjectIfDefined(mJson, testKey)
+        testResultMap.add("test05_PutJsonObject_3", result.get("key1").getOrThrow().asString().getValue() == "value1")
+
+        var result2 = JsonUtil.getJsonObjectIfDefined(mJson, "aaa")
+        testResultMap.add("test05_PutJsonObject_2", result2.getFields().size == 0)
     }
 
     func test06_PutJsonObject_nullKey(): Unit {
@@ -141,11 +152,17 @@ public class TestJsonUtils {
         testJson.put("key1", JsonString("value1"))
         var mJson = JsonObject()
         JsonUtil.put(mJson, "", testJson)
-        try {
-            testResultMap.add("test06_PutJsonObject_nullKey", false)
-        } catch (e: IllegalStateException) {
-            testResultMap.add("test06_PutJsonObject_nullKey", true)
-        }
+        var result = mJson.get("").getOrThrow().toString()
+        testResultMap.add("test06_PutJsonObject_nullKey_1", result.contains("key1"))
+        testResultMap.add("test06_PutJsonObject_nullKey_2", result.contains("value1"))
+
+        var testJson2 = JsonObject()
+        testJson2.put("key2", JsonString("value2"))
+        JsonUtil.put(mJson, "", testJson2)
+
+        var result2 = mJson.get("").getOrThrow().toString()
+        testResultMap.add("test06_PutJsonObject_nullKey_3", result2.contains("key2"))
+        testResultMap.add("test06_PutJsonObject_nullKey_4", result2.contains("value2"))
     }
 
     func test07_PutIfNotNullString(): Unit {
@@ -159,12 +176,8 @@ public class TestJsonUtils {
     func test08_PutIfNotNullString_null(): Unit {
         var testKey = "key"
         var mJson = JsonObject()
-        try {
-            JsonUtil.putIfNotNull(mJson, testKey, Option<String>.None)
-            testResultMap.add("test08_PutIfNotNullString_null", false)
-        } catch (e: IllegalStateException) {
-            testResultMap.add("test08_PutIfNotNullString_null", true)
-        }
+        JsonUtil.putIfNotNull(mJson, testKey, Option<String>.None)
+        testResultMap.add("test08_PutIfNotNullString_null", mJson.get(testKey).isNone())
     }
 
     func test09_PutIfNotNullUri(): Unit {
@@ -172,30 +185,47 @@ public class TestJsonUtils {
         var testKey = "key"
         var mJson = JsonObject()
         JsonUtil.putIfNotNull(mJson, testKey, testUri)
+        var result = JsonUtil.getUri(mJson, testKey)
 
-        testResultMap.add("test09_PutIfNotNullUri_1", mJson.containsKey(testKey))
-        testResultMap.add("test09_PutIfNotNullUri_2", mJson.get(testKey).getOrThrow().asString().getValue() == "https://openid.net/")
+        testResultMap.add("test09_PutIfNotNullUri_1", result.toString().contains("https://openid.net/"))
+        testResultMap.add("test09_PutIfNotNullUri_2", JsonUtil.getUriIfDefined(mJson, "aa").isNone())
     }
 
     func test10_PutIfNotNullUri_null(): Unit {
         var testKey = "key"
         var mJson = JsonObject()
+        JsonUtil.putIfNotNull(mJson, testKey, Option<AuthUri>.None)
+        testResultMap.add("test10_PutIfNotNullUri_null", JsonUtil.getUriIfDefined(mJson, testKey).isNone())
+
         try {
-            JsonUtil.putIfNotNull(mJson, testKey, Option<AuthUri>.None)
+            var result = JsonUtil.getUri(mJson, testKey)
             testResultMap.add("test10_PutIfNotNullUri_null", false)
-        } catch (e: IllegalStateException) {
+        } catch (e: NoneValueException) {
             testResultMap.add("test10_PutIfNotNullUri_null", true)
         }
     }
 
-    func test11_PutIfNotNullUri_nullKey(): Unit {
-        var testUri = AuthUri.parse("https://openid.net/")
+    func test11_PutUriList(): Unit {
+        // getUriList
+        // toJsonArray(list: Array<AuthUri>)
+        var testKey = "key"
+        var testUri1 = AuthUri.parse("https://openid.net1/")
+        var testUri2 = AuthUri.parse("https://openid.net2/")
+        var testUri3 = AuthUri.parse("https://openid.net3/")
+        var testUri = JsonUtil.toJsonArray([testUri1, testUri2, testUri3])
         var mJson = JsonObject()
-        JsonUtil.putIfNotNull(mJson, "", Option<AuthUri>.None)
+        JsonUtil.put(mJson, testKey, testUri)
+        var result = JsonUtil.getUriList(mJson, testKey)
+
+        testResultMap.add("test11_PutIfNotNullUri_nullKey_1", testUri1.toString() == result[0].toString())
+        testResultMap.add("test11_PutIfNotNullUri_nullKey_2", testUri2.toString() == result[1].toString())
+        testResultMap.add("test11_PutIfNotNullUri_nullKey_3", testUri3.toString() == result[2].toString())
+
         try {
-            testResultMap.add("test11_PutIfNotNullUri_nullKey", false)
-        } catch (e: IllegalStateException) {
-            testResultMap.add("test11_PutIfNotNullUri_nullKey", true)
+            JsonUtil.getUriList(mJson, "aaa")
+            testResultMap.add("test11_PutIfNotNullUri_nullKey_4", false)
+        } catch (e: JsonException) {
+            testResultMap.add("test11_PutIfNotNullUri_nullKey_4", true)
         }
     }
 
@@ -205,19 +235,14 @@ public class TestJsonUtils {
         var mJson = JsonObject()
         JsonUtil.putIfNotNull(mJson, testKey, testInt64)
 
-        testResultMap.add("test12_PutIfNotNullLong", mJson.containsKey(testKey))
+        testResultMap.add("test12_PutIfNotNullLong", JsonUtil.getInt64IfDefined(mJson, testKey) == testInt64)
     }
 
     func test13_PutIfNotNullLong_null(): Unit {
         var testKey = "key"
         var mJson = JsonObject()
         JsonUtil.putIfNotNull(mJson, testKey, Option<Int64>.None)
-
-        try {
-            testResultMap.add("test13_PutIfNotNullLong_null", false)
-        } catch (e: IllegalStateException) {
-            testResultMap.add("test13_PutIfNotNullLong_null", true)
-        }
+        testResultMap.add("test13_PutIfNotNullLong_null", JsonUtil.getInt64IfDefined(mJson, testKey) == -1)
     }
 
     func test14_PutIfNotNullJson(): Unit {
@@ -235,12 +260,7 @@ public class TestJsonUtils {
         var testKey = "key"
         var mJson = JsonObject()
         JsonUtil.putIfNotNull(mJson, testKey, Option<JsonObject>.None)
-
-        try {
-            testResultMap.add("test15_PutIfNotNullJson_null", false)
-        } catch (e: IllegalStateException) {
-            testResultMap.add("test15_PutIfNotNullJson_null", true)
-        }
+        testResultMap.add("test15_PutIfNotNullJson_null", mJson.get(testKey).isNone())
     }
 
     func test16_GetString(): Unit {
@@ -266,10 +286,11 @@ public class TestJsonUtils {
 
     func test18_GetStringMap(): Unit {
         var testKey = "key"
-        var testJson = JsonObject()
-        testJson.put("a", JsonString("1"))
-        testJson.put("b", JsonString("2"))
-        testJson.put("c", JsonString("3"))
+        var testMap: HashMap<String, String> = HashMap<String, String>()
+        testMap.add("a", "1")
+        testMap.add("b", "2")
+        testMap.add("c", "3")
+        var testJson = JsonUtil.mapToJsonObject(testMap)
 
         var mRealJson = JsonObject()
         mRealJson.put(testKey, testJson)
@@ -284,14 +305,10 @@ public class TestJsonUtils {
         testResultMap.add("test18_GetStringMap_7", map.get("c").getOrThrow() == "3")
     }
 
-    func test19_GetStringMap_nullKey(): Unit {
+    func test19_GetStringMap_OtherKey(): Unit {
         var mRealJson = JsonObject()
-        JsonUtil.getStringMap(mRealJson, "")
-        try {
-            testResultMap.add("test19_GetStringMap_nullKey", false)
-        } catch (e: IllegalStateException) {
-            testResultMap.add("test19_GetStringMap_nullKey", true)
-        }
+        var map = JsonUtil.getStringMap(mRealJson, "aa")
+        testResultMap.add("test19_GetStringMap_nullKey", map.size == 0)
     }
 
     func test20_putIfNotNull_map(): Unit {
@@ -302,13 +319,16 @@ public class TestJsonUtils {
         JsonUtil.putIfNotNull(mRealJson, "key", map)
 
         var jsonToMap: HashMap<String, String> = JsonUtil.toMap(mRealJson)
-        var v1 = jsonToMap.get("a")
-        var v2 = jsonToMap.get("b")
+        var v = jsonToMap.get("key")
+        testResultMap.add("test20_putIfNotNull_map_1", v.isSome())
 
-        testResultMap.add("test20_putIfNotNull_map_1", v1.isSome())
-        testResultMap.add("test20_putIfNotNull_map_2", v2.isSome())
-//        testResultMap.add("test20_putIfNotNull_map_3", v1.getOrThrow() == "valueA")
-//        testResultMap.add("test20_putIfNotNull_map_4", v2.getOrThrow() == "valueB")
+        if (v.isNone()) {
+        	return
+        }
+        testResultMap.add("test20_putIfNotNull_map_2", v.getOrThrow().contains("a"))
+        testResultMap.add("test20_putIfNotNull_map_3", v.getOrThrow().contains("valueA"))
+        testResultMap.add("test20_putIfNotNull_map_4", v.getOrThrow().contains("b"))
+        testResultMap.add("test20_putIfNotNull_map_5", v.getOrThrow().contains("valueB"))
     }
 
     func test21_putIfNotNull_Array(): Unit {
@@ -327,5 +347,12 @@ public class TestJsonUtils {
         testResultMap.add("test21_putIfNotNull_Array_2", list.size == 2)
         testResultMap.add("test21_putIfNotNull_Array_3", list.contains("a"))
         testResultMap.add("test21_putIfNotNull_Array_4", list.contains("b"))
+
+        try {
+            JsonUtil.getStringList(mRealJson, "aaa")
+            testResultMap.add("test21_putIfNotNull_Array_5", false)
+        } catch (e: JsonException) {
+            testResultMap.add("test21_putIfNotNull_Array_6", true)
+        }
     }
 }

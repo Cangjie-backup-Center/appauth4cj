@@ -63,7 +63,7 @@ public class TestRegistrationRequest {
                 .fontSize(20).width(100.percent).margin(2)
                 .onClick {
                     =>
-
+                        test03_RegistrationRequestJsonSerialization()
                 }
 
             Scroll() {
@@ -185,8 +185,6 @@ public class TestRegistrationRequest {
             	testResultMap.add("test04_RegistrationRequestJsonDeserialization", false)
             }
         }
-        // 测试正常的 jsonDeserialize 方法（需要完整的JSON结构）
-        // 由于依赖复杂的AuthorizationServiceConfiguration，这里只测试异常路径
     }
 
     func test05_RegistrationRequestBuilderConstructor(): Unit {
@@ -226,12 +224,12 @@ public class TestRegistrationRequest {
         try {
             var emptyRedirectUris: ArrayList<AuthUri> = ArrayList<AuthUri>()
             builder.name(emptyRedirectUris)
-            testResultMap.add("test06_RegistrationRequestBuilderSetMethods", false)
+            testResultMap.add("test06_RegistrationRequestBuilderSetMethods_1", false)
         } catch (e: NoneValueException) {
             if (e.message.contains("redirectUriValues cannot be null")) {
-               testResultMap.add("test06_RegistrationRequestBuilderSetMethods", true)
+               testResultMap.add("test06_RegistrationRequestBuilderSetMethods_1", true)
             } else {
-            	testResultMap.add("test06_RegistrationRequestBuilderSetMethods", false)
+            	testResultMap.add("test06_RegistrationRequestBuilderSetMethods_1", false)
             }
         }
         // 测试 setResponseTypeValues 方法
@@ -259,6 +257,9 @@ public class TestRegistrationRequest {
         var additionalParameters: Map<String, String> = HashMap<String, String>()
         additionalParameters.add("custom_param", "custom_value")
         builder.setAdditionalParameters(additionalParameters)
+
+        var result = builder.build().jsonSerializeParams()
+        testResultMap.add("test06_RegistrationRequestBuilderSetMethods_2", result.get(RegistrationRequest.PARAM_TOKEN_ENDPOINT_AUTHENTICATION_METHOD).getOrThrow().asString().getValue() == "client_secret_basic")
     }
 
     func test07_RegistrationRequestBuilderBuild(): Unit {

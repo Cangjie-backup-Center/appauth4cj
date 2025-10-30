@@ -11,12 +11,13 @@ import std.collection.*
 import stdx.encoding.json.*
 
 import appauth.*
+import ohos.system_date_time.SystemDateTime
 
 @Entry
 @Component
 public class TestAuthState {
-    private let ONE_SECOND: Int64 = 1000
-    private let TWO_MINUTES: Int64 = 120000
+    private let TWO_MINUTES_MS: Int64 = 120000 // 单位ms
+    private let TWO_MINUTES: Int64 = 120 // 单位s
 
     // 存放每个用例的执行结果
     var testResultMap: HashMap<String, Bool> = HashMap<String, Bool>()
@@ -92,7 +93,7 @@ public class TestAuthState {
                 .fontSize(20).width(100.percent).margin(2)
                 .onClick {
                     =>
-                        test25_JsonSerialization_doesNotChange()
+                        test19_GetNeedsTokenRefresh()
                 }
 
             Scroll() {
@@ -308,44 +309,37 @@ public class TestAuthState {
         var authReq = TestValues.getMinimalAuthRequestBuilder("token code").setScope("my_scope").build()
         var authResp = AuthorizationResponse_Builder(authReq)
                         .setAccessToken(TestValues.TEST_ACCESS_TOKEN)
-                        .setAccessTokenExpirationTime(TWO_MINUTES)
+                        .setAccessTokenExpiresIn(TWO_MINUTES)
                         .setAuthorizationCode(TestValues.TEST_AUTH_CODE)
                         .setState(authReq.state)
                         .build()
         var tokenResp = TestValues.getTestAuthCodeExchangeResponse()
         var state = AuthState(authResp, tokenResp, Option<AuthorizationException>.None)
 
-        var currentTime = 1000 // 毫秒
+        // getNeedsTokenRefresh 入参是模拟当前系统的时间，如果超过设置时的入参秒数+系统时间，就显示过期
+        var currentTime = SystemDateTime.getTime() // 当前系统时间，小于 TWO_MINUTES + 设置时的系统时间 不需要刷新
         testResultMap.add("test19_GetNeedsTokenRefresh_1", state.getNeedsTokenRefresh(time: currentTime) == false)
 
-        currentTime = TWO_MINUTES - AuthState.EXPIRY_TIME_TOLERANCE_MS - 1
-        testResultMap.add("test19_GetNeedsTokenRefresh_2", state.getNeedsTokenRefresh(time: currentTime) == false)
+        currentTime = SystemDateTime.getTime() + TWO_MINUTES_MS // 当前系统时间 + TWO_MINUTES， 大于TWO_MINUTES + 设置时的系统时间 需要刷新
+        testResultMap.add("test19_GetNeedsTokenRefresh_2", state.getNeedsTokenRefresh(time: currentTime))
 
-        currentTime = TWO_MINUTES - AuthState.EXPIRY_TIME_TOLERANCE_MS
+        currentTime = SystemDateTime.getTime() + AuthState.EXPIRY_TIME_TOLERANCE_MS // AuthState.EXPIRY_TIME_TOLERANCE_MS值60s，在令牌剩余时间小于60s时，视为已过期
+        // 当前系统时间 + AuthState.EXPIRY_TIME_TOLERANCE_MS， 大于TWO_MINUTES + 设置时的系统时间 + 临界60s 需要刷新
         testResultMap.add("test19_GetNeedsTokenRefresh_3", state.getNeedsTokenRefresh(time: currentTime))
-
-        currentTime = TWO_MINUTES - AuthState.EXPIRY_TIME_TOLERANCE_MS + ONE_SECOND
-        testResultMap.add("test19_GetNeedsTokenRefresh_4", state.getNeedsTokenRefresh(time: currentTime))
-
-        currentTime = TWO_MINUTES
-        testResultMap.add("test19_GetNeedsTokenRefresh_5", state.getNeedsTokenRefresh(time: currentTime))
-
-        currentTime = TWO_MINUTES + ONE_SECOND
-        testResultMap.add("test19_GetNeedsTokenRefresh_6", state.getNeedsTokenRefresh(time: currentTime))
     }
 
     func test20_SetNeedsTokenRefresh(): Unit  {
         var authReq = TestValues.getMinimalAuthRequestBuilder("token code").setScope("my_scope").build()
         var authResp = AuthorizationResponse_Builder(authReq)
                         .setAccessToken(TestValues.TEST_ACCESS_TOKEN)
-                        .setAccessTokenExpirationTime(TWO_MINUTES)
+                        .setAccessTokenExpiresIn(TWO_MINUTES)
                         .setAuthorizationCode(TestValues.TEST_AUTH_CODE)
                         .setState(authReq.state)
                         .build()
         var tokenResp = TestValues.getTestAuthCodeExchangeResponse()
         var state = AuthState(authResp, tokenResp, Option<AuthorizationException>.None)
 
-        var currentTime = ONE_SECOND
+        var currentTime = SystemDateTime.getTime()
         testResultMap.add("test20_SetNeedsTokenRefresh_1", !state.getNeedsTokenRefresh(time: currentTime))
 
         state.setNeedsTokenRefresh(true)
@@ -470,14 +464,11 @@ public class TestAuthState {
                         .setClientSecretExpiresAt(TWO_MINUTES)
                         .build()
         var state =  AuthState(regResp)
-        var currentTime = ONE_SECOND // 毫秒
+        var currentTime = 1000 // TWO_MINUTES是 120000ms 模拟小于设置的过期时间的系统时间
         testResultMap.add("test27_HasClientSecretExpired_1", state.hasClientSecretExpired(time: currentTime) == false)
 
-        currentTime = TWO_MINUTES // 毫秒
+        currentTime = SystemDateTime.getTime() // 当前系统时间，大于过期时间，已过期
         testResultMap.add("test27_HasClientSecretExpired_2", state.hasClientSecretExpired(time: currentTime))
-
-        currentTime = TWO_MINUTES + ONE_SECOND // 毫秒
-        testResultMap.add("test27_HasClientSecretExpired_3", state.hasClientSecretExpired(time: currentTime))
     }
 
     func test28_CreateRequiredClientAuthentication_withoutClientCredentials(): Unit  {

@@ -165,6 +165,14 @@ class EntryView {
                     .id("TestJsonUtils")
                     .onClick({evt => Router.push(url: "TestJsonUtils")})
 
+                // TestOther -------------------------------------------------------------
+                Button("TestOther")
+                    .width(100.percent)
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .id("TestOther")
+                    .onClick({evt => Router.push(url: "TestOther")})
+
             }.width(100.percent)
         }.height(100.percent)
     }

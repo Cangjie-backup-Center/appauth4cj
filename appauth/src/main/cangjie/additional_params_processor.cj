@@ -12,7 +12,7 @@ import std.collection.Set
 import stdx.encoding.json.JsonObject
 import stdx.encoding.url.URL
 
-internal import ohos.hilog.*
+internal import ohos.hilog.Hilog
 
 class AdditionalParamsProcessor {
     static func builtInParams(params: Array<String>): HashSet<String> {
@@ -24,9 +24,10 @@ class AdditionalParamsProcessor {
         var additionalParams: TreeMap<String, String> = TreeMap<String, String>()
         var keys = params.keys()
         for (key in keys) {
-            var value = params.get(key).getOrThrow()
+            var value = params.get(key) ?? ""
             if (value.isEmpty()) {
-            	throw NoneValueException("additional parameter ${key} values cannot be empty")
+                Hilog.warn(111, "appauth4cj", "[AdditionalParamsProcessor] additional parameter ${key} values is empty")
+            	continue
             }
             if (builtInParams.contains(key)) {
             	throw IllegalArgumentException("Parameter ${key} is directly supported via the authorization request builder, use the builder method instead")

@@ -44,6 +44,8 @@ public class TestJsonUtils {
         test19_GetStringMap_OtherKey()
         test20_putIfNotNull_map()
         test21_putIfNotNull_Array()
+        test22_toList()
+        test23_toUriList()
 
         testEndfunc()
     }
@@ -354,5 +356,65 @@ public class TestJsonUtils {
         } catch (e: JsonException) {
             testResultMap.add("test21_putIfNotNull_Array_6", true)
         }
+    }
+
+    func test22_toList(): Unit {
+        var array: Array<String> = ["a", "b"]
+        var arrayJson: JsonArray = JsonUtil.toJsonArray(array)
+        var resultArray = JsonUtil.toList(arrayJson)
+
+        testResultMap.add("test22_toList_1", resultArray.size == 2)
+        testResultMap.add("test22_toList_2", resultArray.contains("a"))
+        testResultMap.add("test22_toList_3", resultArray.contains("b"))
+    }
+
+    func test23_toUriList(): Unit {
+        var uri1 = AuthUri.parse("https://jankin:123456@books.com:8888/public/manuals/appliances?id=1&name=jankin&test=a,b,c#ge")
+        var uri2 = AuthUri.parse("https://a:b@c.com:1111/d/e/f?id=2&name=a#ge")
+
+        var array: Array<AuthUri> = [uri1, uri2]
+        var arrayJson: JsonArray = JsonUtil.toJsonArray(array)
+
+        var resultArray = JsonUtil.toUriList(arrayJson)
+        testResultMap.add("test23_toUriList_1", resultArray.size == 2)
+
+        var resulUri1 = resultArray[0]
+        var resulUri2 = resultArray[1]
+        testResultMap.add("test23_toUriList_2", resulUri1.getScheme() == "https")
+        testResultMap.add("test23_toUriList_3", resulUri1.getPort() == 8888)
+        testResultMap.add("test23_toUriList_4", resulUri1.getPath() == "/public/manuals/appliances")
+
+        testResultMap.add("test23_toUriList_5", resulUri2.getQueryParameterNames().toArray() == ["id", "name"])
+        testResultMap.add("test23_toUriList_6", resulUri2.getQueryParameter("name") == "a")
+    }
+
+    func test24_getT(): Unit {
+        var uriTmp = AuthUri.parse("https://jankin:123456@books.com:8888/public/manuals/appliances?id=1&name=jankin&test=a,b,c#ge")
+        var uri = AuthUri.parse("https://a:b@c.com:1111/d/e/f?id=2&name=a#ge")
+
+        var array: Array<String> = ["a", "b"]
+        var arrayJson: JsonArray = JsonUtil.toJsonArray(array)
+
+        var mRealJson = JsonObject()
+        JsonUtil.put(mRealJson, "keyA", "true")
+        JsonUtil.put(mRealJson, "keyB", "bbb")
+        JsonUtil.putIfNotNull(mRealJson, "keyC", uri)
+        JsonUtil.put(mRealJson, "keyD", arrayJson)
+
+        var fieldA: Field<Bool> = Field<Bool>("keyA", false)
+        var fieldB: Field<String> = Field<String>("keyB", "")
+        var fieldC: Field<AuthUri> = Field<AuthUri>("keyC", uriTmp)
+        var defaultValue: ArrayList<String> = ArrayList<String>()
+        var fieldD: ListField<String> = ListField<String>("keyD", defaultValue)
+
+        var resultA = JsonUtil.get<Bool>(mRealJson, fieldA) ?? false
+        var resultB = JsonUtil.get<String>(mRealJson, fieldB) ?? ""
+        var resultC = JsonUtil.get<AuthUri>(mRealJson, fieldC) ?? uriTmp
+        var resultD = JsonUtil.get<String>(mRealJson, fieldD)
+
+        testResultMap.add("test24_getT_1", resultA)
+        testResultMap.add("test24_getT_2", resultB == "bbb")
+        testResultMap.add("test24_getT_3", resultC.getQueryParameter("id") == "2")
+        testResultMap.add("test24_getT_4", resultD.toArray() == array)
     }
 }

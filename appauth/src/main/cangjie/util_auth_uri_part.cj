@@ -176,10 +176,10 @@ class PathPart {
     }
 
     static func fromEncoded(encoded: String): PathPart {
-        return PathPart(encoded, AuthUri.NOT_CACHED)
+        return from(encoded, AuthUri.NOT_CACHED)
     }
 
     static func fromDecoded(decoded: String): PathPart {
-        return PathPart(AuthUri.NOT_CACHED, decoded)
+        return from(AuthUri.NOT_CACHED, decoded)
     }
 }

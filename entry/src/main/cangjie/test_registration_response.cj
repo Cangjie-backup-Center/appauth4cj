@@ -203,10 +203,12 @@ public class TestRegistrationResponse {
             }
         }
         // 测试正常的 jsonDeserialize 方法（需要完整的JSON结构）
+        var requestTmp: RegistrationRequest = createMockRegistrationRequest2()
         var request: RegistrationRequest = createMockRegistrationRequest()
         var additionalParameters: Map<String, String> = HashMap<String, String>()
         additionalParameters.add("custom_param", "custom_value")
-        var registrationResponse: RegistrationResponse = RegistrationResponse_Builder(request)
+        var registrationResponse: RegistrationResponse = RegistrationResponse_Builder(requestTmp)
+            .setRequest(request)
             .setClientId("test_client_id")
             .setClientIdIssuedAt(123456)
             .setClientSecret("test_client_secret")
@@ -453,6 +455,23 @@ public class TestRegistrationResponse {
         }
     }
 
+    private func createMockAuthorizationServiceConfiguration(): AuthorizationServiceConfiguration {
+        var authUri: AuthUri = Uri_Builder().setScheme("https").decodedAuthority("auth.example.com").build()
+        var tokenUri: AuthUri = Uri_Builder().setScheme("https").decodedAuthority("token.example.com").build()
+        return AuthorizationServiceConfiguration(authUri, tokenUri)
+    }
+
+    private func createMockRegistrationRequest(): RegistrationRequest {
+        // 创建测试数据
+        var configuration: AuthorizationServiceConfiguration = createMockAuthorizationServiceConfiguration()
+        var redirectUris: ArrayList<AuthUri> = ArrayList<AuthUri>()
+        redirectUris.add(Uri_Builder().setScheme("https").decodedAuthority("example.com").build())
+
+        var builder: RegistrationRequest_Builder = RegistrationRequest_Builder(configuration, redirectUris)
+
+        // 不设置可选参数直接构建
+        return builder.build()
+    }
 
     private func createMockRegistrationRequest1(): RegistrationRequest {
         var configuration: AuthorizationServiceConfiguration = createMockAuthorizationServiceConfiguration()
@@ -470,17 +489,11 @@ public class TestRegistrationResponse {
                 .build()
     }
 
-    private func createMockAuthorizationServiceConfiguration(): AuthorizationServiceConfiguration {
-        var authUri: AuthUri = Uri_Builder().setScheme("https").decodedAuthority("auth.example.com").build()
-        var tokenUri: AuthUri = Uri_Builder().setScheme("https").decodedAuthority("token.example.com").build()
-        return AuthorizationServiceConfiguration(authUri, tokenUri)
-    }
-
-    private func createMockRegistrationRequest(): RegistrationRequest {
+    private func createMockRegistrationRequest2(): RegistrationRequest {
         // 创建测试数据
         var configuration: AuthorizationServiceConfiguration = createMockAuthorizationServiceConfiguration()
         var redirectUris: ArrayList<AuthUri> = ArrayList<AuthUri>()
-        redirectUris.add(Uri_Builder().setScheme("https").decodedAuthority("example.com").build())
+        redirectUris.add(Uri_Builder().setScheme("https").decodedAuthority("example2.com").build())
 
         var builder: RegistrationRequest_Builder = RegistrationRequest_Builder(configuration, redirectUris)
 

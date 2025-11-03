@@ -25,7 +25,7 @@ public class TestOther {
     // 用例执行方法
     func testMainFunc(): Unit {
         test01_AuthUri()
-
+        test02_AuthUri_Builder()
 
         testEndfunc()
     }
@@ -92,57 +92,68 @@ public class TestOther {
         var getQueryTest = testUri.getQuery()
         var getEncodedQueryTest = testUri.getEncodedQuery()
 
-        Hilog.error(222, "test", "toStringTest---------> ${toStringTest}")
-        Hilog.error(222, "test", "getSchemeTest---------> ${getSchemeTest}")
-        Hilog.error(222, "test", "getSchemeSpecificPartTest---------> ${getSchemeSpecificPartTest}")
-        Hilog.error(222, "test", "getEncodedSchemeSpecificPartTest---------> ${getEncodedSchemeSpecificPartTest}")
-        Hilog.error(222, "test", "getFragmentTest---------> ${getFragmentTest}")
-        Hilog.error(222, "test", "getEncodedFragmentTest---------> ${getEncodedFragmentTest}")
-        Hilog.error(222, "test", "getAuthorityTest---------> ${getAuthorityTest}")
-        Hilog.error(222, "test", "getEncodedAuthorityTest---------> ${getEncodedAuthorityTest}")
-        Hilog.error(222, "test", "getUserInfoTest---------> ${getUserInfoTest}")
-        Hilog.error(222, "test", "getEncodedUserInfoTest---------> ${getEncodedUserInfoTest}")
-
-        Hilog.error(222, "test", "getHostTest---------> ${getHostTest}")
-        Hilog.error(222, "test", "getPortTest---------> ${getPortTest}")
-        Hilog.error(222, "test", "getPathTest---------> ${getPathTest}")
-        Hilog.error(222, "test", "getEncodedPathTest---------> ${getEncodedPathTest}")
-        Hilog.error(222, "test", "getQueryTest---------> ${getQueryTest}")
-        Hilog.error(222, "test", "getEncodedQueryTest---------> ${getEncodedQueryTest}")
+        testResultMap.add("test01_AuthUri_1", toStringTest == url)
+        testResultMap.add("test01_AuthUri_2", getSchemeTest == "https")
+        testResultMap.add("test01_AuthUri_3", getSchemeSpecificPartTest == "//jankin:123456@books.com:8888/public/manuals/appliances?id=1&name=jankin&test=a,b,c")
+        testResultMap.add("test01_AuthUri_4", getEncodedSchemeSpecificPartTest == "//jankin:123456@books.com:8888/public/manuals/appliances?id=1&name=jankin&test=a,b,c")
+        testResultMap.add("test01_AuthUri_5", getFragmentTest == "ge")
+        testResultMap.add("test01_AuthUri_6", getEncodedFragmentTest == "ge")
+        testResultMap.add("test01_AuthUri_7", getAuthorityTest == "jankin:123456@books.com:8888")
+        testResultMap.add("test01_AuthUri_8", getEncodedAuthorityTest == "jankin:123456@books.com:8888")
+        testResultMap.add("test01_AuthUri_9", getUserInfoTest == "jankin:123456")
+        testResultMap.add("test01_AuthUri_10", getEncodedUserInfoTest == "jankin:123456")
+        testResultMap.add("test01_AuthUri_11", getHostTest == "books.com")
+        testResultMap.add("test01_AuthUri_12", getPortTest == 8888)
+        testResultMap.add("test01_AuthUri_13", getPathTest == "/public/manuals/appliances")
+        testResultMap.add("test01_AuthUri_14", getEncodedPathTest == "/public/manuals/appliances")
+        testResultMap.add("test01_AuthUri_15", getQueryTest == "id=1&name=jankin&test=a,b,c")
+        testResultMap.add("test01_AuthUri_16", getEncodedQueryTest == "id=1&name=jankin&test=a,b,c")
 
         var getQueryParameterTest = testUri.getQueryParameter("name")
         var getQueryParameterNamesTest = testUri.getQueryParameterNames()
         var getQueryParametersTest = testUri.getQueryParameters("test")
 
-        Hilog.error(222, "test", "getQueryParameterTest---------> ${getQueryParameterTest}")
-        Hilog.error(222, "test", "getQueryParameterNamesTest---------> ${getQueryParameterNamesTest}")
-        Hilog.error(222, "test", "getQueryParametersTest---------> ${getQueryParametersTest}")
+        testResultMap.add("test01_AuthUri_17", getQueryParameterTest == "jankin")
+        var nameList = ["id", "name", "test"]
+        testResultMap.add("test01_AuthUri_18", getQueryParameterNamesTest.toArray() == nameList)
+        var valueList = ["a","b","c"]
+        testResultMap.add("test01_AuthUri_19", getQueryParametersTest.toArray() == valueList)
 
-//        toStringTest---------> https://jankin:123456@books.com:8888/public/manuals/appliances?id=1&name=jankin&test=a,b,c#ge
-//        getSchemeTest---------> https
-//        getSchemeSpecificPartTest---------> //jankin:123456@books.com:8888/public/manuals/appliances?id=1&name=jankin&test=a,b,c
-//        getEncodedSchemeSpecificPartTest---------> //jankin:123456@books.com:8888/public/manuals/appliances?id=1&name=jankin&test=a,b,c
-//        getFragmentTest---------> ge
-//        getEncodedFragmentTest---------> ge
-//        getAuthorityTest---------> jankin:123456@books.com:8888
-//        getEncodedAuthorityTest---------> jankin:123456@books.com:8888
-//        getUserInfoTest---------> jankin:123456
-//        getEncodedUserInfoTest---------> jankin:123456
-//        getHostTest---------> books.com
-//        getPortTest---------> 8888
-//        getPathTest---------> /public/manuals/appliances
-//        getEncodedPathTest---------> /public/manuals/appliances
-//        getQueryTest---------> id=1&name=jankin&test=a,b,c
-//        getEncodedQueryTest---------> id=1&name=jankin&test=a,b,c
-//        getQueryParameterTest---------> jankin
-//        getQueryParameterNamesTest---------> [id, name, test]
-//        getQueryParametersTest---------> [a,b,c]
-//        testResultString ------------> {}
-
+        Hilog.error(222, "test", "getQueryParametersTest1---------> ${getQueryParametersTest}")
+        Hilog.error(222, "test", "getQueryParametersTest2---------> ${valueList}")
     }
 
-    func test02_AuthUri_Hierarchica() {
+    func test02_AuthUri_Builder() {
         var url: String = "https://jankin:123456@books.com:8888/public/manuals/appliances?id=1&name=jankin&test=a,b,c#ge"
-        var testUri = AuthUri.parse(url).buildUpon().build()
+        var testUriBuilderDecoded = Uri_Builder()
+        testUriBuilderDecoded.setScheme("https")
+        testUriBuilderDecoded.decodedAuthority("jankin:123456@books.com:8888")
+        testUriBuilderDecoded.decodedPath("/public/manuals")
+        testUriBuilderDecoded.appendDecodedPath("appliances")
+        testUriBuilderDecoded.decodedQuery("id=1&name=jankin&test=a,b,c")
+        testUriBuilderDecoded.decodedFragment("ge")
+        var decodedUri = testUriBuilderDecoded.build()
+
+        testResultMap.add("test02_AuthUri_Builder_1", decodedUri.toString() == url)
+
+        var testUriBuilderEncoded = Uri_Builder()
+        testUriBuilderEncoded.setScheme("https")
+        testUriBuilderEncoded.encodedAuthority("jankin:123456@books.com:8888")
+        testUriBuilderEncoded.encodedPath("/public/manuals")
+        testUriBuilderEncoded.appendEncodedPath("appliances")
+        testUriBuilderEncoded.encodedQuery("id=1&name=jankin&test=a,b,c")
+        testUriBuilderEncoded.encodedFragment("ge")
+
+        var encodedUri = testUriBuilderEncoded.build()
+        testResultMap.add("test02_AuthUri_Builder_2", encodedUri.toString() == url)
+        testResultMap.add("test02_AuthUri_Builder_2", encodedUri.getQuery() == "id=1&name=jankin&test=a,b,c")
+
+        testUriBuilderEncoded.clearQuery()
+        testUriBuilderEncoded.appendQueryParameter("id", "2")
+        testUriBuilderEncoded.appendQueryParameter("name", "ann")
+        testUriBuilderEncoded.appendQueryParameter("test", "e,f,g" )
+        var encodedUri2 = testUriBuilderEncoded.build()
+
+        testResultMap.add("test02_AuthUri_Builder_3", encodedUri2.getQuery() == "id=2&name=ann&test=e,f,g")
     }
 }

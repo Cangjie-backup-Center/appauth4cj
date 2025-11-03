@@ -46,6 +46,7 @@ public class TestJsonUtils {
         test21_putIfNotNull_Array()
         test22_toList()
         test23_toUriList()
+        test24_getT()
 
         testEndfunc()
     }
@@ -117,10 +118,12 @@ public class TestJsonUtils {
         var testArray = JsonUtil.toJsonArray(tmp)
         var mJson = JsonObject()
         JsonUtil.put(mJson, testKey, testArray)
+        var resultError = JsonUtil.getStringListIfDefined(mJson, "aaa")
+        testResultMap.add("test03_PutArray_1", resultError.size == 0)
         var result = JsonUtil.getStringListIfDefined(mJson, testKey)
-        testResultMap.add("test03_PutArray_1", result.size == 2)
-        testResultMap.add("test03_PutArray_2", result.contains("value1"))
-        testResultMap.add("test03_PutArray_3", result.contains("value2"))
+        testResultMap.add("test03_PutArray_2", result.size == 2)
+        testResultMap.add("test03_PutArray_3", result.contains("value1"))
+        testResultMap.add("test03_PutArray_4", result.contains("value2"))
     }
 
     func test04_PutArray_JsonException(): Unit {

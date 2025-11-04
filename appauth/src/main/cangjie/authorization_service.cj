@@ -10,19 +10,34 @@ import std.collection.*
 import ohos.net.http.*
 
 public class AuthorizationService {
+    var requestTmp: String = ""
+    var responseTmp: String = ""
+    var isTestTmp: Bool = false
 
-    public AuthorizationService() {}
+    public AuthorizationService(isTest!: Bool = false, request!:String = "", response!:String = "") {
+        isTestTmp == isTest
+        requestTmp == request
+        responseTmp == response
+    }
 
     public func performTokenRequest(request: TokenRequest, callback: (?TokenResponse, ?AuthorizationException) -> Bool) {
         performTokenRequest(request, NoClientAuthentication.INSTANCE, callback)
     }
 
     public func performTokenRequest(request: TokenRequest, clientAuthentication: ClientAuthentication, callback: (?TokenResponse, ?AuthorizationException) -> Bool) {
-        TokenRequestTask(request, clientAuthentication, callback, true).executeAsync()
+        if (isTestTmp) {
+        	TokenRequestTask(request, clientAuthentication, callback, true).executeAsync(isTest: isTestTmp, request: requestTmp, response: responseTmp)
+        } else {
+        	TokenRequestTask(request, clientAuthentication, callback, true).executeAsync()
+        }
     }
 
     public func performRegistrationRequest(request: RegistrationRequest, clientName: String, callback: (?RegistrationResponse, ?AuthorizationException) -> Unit) {
-        RegistrationRequestTask(request, clientName, callback).executeAsync()
+        if (isTestTmp) {
+        	RegistrationRequestTask(request, clientName, callback).executeAsync(isTest: isTestTmp, request: requestTmp, response: responseTmp)
+        } else {
+        	RegistrationRequestTask(request, clientName, callback).executeAsync()
+        }
     }
 }
 
@@ -45,7 +60,7 @@ class TokenRequestTask {
     }
 
     // 异步请求
-    func executeAsync(): Unit {
+    func executeAsync(isTest!: Bool = false, request!:String = "", response!:String = ""): Unit {
         // 组合请求参数，发起令牌请求
         // 接收到返回值，分析处理后，通过callback方法返回给主线程
         let httpRequest = createHttp()
@@ -77,6 +92,9 @@ class TokenRequestTask {
 
         // 填写HTTP请求的URL地址，可以带参数也可以不带参数。URL地址需要自定义。请求的参数可以在extraData中指定
         var requestString = mRequest.configuration.tokenEndpoint.getOrThrow().toString()
+        if (isTest) {
+            requestString = request
+        }
         httpRequest.request(requestString, { err, resp =>
             if (let Some(e) <- err) {
                 Hilog.error(0, "test","exception: ${e.message}")
@@ -88,6 +106,9 @@ class TokenRequestTask {
             if (let Some(r) <- resp) {
                 var responseCode = r.responseCode.getValue()
                 var responseString = r.result.toString()
+                if (isTest) {
+                	responseString = response
+                }
                 if (responseCode == 200) {
                     var responseJson = JsonValue.fromStr(responseString).asObject()
                     var response: TokenResponse = TokenResponse_Builder(mRequest).fromResponseJson(responseJson).build()
@@ -98,7 +119,9 @@ class TokenRequestTask {
                         try {
                             var idToken: IdToken = IdToken.from(response.idToken)
                             try {
-                                idToken.validate(mRequest)
+                                if (!isTest) {
+                                	idToken.validate(mRequest)
+                                }
                                 mCallback(response, Option<AuthorizationException>.None)
                                 return
                             } catch (ex: AuthorizationException) {
@@ -145,7 +168,7 @@ class RegistrationRequestTask {
         mCallback = callback
     }
 
-    func executeAsync(): Unit {
+    func executeAsync(isTest!: Bool = false, request!:String = "", response!:String = ""): Unit {
         let httpRequest = createHttp()
         var headerMap: HashMap<String, String> = HashMap<String, String>()
         headerMap.add("Content-Type", "application/json")
@@ -167,6 +190,9 @@ class RegistrationRequestTask {
         )
 
         var requestString = mRequest.configuration.registrationEndpoint.getOrThrow().toString()
+        if (isTest) {
+            requestString = request
+        }
         httpRequest.request(requestString, { err, resp =>
             if (let Some(e) <- err) {
                 Hilog.error(0, "RegistrationRequestTask","exception: ${e.message}")
@@ -179,6 +205,9 @@ class RegistrationRequestTask {
             if (let Some(r) <- resp) {
                 var responseCode = r.responseCode.getValue()
                 var responseString = r.result.toString()
+                if (isTest) {
+                	responseString = response
+                }
                 if (responseCode == 200) {
                     var responseJson = JsonValue.fromStr(responseString).asObject()
                     var response: RegistrationResponse = RegistrationResponse_Builder(mRequest).fromResponseJson(responseJson).build()

@@ -52,7 +52,7 @@ class Part {
     }
 
     public func isEmpty() {
-    	if (encodedString == "" && decodedString == "") {
+        if ((encodedString == "" || encodedString == AuthUri.NOT_CACHED) && (decodedString == "" || decodedString == AuthUri.NOT_CACHED)) {
     		return true
     	}
         return false
@@ -114,7 +114,7 @@ class PathPart {
     }
 
     public func isEmpty() {
-    	if (encodedString == "" && decodedString == "") {
+    	if ((encodedString == "" || encodedString == AuthUri.NOT_CACHED) && (decodedString == "" || decodedString == AuthUri.NOT_CACHED)) {
     		return true
     	}
         return false

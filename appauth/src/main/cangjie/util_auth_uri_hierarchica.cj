@@ -3,7 +3,7 @@
  */
 package appauth
 
-class HierarchicalUri <: AuthUri {
+public class HierarchicalUri <: AuthUri {
     private let scheme: String
     private let authority: Part
     private let path: PathPart
@@ -90,7 +90,7 @@ class HierarchicalUri <: AuthUri {
     }
 
     private func getSsp(): Part {
-        if (ssp.isNone()) {
+        if (ssp.isNone() || ssp.getOrThrow().isEmpty()) {
         	ssp = Part.fromEncoded(makeSchemeSpecificPart())
         }
         return ssp.getOrThrow()

@@ -399,16 +399,16 @@ public class TestJsonUtils {
         var arrayJson: JsonArray = JsonUtil.toJsonArray(array)
 
         var mRealJson = JsonObject()
-        JsonUtil.put(mRealJson, "keyA", "true")
+        JsonUtil.put(mRealJson, "keyA", JsonBool(false))
         JsonUtil.put(mRealJson, "keyB", "bbb")
         JsonUtil.putIfNotNull(mRealJson, "keyC", uri)
         JsonUtil.put(mRealJson, "keyD", arrayJson)
 
-        var fieldA: Field<Bool> = Field<Bool>("keyA", false)
-        var fieldB: Field<String> = Field<String>("keyB", "")
-        var fieldC: Field<AuthUri> = Field<AuthUri>("keyC", uriTmp)
+        var fieldA: Field<Bool> = BoolField("keyA", false)
+        var fieldB: Field<String> = StringField("keyB", "")
+        var fieldC: Field<AuthUri> = UriField("keyC", uriTmp)
         var defaultValue: ArrayList<String> = ArrayList<String>()
-        var fieldD: ListField<String> = ListField<String>("keyD", defaultValue)
+        var fieldD: ListField<String> = StringListField("keyD", defaultValue)
 
         var resultA = JsonUtil.get<Bool>(mRealJson, fieldA) ?? false
         var resultB = JsonUtil.get<String>(mRealJson, fieldB) ?? ""

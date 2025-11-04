@@ -494,7 +494,7 @@ public open class Field<T> {
     }
 }
 
-class UriField <: Field<AuthUri> {
+public class UriField <: Field<AuthUri> {
 
     public init(key: String, defaultValue: AuthUri) {
     	super(key, defaultValue)
@@ -509,7 +509,7 @@ class UriField <: Field<AuthUri> {
     }
 }
 
-class StringField <: Field<String> {
+public class StringField <: Field<String> {
 
     public init(key: String, defaultValue: String) {
     	super(key, defaultValue)
@@ -524,7 +524,7 @@ class StringField <: Field<String> {
     }
 }
 
-class BoolField <: Field<Bool> {
+public class BoolField <: Field<Bool> {
 
     public init(key: String, defaultValue: Bool) {
     	super(key, defaultValue)
@@ -551,7 +551,7 @@ public open class ListField<T> {
     }
 }
 
-class StringListField <: ListField<String> {
+public class StringListField <: ListField<String> {
 
     public init(key: String, defaultValue: ArrayList<String>) {
     	super(key, defaultValue)

@@ -145,6 +145,7 @@ public class TestEndSession {
 
         testResultMap.add("test09_State_empty_1", !request1.getState().isEmpty())
         testResultMap.add("test09_State_empty_2", request2.getState().isEmpty())
+        testResultMap.add("test09_State_empty_3", request2.getState().isEmpty())
     }
 
     func test10_State(): Unit {
@@ -232,7 +233,12 @@ public class TestEndSession {
     func test18_EndSessionResponse_emptyState(): Unit {
         var requestBuilder = EndSessionRequest_Builder(TestValues.getTestServiceConfig())
         var response = EndSessionResponse(requestBuilder.build(), "")
-        testResultMap.add("test18_EndSessionResponse_emptyState", response.getState().isEmpty())
+        testResultMap.add("test18_EndSessionResponse_emptyState_1", response.getState().isEmpty())
+
+        var request2 = TestValues.getTestEndSessionRequestBuilder().setIdTokenHint("test18_EndSessionResponse_emptyState").build()
+        var response2 = EndSessionResponse_Builder(requestBuilder.build()).setRequest(request2).build()
+
+        testResultMap.add("test18_EndSessionResponse_emptyState_2", response.request.getIdTokenHint() == "test18_EndSessionResponse_emptyState")
     }
 
     func test19_EndSessionResponse_JsonSerializeDeserialize(): Unit {
@@ -240,13 +246,21 @@ public class TestEndSession {
         var request = requestBuilder.build()
         var response = EndSessionResponse_Builder(request).setState("test19").build()
 
-        var responseObj = response.jsonSerialize()
-        var responseDes = EndSessionResponse.jsonDeserialize(responseObj)
+        var responseString = response.jsonSerializeString()
+        var responseDes = EndSessionResponse.jsonDeserialize(responseString)
 
         testResultMap.add("test19_EndSessionResponse_JsonSerializeDeserialize_1", responseDes.state == response.state)
         testResultMap.add("test19_EndSessionResponse_JsonSerializeDeserialize_2", responseDes.request.getPostLogoutRedirectUri().toString() == response.request.getPostLogoutRedirectUri().toString())
         testResultMap.add("test19_EndSessionResponse_JsonSerializeDeserialize_3", responseDes.request.getState() == response.request.getState())
         testResultMap.add("test19_EndSessionResponse_JsonSerializeDeserialize_4", responseDes.request.getIdTokenHint() == response.request.getIdTokenHint())
+
+        try {
+            var testObj = JsonObject()
+        var responseDes2 = EndSessionResponse.jsonDeserialize(testObj)
+            testResultMap.add("test19_EndSessionResponse_JsonSerializeDeserialize_5", false)
+        } catch (e: IllegalArgumentException) {
+            testResultMap.add("test19_EndSessionResponse_JsonSerializeDeserialize_5", true)
+        }
     }
 
     func test20_EndSessionResponse_FromRequestAndUri_Success(): Unit {

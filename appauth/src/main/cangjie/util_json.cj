@@ -105,14 +105,7 @@ public class JsonUtil {
             	return
             }
             try {
-                var val = v.toString()
-                if (!val.startsWith("\"")) {
-                	val = "\"" + val
-                }
-                if (!val.endsWith("\"")) {
-                	val = val + "\""
-                }
-                json.put(field, JsonValue.fromStr(val))
+                json.put(field, JsonString(v.toString()))
             } catch (ex: JsonException) {
                 throw IllegalStateException("JSONException thrown in violation of contract, ${ex}")
             }
@@ -505,7 +498,7 @@ public class UriField <: Field<AuthUri> {
     }
 
     public override func convert(value: JsonValue): AuthUri {
-        return AuthUri.parse(value.toString())
+        return AuthUri.parse(value.asString().getValue())
     }
 }
 

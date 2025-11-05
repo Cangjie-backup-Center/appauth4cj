@@ -49,8 +49,8 @@ public class TestAuthState {
         test19_GetNeedsTokenRefresh()
         test20_SetNeedsTokenRefresh()
         test21_PerformActionWithFreshTokens()
-//        test22_PerformActionWithFreshTokens_afterTokenExpiration()
-//        test23_PerformActionWithFreshToken_afterTokenExpiration_multipleActions()
+        test22_update()
+        test23_JsonSerialization()
         test24_JsonSerialization()
         test25_JsonSerialization_doesNotChange()
         test26_JsonSerialization_withException()
@@ -258,10 +258,17 @@ public class TestAuthState {
                         .setAccessToken("older_token")
                         .setState(authReq.state)
                         .build()
-        var tokenResp = TestValues.getTestAuthCodeExchangeResponseBuilder().setAccessToken("newer_token").build()
+        var tokenResp = TestValues.getTestAuthCodeExchangeResponseBuilder().setAccessToken("newer_token").setScope("token_scope").build()
         var state = AuthState(authResp, tokenResp, Option<AuthorizationException>.None)
+        testResultMap.add("test15_GetAccessToken_fromTokenResponse_1", state.getAccessToken() == tokenResp.accessToken)
 
-        testResultMap.add("test15_GetAccessToken_fromTokenResponse", state.getAccessToken() == tokenResp.accessToken)
+        state.update(tokenResp, Option<AuthorizationException>.None)
+        try {
+            state.createTokenRefreshRequest()
+            testResultMap.add("test15_GetAccessToken_fromTokenResponse_2", false)
+        } catch (e: IllegalStateException) {
+            testResultMap.add("test15_GetAccessToken_fromTokenResponse_2", true)
+        }
     }
 
     func test16_GetIdToken_fromAuthResponse(): Unit  {
@@ -363,6 +370,8 @@ public class TestAuthState {
             testResultMap.add("test21_PerformActionWithFreshTokens_1", flag)
         }
         state.performActionWithFreshTokens(service, testAction(testMethod))
+        state.performActionWithFreshTokens(service, NoClientAuthentication.INSTANCE, testAction(testMethod))
+        state.update(authResp, Option<AuthorizationException>.None)
 
         try {
             state.performActionWithFreshTokens(Option<AuthorizationService>.None, testAction(testMethod))
@@ -386,12 +395,56 @@ public class TestAuthState {
         }
     }
 
-    func test22_PerformActionWithFreshTokens_afterTokenExpiration(): Unit  {
+    func test22_update(): Unit  {
+        var state = AuthState()
+        try {
+            state.update(Option<AuthorizationResponse>.None, Option<AuthorizationException>.None)
+            testResultMap.add("test22_update_", false)
+        } catch (e: IllegalArgumentException) {
+            testResultMap.add("test22_update_", true)
+        }
 
+        try {
+            state.update(Option<TokenResponse>.None, Option<AuthorizationException>.None)
+            testResultMap.add("test22_update_", false)
+        } catch (e: IllegalArgumentException) {
+            testResultMap.add("test22_update_", true)
+        }
+
+        try {
+            state.createTokenRefreshRequest()
+            testResultMap.add("test22_update_", false)
+        } catch (e: IllegalStateException) {
+            testResultMap.add("test22_update_", true)
+        }
     }
 
-    func test23_PerformActionWithFreshToken_afterTokenExpiration_multipleActions(): Unit  {
+    func test23_JsonSerialization(): Unit  {
+        var authReq = TestValues.getMinimalAuthRequestBuilder("id_token token code")
+                        .setScopes([AuthorizationRequest_Scope.OPENID,
+                                    AuthorizationRequest_Scope.EMAIL,
+                                    AuthorizationRequest_Scope.PROFILE])
+                        .build()
+        var authResp = AuthorizationResponse_Builder(authReq)
+                        .setAccessToken(TestValues.TEST_ACCESS_TOKEN)
+                        .setIdToken(TestValues.TEST_ID_TOKEN)
+                        .setAuthorizationCode(TestValues.TEST_AUTH_CODE)
+                        .setState(authReq.state)
+                        .build()
+        var tokenResp = TestValues.getTestAuthCodeExchangeResponse()
+        var regResp = TestValues.getTestRegistrationResponse()
+        var state = AuthState(authResp, tokenResp, Option<AuthorizationException>.None)
 
+        var jsonObj = state.jsonSerialize()
+        var jsonDer = AuthState.jsonDeserialize(jsonObj)
+        testResultMap.add("test23_JsonSerialization_1", jsonObj.get("scope").isSome())
+
+        try {
+            AuthState.jsonDeserialize("")
+            testResultMap.add("test23_JsonSerialization_2", false)
+        } catch (e: NoneValueException) {
+            testResultMap.add("test23_JsonSerialization_2", true)
+        }
     }
 
     func test24_JsonSerialization(): Unit  {
@@ -424,6 +477,10 @@ public class TestAuthState {
         testResultMap.add("test24_JsonSerialization_7", restoredState.getNeedsTokenRefresh(time: currentTime) == state.getNeedsTokenRefresh(time: currentTime))
         testResultMap.add("test24_JsonSerialization_8", restoredState.getClientSecret() == state.getClientSecret())
         testResultMap.add("test24_JsonSerialization_9", restoredState.hasClientSecretExpired(time: currentTime) == state.hasClientSecretExpired(time: currentTime))
+
+        var state2 = AuthState()
+        testResultMap.add("test24_JsonSerialization_10", state2.getClientSecret() == "")
+        testResultMap.add("test24_JsonSerialization_11", state2.getClientSecretExpirationTime() == -1)
     }
 
     func test25_JsonSerialization_doesNotChange(): Unit  {

@@ -209,7 +209,7 @@ public class TestOther {
 
     func test04_TokenRequest() {
         var responseString = '{"access_token":"eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiaXNzIjoiaHR0cHM6Ly9kZXYtZnJrdGhmcGhuajdsMTcxcC51cy5hdXRoMC5jb20vIn0..vMY-fFXro8PreoCU.c9-MICm8D2q0609Y2ifUfdJ9ncMaTZXiJIIAxmFShmpRXJ8wI-E9sh82qeL4EzAhvT6yVxPQdN-8fGJKxHiQMCaaDbpMyQdSRouv9sg4IBDS74PUiIckOOkjkHZLg75W1rLDZZF6SvoNxFK8oBoaVH8BxiGb0QrbjwsHysLOC1PlygmzVAJC8z8FbHjk5R31v9uInvQuERhDH8cKnWn5ziGFoAibYib6Wl1J4lvL6zoXXfmHdV-WnLbeKWgRkkXodJ0lUsH9mfrzLPmQoGUKzUC7S2n99Xy0BQmA-QWwdIOhC0YEjkP-eT2PBI5lOgrbOkYkXJdz-fV7PmspBfX4Db7WAg.hULnZLguAsvF8m4HsoaSRw","refresh_token":"DvEAZ0z7c9HZL5tegQ6TuWfu5rlDc6P2tOsC9122RdFdX","id_token":"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjZIa0dtVGxEblBtOU16NDNtRU4tbyJ9.eyJpc3MiOiJodHRwczovL2Rldi1mcmt0aGZwaG5qN2wxNzFwLnVzLmF1dGgwLmNvbS8iLCJhdWQiOiIxUmlUR21kWmNjT0lka25SanM5N1B2dHFpc2ttRW1sYSIsInN1YiI6ImF1dGgwfDY4ZWNlMGJlZTgzZTkyZWUxYmU1YWU4NCIsImlhdCI6MTc2MTg5NTUyNCwiZXhwIjoxNzYxOTMxNTI0LCJzaWQiOiJ1bks2M1BYU2htLTIyMzk1OGJVUlgxcUJQaWxUS2VOQSIsIm5vbmNlIjoiZi9pWlN1dFpEemp6WjBsdWdrdlNnQT09In0.rnrsn_lz23y84xxmIIcV2cd_GSinjqJVo0JQIf-cfVPckXifjvsznalFbtJFuU4o-MeQmuvRpUnWEd5JCwzavv2wR66C7CbJAt9EDImMEVAwWgEN6Zs8UatEUCpl-X46VXKGwUWhfkf1_tSfjTQK8GhA7NqdWJyeGmaG1TUuHQQ_SQLlkO_Em1VlkcnmEptuBjSz9JsDh0QKcrhY6Ku-aL7-BvKqadWlvjOSbBYapFcSGBv-Egp0uj2t8rdiZ3p59En8qy4rOkxSu1oa-6Xeh7iZWAIodz1YANXfyxD3RZopA4rcIIKzSQ8cED2EjzlLVhzhc0elfn6SaLV8grr4WA","scope":"openid offline_access","expires_in":86400,"token_type":"Bearer"}'
-        var requestString = "https://dev-frkthfphnj7l171p.us.auth0.com/.well-known/oauth-authorization-server"
+        var requestString = "https://oauth-login.cloud.huawei.com/.well-known/openid-configuration"
 
         var request = TestValues.getTestTokenRequestForIDToken(false)
         var service = AuthorizationService(isTest: true, request: requestString, response: responseString)
@@ -230,18 +230,25 @@ public class TestOther {
     }
 
     func test05_RegistrationRequest() {
-        var responseString = ''
-        var requestString = "https://dev-frkthfphnj7l171p.us.auth0.com/.well-known/oauth-authorization-server"
+        var request2: RegistrationRequest = createMockRegistrationRequest()
+        var builder2: RegistrationResponse_Builder = RegistrationResponse_Builder(request2)
+        builder2.setClientId("test_client_id")
+            .setClientIdIssuedAt(1234567890)
+            .setClientSecret("test_client_secret")
+            .setClientSecretExpiresAt(9876543210)
+            .setRegistrationAccessToken("test_access_token")
+            .setTokenEndpointAuthMethod("client_secret_basic")
+            .setRegistrationClientUri(Uri_Builder().setScheme("https").decodedAuthority("client.example.com").build())
+        var registrationResponse: RegistrationResponse = builder2.build()
+
+        var responseString = registrationResponse.jsonSerializeString()
+        var requestString = "https://oauth-login.cloud.huawei.com/.well-known/openid-configuration"
 
         var request = TestValues.getTestRegistrationRequest()
         var service = AuthorizationService(isTest: true, request: requestString, response: responseString)
 
         var callbackMethod = { response: ?RegistrationResponse, ex: ?AuthorizationException =>
             if (ex.isNone() && response.isSome()) {
-//            	cliendId = response.getOrThrow().clientId
-//                Hilog.error(666, TAG, "------------> 注册成功cliendId: ${cliendId}")
-//                clientSecret = response.getOrThrow().clientSecret
-//                Hilog.error(666, TAG, "------------> 注册成功clientSecret: ${clientSecret}")
                 Hilog.error(666, "test05_RegistrationRequest", "------------> 注册成功")
             } else {
                 Hilog.error(666, "test05_RegistrationRequest", "------------> 注册失败：${ex.getOrThrow().message}")
@@ -251,7 +258,7 @@ public class TestOther {
     }
 
     func test06_ConfigurationRequest() {
-        var discoveryUriString = ""
+        var discoveryUriString = "https://oauth-login.cloud.huawei.com/.well-known/openid-configuration"
         var discoveryUri = AuthUri.parse(discoveryUriString) // 从网络上下载信息
         var callbackMethod = { config: ?AuthorizationServiceConfiguration, ex: ?AuthorizationException =>
             if (ex.isNone() && config.isSome()) {
@@ -263,5 +270,21 @@ public class TestOther {
             }
         }
         AuthorizationServiceConfiguration.fetchFromUrl(discoveryUri, callbackMethod)
+    }
+
+    private func createMockAuthorizationServiceConfiguration(): AuthorizationServiceConfiguration {
+        var authUri: AuthUri = Uri_Builder().setScheme("https").decodedAuthority("auth.example.com").build()
+        var tokenUri: AuthUri = Uri_Builder().setScheme("https").decodedAuthority("token.example.com").build()
+        return AuthorizationServiceConfiguration(authUri, tokenUri)
+    }
+
+    private func createMockRegistrationRequest(): RegistrationRequest {
+        // 创建测试数据
+        var configuration: AuthorizationServiceConfiguration = createMockAuthorizationServiceConfiguration()
+        var redirectUris: ArrayList<AuthUri> = ArrayList<AuthUri>()
+        redirectUris.add(Uri_Builder().setScheme("https").decodedAuthority("example.com").build())
+        var builder: RegistrationRequest_Builder = RegistrationRequest_Builder(configuration, redirectUris)
+        // 不设置可选参数直接构建
+        return builder.build()
     }
 }

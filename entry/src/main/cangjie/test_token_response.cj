@@ -217,6 +217,8 @@ public class TestTokenResponse {
         testResultMap.add("test03_TokenResponseJsonSerialization_8", jsonStr.contains("\"access_token\":\"test_access_token\""))
 
         // 测试JSON反序列化 (字符串形式)
+        var deserializedResponse: TokenResponse = TokenResponse.jsonDeserialize(jsonStr)
+
         try {
             var deserializedResponse: TokenResponse = TokenResponse.jsonDeserialize("")
             testResultMap.add("test03_TokenResponseJsonSerialization_9", false)

@@ -399,7 +399,7 @@ public class TestJsonUtils {
         var arrayJson: JsonArray = JsonUtil.toJsonArray(array)
 
         var mRealJson = JsonObject()
-        JsonUtil.put(mRealJson, "keyA", JsonBool(false))
+        JsonUtil.put(mRealJson, "keyA", JsonBool(true))
         JsonUtil.put(mRealJson, "keyB", "bbb")
         JsonUtil.putIfNotNull(mRealJson, "keyC", uri)
         JsonUtil.put(mRealJson, "keyD", arrayJson)

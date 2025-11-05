@@ -15,9 +15,9 @@ public class AuthorizationService {
     var isTestTmp: Bool = false
 
     public AuthorizationService(isTest!: Bool = false, request!:String = "", response!:String = "") {
-        isTestTmp == isTest
-        requestTmp == request
-        responseTmp == response
+        isTestTmp = isTest
+        requestTmp = request
+        responseTmp = response
     }
 
     public func performTokenRequest(request: TokenRequest, callback: (?TokenResponse, ?AuthorizationException) -> Bool) {

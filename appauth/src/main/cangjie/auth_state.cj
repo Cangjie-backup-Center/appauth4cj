@@ -386,11 +386,13 @@ public class AuthState {
         }
 
         if (mLastAuthorizationResponse.isSome()) {
+            Hilog.error(666, "jsonSerialize", "jsonSerialize mLastAuthorizationResponse------------> 覆盖")
             JsonUtil.put(json, KEY_LAST_AUTHORIZATION_RESPONSE,
                     mLastAuthorizationResponse.getOrThrow().jsonSerialize())
         }
 
         if (mLastTokenResponse.isSome()) {
+            Hilog.error(666, "jsonSerialize", "jsonSerialize mLastTokenResponse------------> 覆盖")
             JsonUtil.put(json, KEY_LAST_TOKEN_RESPONSE,
                     mLastTokenResponse.getOrThrow().jsonSerialize())
         }

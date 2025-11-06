@@ -173,6 +173,8 @@ class EntryView {
                     .id("TestOther")
                     .onClick({evt => Router.push(url: "TestOther")})
 
+
+
             }.width(100.percent)
         }.height(100.percent)
     }

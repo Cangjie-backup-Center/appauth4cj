@@ -140,7 +140,7 @@ public class TestAuthorizationServiceDiscovery {
         var opPolicyUri: ?AuthUri = discovery.getOpPolicyUri()
         var opTosUri: ?AuthUri = discovery.getOpTosUri()
 
-        testResultMap.add("test01_AuthorizationServiceDiscoveryConstructor_28", serviceDocumentation == TestValues.TEST_SUBJECT_TYPES_SUPPORTED)
+        testResultMap.add("test01_AuthorizationServiceDiscoveryConstructor_28", serviceDocumentation == TestValues.TEST_SERVICE)
         testResultMap.add("test01_AuthorizationServiceDiscoveryConstructor_29", claimsLocalesSupported.isEmpty())
         testResultMap.add("test01_AuthorizationServiceDiscoveryConstructor_30", uiLocalesSupported.isEmpty())
         testResultMap.add("test01_AuthorizationServiceDiscoveryConstructor_31", claimsParameterSupported == false)

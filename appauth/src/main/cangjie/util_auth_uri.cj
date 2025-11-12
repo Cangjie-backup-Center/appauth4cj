@@ -10,6 +10,7 @@ import ohos.base.AppLog
 import charset4cj.charset.unicode.UTF8Charset
 import charset4cj.charset.encoding.Decoder
 import std.io.ByteBuffer
+import ohos.hilog.Hilog
 
 public abstract class AuthUri <: ToString {
     public static let NOT_FOUND: Int64 = -1
@@ -91,16 +92,16 @@ public abstract class AuthUri <: ToString {
             	next = index
             }
             var end = if (next != -1) {
-            	query.size
+            	next
             } else {
-                next
+                query.size
             }
             var separator = queryCharBuffer.indexOf(r'=', start).getOrThrow()
             if (separator > end || separator == -1) {
             	separator = end
             }
 
-            var name = query[(separator + 1)..end]
+            var name = query[start..separator]
             names.add(decode(name))
 
             start = end + 1
@@ -295,7 +296,6 @@ public abstract class AuthUri <: ToString {
             }
             current = nextAllowed
         }
-        
         return encoded.toString()
     }
 
@@ -458,7 +458,7 @@ public abstract class AuthUri <: ToString {
         	return ""
         }
 
-        var userInfoSeparator = authority.lastIndexOf('@').getOrThrow()
+        var userInfoSeparator = authority.lastIndexOf('@') ?? -1
         var portSeparator = findPortSeparator(authority)
         var encodedHost = if(portSeparator == NOT_FOUND) {
             authority[(userInfoSeparator + 1)..]
@@ -489,7 +489,7 @@ public abstract class AuthUri <: ToString {
         	return NOT_FOUND
         }
         var charBuffer = authority.toRuneArray()
-        for (i in charBuffer.size..0 : -1) {
+        for (i in (charBuffer.size - 1)..0 : -1) {
         	var character = charBuffer.get(i).getOrThrow()
             if (character == r':') {
             	return i

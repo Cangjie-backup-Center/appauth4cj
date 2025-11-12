@@ -216,8 +216,8 @@ public class AuthorizationException <: Exception {
     }
 
     public static func fromJson(json: String): AuthorizationException {
-        if (json.size == 0) {
-            throw NoneValueException(json)
+        if (json.isEmpty()) {
+            throw NoneValueException("json cannot be empty")
         }
         return fromJson(JsonValue.fromStr(json).asObject())
     }

@@ -90,7 +90,7 @@ class HierarchicalUri <: AuthUri {
     }
 
     private func getSsp(): Part {
-        if (ssp.isNone()) {
+        if (ssp.isNone() || ssp.getOrThrow().isEmpty()) {
         	ssp = Part.fromEncoded(makeSchemeSpecificPart())
         }
         return ssp.getOrThrow()
@@ -112,7 +112,10 @@ class HierarchicalUri <: AuthUri {
         	builder.append(encodedPath)
         }
 
-        builder.append("?${query.getEncoded()}")
+        var encoded = query.getEncoded()
+        if (!encoded.isEmpty()) {
+            builder.append("?${encoded}")
+        }
 
         return builder
     }

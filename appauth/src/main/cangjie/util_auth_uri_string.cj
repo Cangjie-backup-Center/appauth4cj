@@ -220,7 +220,7 @@ class StringUri <: AuthUri {
         if (fragment.isNone()) {
         	fragment = Part.fromEncoded(parseFragment())
         }
-        return query.getOrThrow()
+        return fragment.getOrThrow()
     }
 
     private func parseFragment(): String {

@@ -10,19 +10,19 @@ import std.collection.Map
 import stdx.encoding.json.JsonObject
 
 public class EndSessionRequest<: AuthorizationManagementRequest {
-    public static let PARAM_ID_TOKEN_HINT = "id_token_hint"
-    public static let PARAM_POST_LOGOUT_REDIRECT_URI = "post_logout_redirect_uri"
-    public static let PARAM_STATE = "state"
-    public static let PARAM_UI_LOCALES = "ui_locales"
+    public static let PARAM_ID_TOKEN_HINT: String = "id_token_hint"
+    public static let PARAM_POST_LOGOUT_REDIRECT_URI: String = "post_logout_redirect_uri"
+    public static let PARAM_STATE: String = "state"
+    public static let PARAM_UI_LOCALES: String = "ui_locales"
 
     public static let BUILT_IN_PARAMS: HashSet<String> = AdditionalParamsProcessor.builtInParams([PARAM_ID_TOKEN_HINT, PARAM_POST_LOGOUT_REDIRECT_URI, PARAM_STATE, PARAM_UI_LOCALES])
 
-    private static let KEY_CONFIGURATION = "configuration"
-    private static let KEY_ID_TOKEN_HINT = "id_token_hint"
-    private static let KEY_POST_LOGOUT_REDIRECT_URI = "post_logout_redirect_uri"
-    private static let KEY_STATE = "state"
-    private static let KEY_UI_LOCALES = "ui_locales"
-    private static let KEY_ADDITIONAL_PARAMETERS = "additionalParameters"
+    private static let KEY_CONFIGURATION: String = "configuration"
+    private static let KEY_ID_TOKEN_HINT: String = "id_token_hint"
+    private static let KEY_POST_LOGOUT_REDIRECT_URI: String = "post_logout_redirect_uri"
+    private static let KEY_STATE: String = "state"
+    private static let KEY_UI_LOCALES: String = "ui_locales"
+    private static let KEY_ADDITIONAL_PARAMETERS: String = "additionalParameters"
 
     var configuration: AuthorizationServiceConfiguration
 
@@ -32,7 +32,7 @@ public class EndSessionRequest<: AuthorizationManagementRequest {
 
     var state: String
 
-    public var uiLocales: String
+    var uiLocales: String
 
     var additionalParameters: Map<String, String>
 
@@ -49,7 +49,7 @@ public class EndSessionRequest<: AuthorizationManagementRequest {
         return state
     }
 
-    public func gePostLogoutRedirectUri(): ?AuthUri {
+    public func getPostLogoutRedirectUri(): ?AuthUri {
         return postLogoutRedirectUri
     }
 
@@ -61,12 +61,13 @@ public class EndSessionRequest<: AuthorizationManagementRequest {
         return AsciiStringListUtil.stringToSet(uiLocales)
     }
 
-    public func geAdditionalParameters(): Map<String, String> {
+    public func getAdditionalParameters(): Map<String, String> {
         return additionalParameters
     }
 
     public func toUri(): AuthUri {
-        var uriBuilder =  Uri_Builder()
+        var uriBuilder = configuration.endSessionEndpoint.getOrThrow().buildUpon()
+
         UriUtil.appendQueryParameterIfNotNull(uriBuilder, PARAM_ID_TOKEN_HINT, idTokenHint)
         UriUtil.appendQueryParameterIfNotNull(uriBuilder, PARAM_STATE, state);
         UriUtil.appendQueryParameterIfNotNull(uriBuilder, PARAM_UI_LOCALES, uiLocales);
@@ -128,6 +129,11 @@ public class EndSessionRequest_Builder {
     public init(configuration: AuthorizationServiceConfiguration) {
         mConfiguration = configuration
         setState(AuthorizationManagementUtil.generateRandomState())
+    }
+
+    public func setAuthorizationServiceConfiguration(configuration: AuthorizationServiceConfiguration): EndSessionRequest_Builder {
+        mConfiguration = configuration
+        return this
     }
 
     public func setIdTokenHint(idTokenHint: String): EndSessionRequest_Builder {

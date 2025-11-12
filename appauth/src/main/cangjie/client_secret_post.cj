@@ -24,7 +24,7 @@ public class ClientSecretPost <: ClientAuthentication {
         return additionalParameters
     }
 
-    public override func getRequestHeaders(clientId: String): Map<String, String> {
+    public override func getRequestHeaders(_: String): Map<String, String> {
         return HashMap<String, String>()
     }
 }

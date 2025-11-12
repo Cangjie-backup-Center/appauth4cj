@@ -9,14 +9,14 @@ internal import stdx.encoding.json.JsonValue
 
 public class EndSessionResponse <: AuthorizationManagementResponse {
 
-    public static let EXTRA_RESPONSE = "net.openid.appauth.EndSessionResponse"
+    public static let EXTRA_RESPONSE: String = "net.openid.appauth.EndSessionResponse"
 
-    public static let KEY_REQUEST = "request"
-    public static let KEY_STATE = "state"
+    public static let KEY_REQUEST: String = "request"
+    public static let KEY_STATE: String = "state"
 
     public var request: EndSessionRequest
 
-    var state: String
+    public var state: String
 
     public init(request: EndSessionRequest, state: String) {
         this.request = request
@@ -59,16 +59,25 @@ public class EndSessionResponse_Builder {
     }
 
     public func fromUri(uri: AuthUri): EndSessionResponse_Builder {
-        return this
-    }
-    public func setState(state: String): EndSessionResponse_Builder {
-        mState = state
+        setState(uri.getQueryParameter(EndSessionResponse.KEY_STATE))
         return this
     }
 
-    public func build() {
-    	return EndSessionResponse(
-            mRequest,
-            mState)
+    public func setRequest(request: EndSessionRequest): EndSessionResponse_Builder {
+        mRequest = request
+        return this
+    }
+
+    public func setState(state: String): EndSessionResponse_Builder {
+        if (state.isEmpty()) {
+        	throw  NoneValueException("state must not be empty")
+        } else {
+        	mState = state
+        }
+        return this
+    }
+
+    public func build(): EndSessionResponse {
+    	return EndSessionResponse(mRequest, mState)
     }
 }

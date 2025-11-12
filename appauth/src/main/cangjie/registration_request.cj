@@ -107,7 +107,7 @@ public class RegistrationRequest {
         return json
     }
 
-    public static func jsonDeserialize(json: JsonObject) {
+    public static func jsonDeserialize(json: JsonObject): RegistrationRequest {
         return RegistrationRequest(
             AuthorizationServiceConfiguration.fromJson(json.get(KEY_CONFIGURATION).getOrThrow().toString()),
             JsonUtil.getUriList(json, PARAM_REDIRECT_URIS),
@@ -120,7 +120,7 @@ public class RegistrationRequest {
             JsonUtil.getStringMap(json, KEY_ADDITIONAL_PARAMETERS))
     }
 
-    public static func jsonDeserialize(jsonStr: String) {
+    public static func jsonDeserialize(jsonStr: String): RegistrationRequest  {
         if (jsonStr.isEmpty()) {
         	throw NoneValueException("jsonStr must not be empty or null")
         }

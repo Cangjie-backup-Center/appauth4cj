@@ -45,6 +45,13 @@ class EntryView {
     func build() {
         Row {
             Column {
+                // 性能测试 -------------------------------------------------------------
+                Button("性能测试")
+                    .width(100.percent)
+                    .fontSize(14)
+                    .margin(top: 2)
+                    .onClick({evt => Router.push(url: "BenchMarkClass")})
+
                 // TestAuthState -------------------------------------------------------------
                 Button("TestAuthState")
                     .width(100.percent)

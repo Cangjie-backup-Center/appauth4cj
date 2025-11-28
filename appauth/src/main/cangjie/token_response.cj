@@ -197,7 +197,7 @@ public class TokenResponse_Builder {
      */
     public func setTokenType(tokenType: String): TokenResponse_Builder {
         if (tokenType.isEmpty()) {
-            throw NoneValueException("token type must not be empty if defined")
+            throw NoneValueException("token type cannot be empty")
         } else {
             mTokenType = tokenType
         }
@@ -247,7 +247,7 @@ public class TokenResponse_Builder {
      */
     public func setIdToken(idToken: String): TokenResponse_Builder {
         if (idToken.isEmpty()) {
-            throw NoneValueException("id token must not be empty if defined")
+            throw NoneValueException("id token cannot be empty")
         } else {
             mIdToken = idToken
         }
@@ -262,7 +262,7 @@ public class TokenResponse_Builder {
      */
     public func setRefreshToken(refreshToken: String): TokenResponse_Builder {
         if (refreshToken.isEmpty()) {
-            throw NoneValueException("refresh token must not be empty if defined")
+            throw NoneValueException("refresh token cannot be empty")
         } else {
             mRefreshToken = refreshToken
         }

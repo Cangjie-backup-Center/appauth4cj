@@ -70,7 +70,7 @@ public class EndSessionResponse_Builder {
 
     public func setState(state: String): EndSessionResponse_Builder {
         if (state.isEmpty()) {
-        	throw  NoneValueException("state must not be empty")
+        	throw  NoneValueException("state cannot be empty")
         } else {
         	mState = state
         }

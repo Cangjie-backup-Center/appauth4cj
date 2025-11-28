@@ -308,9 +308,9 @@ public class AuthorizationRequest_Builder {
         redirectUri: AuthUri
     ) {
         mConfiguration = configuration
-        mClientId = clientId
         mRedirectUri = redirectUri
 
+        setClientId(clientId)
         setResponseType(responseType)
         setState(AuthorizationManagementUtil.generateRandomState())
         setNonce(AuthorizationManagementUtil.generateRandomState())
@@ -421,11 +421,11 @@ public class AuthorizationRequest_Builder {
      * @param promptValues UI语言环境值数组
      * @return AuthorizationRequest_Builder对象
      */
-    public func setUiLocalesValues(promptValues: Array<String>): AuthorizationRequest_Builder {
-        if (promptValues.isEmpty()) {
+    public func setUiLocalesValues(uiLocalesValues: Array<String>): AuthorizationRequest_Builder {
+        if (uiLocalesValues.isEmpty()) {
         	mUiLocales = ""
         } else {
-        	mUiLocales = AsciiStringListUtil.iterableToString(promptValues)
+        	mUiLocales = AsciiStringListUtil.iterableToString(uiLocalesValues)
         }
     	return this
     }
@@ -477,7 +477,7 @@ public class AuthorizationRequest_Builder {
      */
     public func setScopes(scopes: Array<String>): AuthorizationRequest_Builder {
         if (scopes.isEmpty()) {
-        	mScope = ""
+        	throw NoneValueException("scopes cannot be empty")
         } else {
         	mScope = AsciiStringListUtil.iterableToString(scopes)
         }
@@ -518,6 +518,7 @@ public class AuthorizationRequest_Builder {
      * 设置代码验证器
      * @param codeVerifier 代码验证器
      * @return AuthorizationRequest_Builder对象
+     * @throws IllegalArgumentException 如果code verifier无效则抛出此异常
      */
     public func setCodeVerifier(codeVerifier: String): AuthorizationRequest_Builder {
         CodeVerifierUtil.checkCodeVerifier(codeVerifier)
@@ -540,6 +541,7 @@ public class AuthorizationRequest_Builder {
      * @param codeVerifierChallengeMethod 代码验证器挑战方法
      * @return AuthorizationRequest_Builder对象
      * @throws NoneValueException 当参数不匹配时抛出异常
+     * @throws IllegalArgumentException 如果code verifier无效则抛出此异常
      */
     public func setCodeVerifier(codeVerifier: String, codeVerifierChallenge: String, codeVerifierChallengeMethod: String): AuthorizationRequest_Builder {
         CodeVerifierUtil.checkCodeVerifier(codeVerifier)
@@ -572,7 +574,7 @@ public class AuthorizationRequest_Builder {
      */
     public func setResponseMode(responseMode: String): AuthorizationRequest_Builder {
         if (responseMode.isEmpty()) {
-        	throw NoneValueException("responseMode must not be empty")
+        	throw NoneValueException("responseMode cannot be empty")
         } else {
         	mResponseMode = responseMode
         }

@@ -232,7 +232,7 @@ public class AuthorizationResponse_Builder {
      */
     public func setState(state: String): AuthorizationResponse_Builder {
         if (state.isEmpty()) {
-        	throw NoneValueException("state must not be empty")
+        	throw NoneValueException("state cannot be empty")
         }
     	mState = state
         return this
@@ -246,7 +246,7 @@ public class AuthorizationResponse_Builder {
      */
     public func setTokenType(tokenType: String): AuthorizationResponse_Builder {
         if (tokenType.isEmpty()) {
-        	throw NoneValueException("tokenType must not be empty")
+        	throw NoneValueException("tokenType cannot be empty")
         }
         mTokenType = tokenType
         return this
@@ -260,7 +260,7 @@ public class AuthorizationResponse_Builder {
      */
     public func setAuthorizationCode(authorizationCode: String): AuthorizationResponse_Builder {
         if (authorizationCode.isEmpty()) {
-        	throw NoneValueException("authorizationCode must not be empty")
+        	throw NoneValueException("authorizationCode cannot be empty")
         }
         mAuthorizationCode = authorizationCode
         return this
@@ -274,7 +274,7 @@ public class AuthorizationResponse_Builder {
      */
     public func setAccessToken(accessToken: String): AuthorizationResponse_Builder {
         if (accessToken.isEmpty()) {
-        	throw NoneValueException("accessToken must not be empty")
+        	throw NoneValueException("accessToken cannot be empty")
         }
         mAccessToken = accessToken
         return this
@@ -285,12 +285,8 @@ public class AuthorizationResponse_Builder {
      * @param expirationTime 过期时间, 单位秒
      * @return AuthorizationResponse_Builder对象
      */
-    public func setAccessTokenExpiresIn(expirationTime: Int64, testTime!: Int64 = 0): AuthorizationResponse_Builder {
-        if (testTime == 0) {
-        	mAccessTokenExpirationTime = expirationTime * AuthorizationResponse.MILLIS_PER_SECOND + SystemDateTime.getTime()
-        } else {
-        	mAccessTokenExpirationTime = expirationTime + testTime
-        }
+    public func setAccessTokenExpiresIn(expirationTime: Int64): AuthorizationResponse_Builder {
+        mAccessTokenExpirationTime = expirationTime * AuthorizationResponse.MILLIS_PER_SECOND + SystemDateTime.getTime()
         return this
     }
 
@@ -312,7 +308,7 @@ public class AuthorizationResponse_Builder {
      */
     public func setIdToken(idToken: String): AuthorizationResponse_Builder {
         if (idToken.isEmpty()) {
-        	throw NoneValueException("idToken must not be empty")
+        	throw NoneValueException("idToken cannot be empty")
         }
         mIdToken = idToken
         return this

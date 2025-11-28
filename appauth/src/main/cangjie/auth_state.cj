@@ -190,18 +190,14 @@ public class AuthState {
         mNeedsTokenRefreshOverride = needsTokenRefresh
     }
 
-    public func hasClientSecretExpired(time!: Int64 = -1): Bool {
+    public func hasClientSecretExpired(): Bool {
         if (getClientSecretExpirationTime() == -1) {
             return false
         }
         if (getClientSecretExpirationTime() == 0) {
         	return false
         }
-        if (time != -1) {
-        	return getClientSecretExpirationTime() * MILLIS_PER_SECOND <= time
-        } else {
-        	return getClientSecretExpirationTime() * MILLIS_PER_SECOND <= SystemDateTime.getTime()
-        }
+        return getClientSecretExpirationTime() * MILLIS_PER_SECOND <= SystemDateTime.getTime()
     }
 
     public func update(authResponse: ?AuthorizationResponse, authException: ?AuthorizationException): Unit {

@@ -137,8 +137,12 @@ public class EndSessionRequest_Builder {
     }
 
     public func setIdTokenHint(idTokenHint: String): EndSessionRequest_Builder {
-        mIdTokenHint = idTokenHint
-        return this
+        if (idTokenHint.isEmpty()) {
+        	throw NoneValueException("idTokenHint cannot be empty")
+        } else {
+        	mIdTokenHint = idTokenHint
+        }
+    	return this
     }
 
     public func setPostLogoutRedirectUri(postLogoutRedirectUri: AuthUri): EndSessionRequest_Builder {
@@ -147,18 +151,26 @@ public class EndSessionRequest_Builder {
     }
 
     public func setState(state: String): EndSessionRequest_Builder {
-        mState = state
-        return this
+        if (state.isEmpty()) {
+        	throw NoneValueException("state cannot be empty")
+        } else {
+        	mState = state
+        }
+    	return this
     }
 
     public func setUiLocales(uiLocales: String): EndSessionRequest_Builder {
-        mUiLocales = uiLocales
-        return this
+        if (uiLocales.isEmpty()) {
+        	throw NoneValueException("uiLocales cannot be empty")
+        } else {
+        	mUiLocales = uiLocales
+        }
+    	return this
     }
 
     public func setUiLocalesValues(uiLocalesValues: Array<String>): EndSessionRequest_Builder {
         if (uiLocalesValues.isEmpty()) {
-        	mUiLocales = ""
+        	throw NoneValueException("uiLocales cannot be empty")
         } else {
         	mUiLocales = AsciiStringListUtil.iterableToString(uiLocalesValues)
         }
@@ -166,8 +178,9 @@ public class EndSessionRequest_Builder {
     }
 
     public func setAdditionalParameters(additionalParameters: Map<String, String>): EndSessionRequest_Builder {
-        mAdditionalParameters = additionalParameters
-        return this
+        var tmpMap = AdditionalParamsProcessor.checkAdditionalParams(additionalParameters, EndSessionRequest.BUILT_IN_PARAMS)
+        mAdditionalParameters.add(all: tmpMap)
+    	return this
     }
 
     public func build(): EndSessionRequest {

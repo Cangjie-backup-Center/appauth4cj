@@ -21,7 +21,7 @@ class AsciiStringListUtil {
         var stringList: ArrayList<String> = ArrayList<String>()
         for (str in strings) {
         	if (str.isEmpty()) {
-        		throw NoneValueException("[AsciiStringListUtil] individual scopes cannot be empty")
+        		throw NoneValueException("[AsciiStringListUtil] individual data cannot be empty")
         	} else {
                 if (!stringList.contains(str)) {
                 	stringList.add(str)
